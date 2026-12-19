@@ -88,7 +88,6 @@ public class Enemy {
         health = 0;
     }
 
-    // For position fix
     public void setPosition(int x, int y) {
         this.x = x;
         this.y = y;

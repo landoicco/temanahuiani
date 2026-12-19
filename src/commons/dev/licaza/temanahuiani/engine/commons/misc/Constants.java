@@ -9,7 +9,7 @@ public class Constants {
         public static final int DOWN = 3;
     }
 
-    /** Useful for detect between "walkable" and "no-walkable" tile paths... */
+    /** Tile ids; only ROAD is walkable (D-005). */
     public static final class Tiles {
         public static final int ROAD_TILE = 2;
 

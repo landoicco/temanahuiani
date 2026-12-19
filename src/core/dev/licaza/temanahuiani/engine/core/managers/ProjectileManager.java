@@ -86,7 +86,7 @@ public abstract class ProjectileManager {
 
         int totalDistance = Math.abs(xDistance) + Math.abs(yDistance);
 
-        // Percentage? Take a deeper look
+        // Split the speed between x and y in proportion to the distance
         float xPer = (float) Math.abs(xDistance) / totalDistance;
 
         float xSpeed = xPer * GetSpeed(type);
@@ -142,9 +142,7 @@ public abstract class ProjectileManager {
                 if (e.getRectangle().contains(p.getPosition())) {
                     e.hurt(p.getDamage());
 
-                    /**
-                     * While developing, we are assuming the 'CHAINS' makes the enemy to move slower
-                     */
+                    // Game rule in the engine: CHAINS slows the enemy (D-005)
                     if (p.getProjectileType() == CHAINS) {
                         e.slow();
                     }
@@ -186,14 +184,7 @@ public abstract class ProjectileManager {
         }
     }
 
-    /**
-     * This method is useful to distinct the projectiles that should not have any rotation when
-     * moving
-     *
-     * <p>In this example, we assume 'ARROW' should rotate, 'CHAINS' and 'BOMB' not
-     *
-     * @param type The integer value that represents the expected projectile
-     */
+    /** Game rule in the engine: only ARROW rotates towards its target (D-005). */
     private boolean shouldProjectileRotate(int type) {
         return type == ARROW;
     }

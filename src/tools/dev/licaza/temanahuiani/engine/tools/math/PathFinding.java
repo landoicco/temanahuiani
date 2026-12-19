@@ -14,7 +14,6 @@ public class PathFinding {
         PathPoint currentTile = start;
         int lastDirection = -1;
 
-        // TODO: Think of making tiles 'Comparable'
         while (!IsCurrentTileSameAsEndTile(currentTile, end)) {
             PathPoint previousTile = currentTile;
             currentTile = GetNextRoadTile(previousTile, lastDirection, lvlTypeArr);

@@ -84,7 +84,7 @@ public abstract class TowerManager {
     public void upgradeTower(Tower displayedTower) {
         for (Tower t : towers) {
             if (t.getId() == displayedTower.getId())
-                // TODO: Add check for each kind of tower
+                // TODO: per-tower upgrades (D-007)
                 t.upgradeTower(1, 10.0f, 3.0f);
         }
     }

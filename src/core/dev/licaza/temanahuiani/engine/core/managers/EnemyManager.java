@@ -113,7 +113,7 @@ public abstract class EnemyManager {
         roadDirectionArray = GetRoadDirectionArray(typeArrayCallback.get(), start, end);
     }
 
-    /** This is the PathFinding algorithm 2.0 */
+    /** Moves the enemy along the precomputed road direction array. */
     private void updateEnemyMoveNew(Enemy e) {
         PathPoint currentTile = getEnemyTile(e);
         int direction = roadDirectionArray[currentTile.yCord()][currentTile.xCord()];
@@ -134,7 +134,7 @@ public abstract class EnemyManager {
         }
     }
 
-    /** This method is the legacy PathFinding algorithm */
+    /** Legacy pathfinding, replaced by updateEnemyMoveNew. */
     @Deprecated
     private void updateEnemyMove(Enemy e) {
         if (e.getLastDirection() == -1) {
@@ -147,10 +147,7 @@ public abstract class EnemyManager {
             // Continue on the same direction
             e.move(e.getEnemySpeed(), e.getLastDirection());
         } else if (isAtEnd(e)) {
-            // Kill enemy
             e.kill();
-
-            // When enemy reach end of path, player lost one live
             removeOneLiveCallback.run();
         } else {
             setNewDirectionAndMove(e);
@@ -160,7 +157,7 @@ public abstract class EnemyManager {
     private void setNewDirectionAndMove(Enemy e) {
         int direction = e.getLastDirection();
 
-        // Move into the current till 100%
+        // Snap to the tile grid before turning
         int xCord = (int) (e.getX() / 32);
         int yCord = (int) (e.getY() / 32);
         fixEnemyOffsetTile(e, direction, xCord, yCord);
