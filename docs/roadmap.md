@@ -12,10 +12,7 @@ says what comes next.
 ## 2. Naming
 
 - [x] Rename the demo package and module from `dev.licaza.temanahuiani.demo`
-      to `dev.licaza.ageofaliens`, with an ADR superseding 0005 (which kept
-      the code name apart from the title; the demo is now its own game, so it
-      leaves the engine's namespace). Do it before resuming PR #7, so that
-      branch takes in both renames in one merge.
+      to `dev.licaza.ageofaliens` (ADR 0008, superseding 0005).
 - [ ] Ship the release app as Age of Aliens: `APP_NAME` in CI, window title,
       main menu.
 
