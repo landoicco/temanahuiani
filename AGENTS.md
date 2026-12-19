@@ -6,7 +6,7 @@ the demo game built on it. See the [README](README.md) and [docs/](docs/README.m
 ## Layout
 - `src/commons`, `src/tools`, `src/core`: engine modules, `dev.licaza.temanahuiani.engine.*`.
 - `src/demo`: the game module, `dev.licaza.ageofaliens`. Game-specific code goes only here;
-  the engine never requires it (ADR 0008, D-005).
+  the engine never requires it (ADR 0008). Game rules still in the engine: D-005.
 - `src/res`: assets copied into the game jar, credited in `src/res/LICENSES.txt` (D-001).
 - `test/`: JUnit tests, outside `src/` (ADR 0004).
 - `bash/`: the build scripts (`init.sh`); see [docs/build.md](docs/build.md).
@@ -19,15 +19,13 @@ Dev shell: `nix develop` (CI uses `nix develop .#ci`, ADR 0006). From `bash/`:
 - `./init.sh test`: clean build plus the unit tests.
 - `./init.sh bplay`: clean build and play.
 
-New packages must be added by hand to their module's `javac` call in
-`bash/commands/java.sh`, and exported in `module-info.java` if other modules use them.
+New packages need manual steps: see [Adding a package](docs/build.md#adding-a-package).
 
 ## Conventions
 - Plain Java: no build tools, frameworks or libraries (ADR 0001).
 - English for code, comments, docs and commits.
 - Comments are short and say why; TODOs point to a roadmap item or a `D-NNN`.
-- Big decisions (structure, stack, tooling, hard to reverse) get an ADR in `docs/adr/`;
-  the rest go in `docs/decisions.md` (D-008).
+- Big decisions get an ADR in `docs/adr/`, the rest go in `docs/decisions.md` (D-008).
 - PR descriptions live in `pr-body.md` at the repo root (git-ignored).
 
 ## Where we are

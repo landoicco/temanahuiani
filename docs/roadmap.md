@@ -34,7 +34,7 @@ _Updated 2026-12-19_
 20. Release v1.0.0.
 
 ## Loose ends
-- `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on the grid work (5).
+- `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on the grid work (D-002).
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
 
 ## On the radar
