@@ -7,15 +7,12 @@ says what comes next.
 
 ## 1. Design docs
 
-- [ ] Game design document and this roadmap.
+- [x] Game design document and this roadmap.
 
 ## 2. Naming
 
-- [ ] Rename the demo package and module from `dev.licaza.temanahuiani.demo`
-      to `dev.licaza.ageofaliens`, with an ADR superseding 0005 (which kept
-      the code name apart from the title; the demo is now its own game, so it
-      leaves the engine's namespace). Do it before resuming PR #7, so that
-      branch takes in both renames in one merge.
+- [x] Rename the demo package and module from `dev.licaza.temanahuiani.demo`
+      to `dev.licaza.ageofaliens` (ADR 0008, superseding 0005).
 - [ ] Ship the release app as Age of Aliens: `APP_NAME` in CI, window title,
       main menu.
 
@@ -33,6 +30,10 @@ says what comes next.
       the window.
 - [ ] Resume PR #7 (new tile system) on top of it, with the new terrain.
 - [ ] Fix `PathFinding` looping forever on dead ends.
+- [ ] Generic engine: the game defines tower and projectile specs and
+      walkable tiles, the engine only applies them.
+- [ ] Decide whether to merge `commons`, `tools` and `core` into one engine
+      module (ADR).
 
 ## 5. First playable: v0.1.0
 

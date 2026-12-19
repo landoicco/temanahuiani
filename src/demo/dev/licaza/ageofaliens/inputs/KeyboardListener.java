@@ -1,0 +1,40 @@
+package dev.licaza.ageofaliens.inputs;
+
+import dev.licaza.ageofaliens.main.Game;
+import dev.licaza.ageofaliens.main.GameStates;
+
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+
+public class KeyboardListener implements KeyListener {
+
+    private Game game;
+
+    public KeyboardListener(Game game) {
+        this.game = game;
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {}
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        switch (GameStates.gameState) {
+            case EDIT:
+                game.getEditing().keyPressed(e);
+                break;
+            case MENU:
+                break;
+            case PLAYING:
+                game.getPlaying().keyPressed(e);
+                break;
+            case CREDITS:
+                break;
+            default:
+                break;
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {}
+}

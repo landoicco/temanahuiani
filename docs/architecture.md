@@ -7,11 +7,12 @@
 | `dev.licaza.temanahuiani.engine.commons` | Shared types: `Enemy`, `Tower`, `Wave`, `Tile`, `Projectile`, `PathPoint`, the `SceneMethods` interface and constants |
 | `dev.licaza.temanahuiani.engine.tools`   | Helpers: GUI buttons, sprite/level loading (`LoadSave`), audio and font loading, image rotation, pathfinding |
 | `dev.licaza.temanahuiani.engine.core`    | The base `Game` window and loop, plus the managers           |
-| `dev.licaza.temanahuiani.demo`           | Age of Aliens, the demo game built on top of the engine      |
+| `dev.licaza.ageofaliens`                 | Age of Aliens, the demo game built on top of the engine      |
 
 The engine modules know nothing about the demo. The demo extends engine
 classes (`Game` and the abstract managers) and fills in the game-specific
-parts.
+parts. Some game rules still live in the engine; see "Generic engine" in the
+[backlog](backlog.md).
 
 ## Game loop
 
@@ -23,10 +24,10 @@ parts.
 
 ## States and scenes
 
-`demo.main.GameStates` holds the current state (`MENU`, `PLAYING`, `EDIT`,
+`ageofaliens.main.GameStates` holds the current state (`MENU`, `PLAYING`, `EDIT`,
 `CREDITS`, `GAME_OVER`) and switches the background music when it changes.
 
-Each state has a scene in `demo.scenes`, all extending `GameScene` and
+Each state has a scene in `ageofaliens.scenes`, all extending `GameScene` and
 implementing `SceneMethods`:
 
 | State       | Scene      |
@@ -37,9 +38,9 @@ implementing `SceneMethods`:
 | `CREDITS`   | `Credits`  |
 | `GAME_OVER` | `GameOver` |
 
-Every frame, `demo.main.Game` (update) and `Render` (draw) switch on the
+Every frame, `ageofaliens.main.Game` (update) and `Render` (draw) switch on the
 current state and delegate to the matching scene. Mouse and keyboard
-listeners in `demo.inputs` forward events the same way.
+listeners in `ageofaliens.inputs` forward events the same way.
 
 ## Managers
 
@@ -58,13 +59,13 @@ Managers talk to each other through callbacks (`Supplier`, `IntConsumer`,
 `Runnable`) instead of direct references, so they stay decoupled.
 
 The demo implements the abstract managers as nested classes of
-`demo.configs.Managers` with the same names (`Managers.TileManager`,
+`ageofaliens.configs.Managers` with the same names (`Managers.TileManager`,
 `Managers.EnemyManager`...). They load the game-specific sprites and create
 the demo's enemies and tiles.
 
 ## Demo configs
 
-`demo.configs` keeps the game-specific values in one place:
+`ageofaliens.configs` keeps the game-specific values in one place:
 
 | Class         | Holds                                                                  |
 | ------------- | ---------------------------------------------------------------------- |

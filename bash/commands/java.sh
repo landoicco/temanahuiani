@@ -3,12 +3,12 @@
 # # For design compliance, the full name of the module to be build
 # # needs to be defined on a variable
 
-DEMO_PATH=src/demo/dev/licaza/temanahuiani/demo
+DEMO_PATH=src/demo/dev/licaza/ageofaliens
 COMMONS_PATH=src/commons/dev/licaza/temanahuiani/engine/commons
 TOOLS_PATH=src/tools/dev/licaza/temanahuiani/engine/tools
 CORE_PATH=src/core/dev/licaza/temanahuiani/engine/core
 
-DEMO_MODULE=dev.licaza.temanahuiani.demo
+DEMO_MODULE=dev.licaza.ageofaliens
 COMMONS_MODULE=dev.licaza.temanahuiani.engine.commons
 TOOLS_MODULE=dev.licaza.temanahuiani.engine.tools
 CORE_MODULE=dev.licaza.temanahuiani.engine.core
@@ -20,7 +20,7 @@ CORE_MODULE=dev.licaza.temanahuiani.engine.core
 
 # # For design compliance, we define a method for each module
 
-# dev.licaza.temanahuiani.demo
+# dev.licaza.ageofaliens
 build_demo() {
 
     # Safety clean...

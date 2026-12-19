@@ -1,6 +1,6 @@
 # 0005. Package name apart from the game title
 
-**Status:** Accepted
+**Status:** Superseded by [0008](0008-game-package-apart-from-the-engine.md)
 
 ## Context
 
