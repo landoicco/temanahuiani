@@ -5,14 +5,14 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-19_
-- **Branch:** `docs/standardize_repo_docs`: standard state docs (`AGENTS.md`, this roadmap, `decisions.md`) and a code comment cleanup.
-- **Done:** `AGENTS.md`, `CLAUDE.md`, roadmap in the standard format, `decisions.md`, `backlog.md` folded into both (D-008); two docs reviews applied; comment cleanup across engine, game and tests (D-009).
-- **In progress / uncommitted:** this handoff.
-- **Next:** PR description in `pr-body.md`, open the PR, merge; then ship the app as Age of Aliens (Next 1).
+- **Branch:** `feature/ship_as_age_of_aliens`: the app, window and menu say Age of Aliens (Next 1).
+- **Done:** CI `APP_NAME: Age of Aliens` for the release title, `APP_FILE: AgeOfAliens` for launcher, folder and zip names; window title; menu title, centered; README.
+- **In progress / uncommitted:** all of the above, waiting for a play test.
+- **Next:** check the menu title in game, commit, PR; then the assets (Next 2).
 - **Open questions:** are the `Bar` border colors inverted on hover? (see Loose ends)
 
 ## Next
-1. Ship the app as Age of Aliens: `APP_NAME` in CI (mind the space in zip and `.app` names), window title, main menu.
+1. Ship the app as Age of Aliens: CI app name, window title, main menu.
 2. Assets: decide loose PNGs or tilesheets for the Kenney sprites in `src/res`.
 3. Assets: import the sprites the GDD uses (terrain, roads, water, towers, projectiles, aliens, flag, coins, hearts) and the fonts (D-001).
 4. Assets: remove the old ones and rewrite `src/res/LICENSES.txt` from scratch (D-001).
@@ -44,9 +44,10 @@ _Updated 2026-12-19_
 - Campaign on the Map Pack's world map (GDD **[open]**).
 - UI icons (play, pause, mute, settings...) from Kenney's *Game Icons* pack.
 - `./init.sh package`: the same `jpackage` call as CI, for the current OS.
-- Game version in a corner of the menu.
+- Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
 
 ## Done
+- #19 Standard state docs (`AGENTS.md`, roadmap, decisions) and code comment cleanup.
 - #18 Demo moved to `dev.licaza.ageofaliens`, apart from the engine (ADR 0008).
 - #17 Game design document and roadmap.
 - #16 Game loop sleeps instead of busy-waiting, dead code removed, `./init.sh` usage documented.

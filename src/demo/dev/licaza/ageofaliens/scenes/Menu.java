@@ -170,11 +170,10 @@ public class Menu extends GameScene implements SceneMethods {
         g.setFont(headerFont.deriveFont(HEADER_FONT_SIZE));
         g.setColor(TEXT_COLOR);
 
-        int xPos = 120, yPos = 100, yOffset = 60, xOffset = 30;
+        String title = "Age of Aliens";
+        int xPos = (640 - g.getFontMetrics().stringWidth(title)) / 2;
 
-        g.drawString("Cannons, spells", xPos, yPos);
-        g.drawString("& \"zombies\"", xPos + xOffset, (yPos + yOffset));
-        g.drawString("(... a draft)", xPos + xOffset, yPos + (yOffset * 2));
+        g.drawString(title, xPos, 180);
     }
 
     private void drawFooter(Graphics g) {

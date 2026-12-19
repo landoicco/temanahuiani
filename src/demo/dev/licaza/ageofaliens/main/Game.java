@@ -23,7 +23,7 @@ public class Game extends dev.licaza.temanahuiani.engine.core.main.Game {
     private final Runnable updateGameCallback = this::updateGame;
 
     public Game() {
-        super("Cannons... fuck yeah!");
+        super("Age of Aliens");
         setUpdateGameCallback(updateGameCallback);
         createDefaultLevel("default_level");
 
