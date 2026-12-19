@@ -56,3 +56,23 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Decision:** ADRs in `docs/adr/` for decisions that shape structure, stack or tooling or are hard to reverse; this file for the rest, including rejected and deferred ideas. `docs/backlog.md` is folded into the roadmap and this file.
 - **Why:** big decisions deserve their own record; brief ones would get lost among them.
 - **Rejected:** one file for everything, mixing long and short records; keeping `backlog.md`, outside the standard format.
+
+### D-009 · 2026-12-19 · Which code comments stay
+- **Status:** Accepted
+- **Context:** two docs reviews flagged ~60 comments; some labels looked redundant but help reading.
+- **Decision:** remove comments that restate a name or call and commented-out code; keep section labels over blocks of raw draw calls (`// Draw background`, `// Header`), constant-group labels in `UIPositions`, notes the code can't say (only the second image rotates in `ImageFix`, `setFramePosition(0)` rewinds a clip), and game rules still in the engine, pointing to D-005.
+- **Why:** comments should say what the code can't; a label over unnamed draw calls does.
+- **Rejected:** removing every label the review flagged, which loses that navigation.
+
+### D-010 · 2026-12-19 · No repo-specific changes to the state-doc format
+- **Status:** Rejected
+- **Context:** the docs review proposed a status legend in `decisions.md`, links in the "Where we are" pointer, and moving D-004's checklist into the PR #7 description.
+- **Decision:** the idea was to adapt the standard format in this repo.
+- **Why:** the format is the same in every repo; changes to it belong in the shared handoff standard, not here. D-004 keeps its checklist, as the roadmap only holds one-liners and the PR description isn't in the repo.
+
+### D-011 · 2026-12-19 · Promote D-002 to an ADR
+- **Status:** Deferred
+- **Context:** D-002 reshapes the engine (configurable grid, scaling, level file format) and is hard to reverse, which is what ADRs are for (D-008).
+- **Decision:** write it as an ADR, superseding D-002.
+- **Why:** not yet: the details will settle during the grid work.
+- **Revisit when:** the grid work (Next 5) starts.

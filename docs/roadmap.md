@@ -6,10 +6,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-19_
 - **Branch:** `docs/standardize_repo_docs`: standard state docs (`AGENTS.md`, this roadmap, `decisions.md`) and a code comment cleanup.
-- **Done:** `AGENTS.md`, `CLAUDE.md`, roadmap in the standard format, `decisions.md`; `backlog.md` folded into both (D-008).
-- **In progress / uncommitted:** comment cleanup from the docs review: dead commented-out code, vague TODOs, comments that restate the code.
-- **Next:** finish the comment cleanup, run `/handoff`, merge; then ship the app as Age of Aliens.
-- **Open questions:** none.
+- **Done:** `AGENTS.md`, `CLAUDE.md`, roadmap in the standard format, `decisions.md`, `backlog.md` folded into both (D-008); two docs reviews applied; comment cleanup across engine, game and tests (D-009).
+- **In progress / uncommitted:** this handoff.
+- **Next:** PR description in `pr-body.md`, open the PR, merge; then ship the app as Age of Aliens (Next 1).
+- **Open questions:** are the `Bar` border colors inverted on hover? (see Loose ends)
 
 ## Next
 1. Ship the app as Age of Aliens: `APP_NAME` in CI (mind the space in zip and `.app` names), window title, main menu.
@@ -36,6 +36,8 @@ _Updated 2026-12-19_
 ## Loose ends
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on the grid work (D-002).
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
+- `Bar.drawButtonFeedback` uses the base border color on hover and the hover color otherwise; waits on confirming it in game.
+- `EnemyManager.updateEnemyMove` is dead (private, `@Deprecated`, never called) and `TowerManager` has an empty `else`; waits on a code PR.
 
 ## On the radar
 - Ice cannon, with effects drawn in code as simple particles (GDD **[open]**).
