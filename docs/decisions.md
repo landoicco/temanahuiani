@@ -1,0 +1,58 @@
+# 🧾 Decisions
+
+Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
+
+### D-001 · 2026-11-12 · Re-source every asset with a verified license
+- **Status:** Accepted
+- **Context:** the provenance of the current sprites, sounds and fonts is unclear, and `src/res/LICENSES.txt` is out of date.
+- **Decision:** source every asset again from scratch, credit each one in `src/res/LICENSES.txt`, and drop the old ones. Formats: PNG, WAV/AIFF (Java Sound, ADR 0001), TTF/OTF.
+- **Why:** respect licenses, and don't build levels or releases on assets that will be replaced.
+
+### D-002 · 2026-11-12 · 64 px tiles on a 20×10 grid, 1280×768 logical resolution
+- **Status:** Accepted
+- **Context:** the Kenney packs are 64×64; the code assumes 32 px tiles and a 20×20 grid in many places.
+- **Decision:** the engine makes tile size and grid size configuration; level files store their width and height (no fixed 400 tiles in `LoadSave` and `Functions.Matrix`); `Game` draws at a fixed logical size and scales it to the window with `Graphics2D.scale`, dividing mouse coordinates by the same scale; hardcoded pixel checks go (`y < 640` in `Editing`, `* 32` in scenes and managers). The game then sets 64 px and 20×10 and redoes `UIPositions` for 1280 px.
+- **Why:** native size for the art, and the window can be resized without redoing the UI.
+
+### D-003 · 2026-11-12 · Levels in a user data folder
+- **Status:** Deferred
+- **Context:** `LoadSave` reads and writes `default_level.txt` in the working directory, which a packaged app may not be able to write (e.g. `/` for a macOS `.app`).
+- **Decision:** ship the default level in the jar (`src/res/levels/`) and copy it on first run to a per-user data folder.
+- **Why:** paused until the assets are settled, to work only on what will be used.
+- **Revisit when:** the new assets are in, before the first release.
+
+### D-004 · 2026-11-12 · Park PR #7 (new tile system)
+- **Status:** Deferred
+- **Context:** PR #7 (draft) replaces the fixed tile list with `SpriteSheet` objects per terrain and adds a generic toolbar (`tools.gui.bar`), but it loads a missing `map.png`.
+- **Decision:** resume it on top of the grid work (D-002): load the new terrain atlas, give the tiles their right types (every `Sand` tile is `WATER` and `default_level.txt` is all `0`), restore grass, water and roads as sprite sheets, merge `master` (conflicts in `README.md` and `MediaSource.java`, plus both renames: `licaza.tdefender` → `dev.licaza.temanahuiani` and the demo → `dev.licaza.ageofaliens`), credit `favicon.png`, and clean up its "TODO: CLEAN CODE" commit.
+- **Why:** it can't work without a licensed terrain atlas (D-001).
+- **Revisit when:** the new terrain atlas is in `src/res`.
+
+### D-005 · 2026-12-19 · Generic engine
+- **Status:** Deferred
+- **Context:** rules of the old game still live in the engine: tower, enemy, projectile and tile ids in `engine.commons.misc.Constants` (duplicated in `ageofaliens.configs.Constants`); `ProjectileManager` fixes which tower fires what, that `BOMB` hits an area, that `CHAINS` slows and that only `ARROW` rotates; `EnemyManager` and `PathFinding` treat `ROAD` (`2`) as the only walkable tile.
+- **Decision:** the game defines tower and projectile specs and walkable tiles; the engine only applies them.
+- **Why:** the engine must be reusable for other games (ADR 0008 keeps game code out of it).
+- **Revisit when:** doing the grid work and PR #7, which rewrite tiles and managers anyway.
+
+### D-006 · 2026-12-19 · Merge the engine modules
+- **Status:** Deferred
+- **Context:** the engine is three modules (`commons`, `tools`, `core`, ~1,900 lines), but nothing uses one without the others, `tools` depends on `commons`, and `commons.misc` and `tools.helpers` overlap.
+- **Decision:** a single `dev.licaza.temanahuiani.engine` module with internal packages; if taken, it gets an ADR.
+- **Why:** simpler to build and to navigate.
+- **Rejected:** merging now, as it would move code right before D-005 rewrites it.
+- **Revisit when:** the engine is generic (D-005).
+
+### D-007 · 2026-12-19 · One class per tower
+- **Status:** Deferred
+- **Context:** towers are `int` constants with `switch` lookups in `ageofaliens.configs.Constants.Towers`, with TODOs there and in `TowerManager` (`TowerSpecs`).
+- **Decision:** a base `Tower` class takes its defaults (cost, cooldown, range, damage) through the constructor, and each tower (`Archer`, `Cannon`, `Wizard`) is a subclass passing its own `static final` values.
+- **Why:** each tower's numbers in one place, and room for upgrades.
+- **Revisit when:** building the three towers with upgrades (full game).
+
+### D-008 · 2026-12-19 · Brief decisions here, big ones as ADRs
+- **Status:** Accepted
+- **Context:** the repo adopts the standard state docs (`AGENTS.md`, roadmap, this file) and already had ADRs.
+- **Decision:** ADRs in `docs/adr/` for decisions that shape structure, stack or tooling or are hard to reverse; this file for the rest, including rejected and deferred ideas. `docs/backlog.md` is folded into the roadmap and this file.
+- **Why:** big decisions deserve their own record; brief ones would get lost among them.
+- **Rejected:** one file for everything, mixing long and short records; keeping `backlog.md`, outside the standard format.

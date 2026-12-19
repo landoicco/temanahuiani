@@ -2,7 +2,8 @@
 
 Short records of the technical decisions that shape the project: what was
 decided, why, and what it costs. Only decisions that are hard to reverse or
-that someone would otherwise question get a record.
+that someone would otherwise question get a record; brief decisions and
+rejected or deferred ideas go in [decisions.md](../decisions.md).
 
 | ADR                                                          | Decision                                         | Status   |
 | ------------------------------------------------------------ | ------------------------------------------------ | -------- |

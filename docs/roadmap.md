@@ -1,68 +1,64 @@
 # 🗺️ Roadmap
 
-The ordered next steps to finish **Age of Aliens** on the **Temanahuiani**
-engine. Each step builds on the previous ones. Details live in the
-[game design](game-design.md) and the [backlog](backlog.md); this page only
-says what comes next.
+The way to **Age of Aliens** on the **Temanahuiani** engine. Details live in
+the [game design](game-design.md) and the [decisions](decisions.md).
 
-## 1. Design docs
+## Now
+_Updated 2026-12-19_
+- **Branch:** `docs/standardize_repo_docs`: standard state docs (`AGENTS.md`, this roadmap, `decisions.md`) and a code comment cleanup.
+- **Done:** `AGENTS.md`, `CLAUDE.md`, roadmap in the standard format, `decisions.md`; `backlog.md` folded into both (D-008).
+- **In progress / uncommitted:** comment cleanup from the docs review: dead commented-out code, vague TODOs, comments that restate the code.
+- **Next:** finish the comment cleanup, run `/handoff`, merge; then ship the app as Age of Aliens.
+- **Open questions:** none.
 
-- [x] Game design document and this roadmap.
+## Next
+1. Ship the app as Age of Aliens: `APP_NAME` in CI (mind the space in zip and `.app` names), window title, main menu.
+2. Assets: decide loose PNGs or tilesheets for the Kenney sprites in `src/res`.
+3. Assets: import the sprites the GDD uses (terrain, roads, water, towers, projectiles, aliens, flag, coins, hearts) and the fonts (D-001).
+4. Assets: remove the old ones and rewrite `src/res/LICENSES.txt` from scratch (D-001).
+5. Engine: configurable tile and grid size, 1280×768 logical resolution scaled to the window (D-002).
+6. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
+7. Engine: make it generic, the game defines tower, projectile and walkable tile rules (D-005).
+8. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
+9. v0.1.0: aliens with directional sprites and the `hit` pose.
+10. v0.1.0: towers with a base and a turret that rotates towards its target.
+11. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
+12. v0.1.0: first release.
+13. Full game: the five aliens and the three towers with upgrades (D-007).
+14. Full game: economy and lives (coins, selling towers, the flag as lives).
+15. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
+16. Full game: built-in levels and the level select screen.
+17. Full game: screens (main menu, win, game over, credits for every asset pack).
+18. Full game: sounds and music.
+19. Full game: tune the numbers by playing.
+20. Release v1.0.0.
 
-## 2. Naming
+## Loose ends
+- `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on the grid work (5).
+- Dictionary link for the name's meaning in the README; waits on finding a good entry.
 
-- [x] Rename the demo package and module from `dev.licaza.temanahuiani.demo`
-      to `dev.licaza.ageofaliens` (ADR 0008, superseding 0005).
-- [ ] Ship the release app as Age of Aliens: `APP_NAME` in CI, window title,
-      main menu.
+## On the radar
+- Ice cannon, with effects drawn in code as simple particles (GDD **[open]**).
+- Campaign on the Map Pack's world map (GDD **[open]**).
+- UI icons (play, pause, mute, settings...) from Kenney's *Game Icons* pack.
+- `./init.sh package`: the same `jpackage` call as CI, for the current OS.
+- Game version in a corner of the menu.
 
-## 3. Assets
-
-- [ ] Decide how the Kenney sprites go into `src/res`: loose PNGs or
-      tilesheets.
-- [ ] Import the sprites the GDD uses (terrain, roads, water, towers,
-      projectiles, aliens, flag, coins, hearts) and the fonts.
-- [ ] Remove the old assets and rewrite `src/res/LICENSES.txt` from scratch.
-
-## 4. Engine: grid and tiles
-
-- [ ] Configurable tile size and grid, logical 1280×768 resolution scaled to
-      the window.
-- [ ] Resume PR #7 (new tile system) on top of it, with the new terrain.
-- [ ] Fix `PathFinding` looping forever on dead ends.
-- [ ] Generic engine: the game defines tower and projectile specs and
-      walkable tiles, the engine only applies them.
-- [ ] Decide whether to merge `commons`, `tools` and `core` into one engine
-      module (ADR).
-
-## 5. First playable: v0.1.0
-
-The current mechanics, on the new art, grid and screen size.
-
-- [ ] Aliens with directional sprites and the `hit` pose.
-- [ ] Towers with a base and a turret that rotates towards its target.
-- [ ] Levels saved in a user data folder, with a default level shipped in the
-      jar.
-- [ ] First release.
-
-## 6. Full game
-
-Everything in the GDD.
-
-- [ ] The five aliens and the three towers, with upgrades (one class per
-      tower).
-- [ ] Economy and lives: coins, selling towers, the flag as lives.
-- [ ] Map editor: paint terrain and road, place the landing point and the
-      flag, reject roads that don't connect them.
-- [ ] Built-in levels and the level select screen.
-- [ ] Screens: main menu, win, game over, credits for every asset pack.
-- [ ] Sounds and music.
-- [ ] Tune the numbers by playing.
-- [ ] Release v1.0.0.
-
-## Later
-
-Decisions left **[open]** in the GDD, to take once the full game plays well:
-
-- Ice cannon, with effects drawn in code as simple particles.
-- Campaign on the Map Pack's world map.
+## Done
+- #18 Demo moved to `dev.licaza.ageofaliens`, apart from the engine (ADR 0008).
+- #17 Game design document and roadmap.
+- #16 Game loop sleeps instead of busy-waiting, dead code removed, `./init.sh` usage documented.
+- #15 CI package names fixed.
+- #14 CI and releases with GitHub Actions (ADR 0007).
+- #13 JUnit unit tests and the first ADRs.
+- #12 google-java-format (ADR 0003).
+- #11 Packages renamed to `dev.licaza.temanahuiani` (ADR 0005).
+- #10 Docs updated after #6.
+- #9 Backlog and branch cleanup.
+- #8 Nix flake and docs.
+- #6 Polished play and edit scenes.
+- #5 Polished menu.
+- #4 Polished engine.
+- #3 Restructured into engine and demo.
+- #2 Completed the base tutorial game.
+- #1 Split into Java modules.
