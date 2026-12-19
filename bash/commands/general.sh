@@ -44,7 +44,7 @@ play() {
 
     java \
         --module-path src/mods \
-        --module dev.licaza.temanahuiani.demo/dev.licaza.temanahuiani.demo.main.Game  
+        --module dev.licaza.ageofaliens/dev.licaza.ageofaliens.main.Game  
 }
 
 # Show to the user all available commands 

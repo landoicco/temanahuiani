@@ -1,4 +1,4 @@
-module dev.licaza.temanahuiani.demo {
+module dev.licaza.ageofaliens {
     requires java.desktop;
 
     // Engine tools...

@@ -16,7 +16,7 @@ permissions:
 
 env:
   APP_NAME: Temanahuiani
-  MAIN_MODULE: dev.licaza.temanahuiani.demo/dev.licaza.temanahuiani.demo.main.Game
+  MAIN_MODULE: dev.licaza.ageofaliens/dev.licaza.ageofaliens.main.Game
 
 jobs:
   # Lint, build and test with the same tools as `nix develop .#ci`
