@@ -1,12 +1,12 @@
-package dev.licaza.temanahuiani.demo.ui;
+package dev.licaza.ageofaliens.ui;
 
-import static dev.licaza.temanahuiani.demo.configs.Colors.*;
-import static dev.licaza.temanahuiani.demo.configs.MediaSource.*;
-import static dev.licaza.temanahuiani.demo.configs.UIPositions.Playing.ActionBar.*;
-import static dev.licaza.temanahuiani.demo.main.GameStates.*;
+import static dev.licaza.ageofaliens.configs.Colors.*;
+import static dev.licaza.ageofaliens.configs.MediaSource.*;
+import static dev.licaza.ageofaliens.configs.UIPositions.Playing.ActionBar.*;
+import static dev.licaza.ageofaliens.main.GameStates.*;
 
-import dev.licaza.temanahuiani.demo.configs.Constants.Towers;
-import dev.licaza.temanahuiani.demo.scenes.Playing;
+import dev.licaza.ageofaliens.configs.Constants.Towers;
+import dev.licaza.ageofaliens.scenes.Playing;
 import dev.licaza.temanahuiani.engine.commons.actors.Tower;
 import dev.licaza.temanahuiani.engine.commons.misc.ColorPalette;
 import dev.licaza.temanahuiani.engine.commons.misc.IntPoint2D;

@@ -1,6 +1,6 @@
-package dev.licaza.temanahuiani.demo.scenes;
+package dev.licaza.ageofaliens.scenes;
 
-import dev.licaza.temanahuiani.demo.main.Game;
+import dev.licaza.ageofaliens.main.Game;
 
 import java.awt.image.BufferedImage;
 

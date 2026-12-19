@@ -1,6 +1,6 @@
-package dev.licaza.temanahuiani.demo.ui;
+package dev.licaza.ageofaliens.ui;
 
-import static dev.licaza.temanahuiani.demo.configs.Colors.*;
+import static dev.licaza.ageofaliens.configs.Colors.*;
 
 import dev.licaza.temanahuiani.engine.commons.misc.ColorPalette;
 import dev.licaza.temanahuiani.engine.tools.gui.MyButton;

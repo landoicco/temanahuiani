@@ -1,8 +1,8 @@
-package dev.licaza.temanahuiani.demo.scenes;
+package dev.licaza.ageofaliens.scenes;
 
-import static dev.licaza.temanahuiani.demo.main.GameStates.*;
+import static dev.licaza.ageofaliens.main.GameStates.*;
 
-import dev.licaza.temanahuiani.demo.main.Game;
+import dev.licaza.ageofaliens.main.Game;
 import dev.licaza.temanahuiani.engine.commons.api.SceneMethods;
 import dev.licaza.temanahuiani.engine.tools.gui.MyButton;
 

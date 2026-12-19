@@ -1,11 +1,11 @@
-package dev.licaza.temanahuiani.demo.scenes;
+package dev.licaza.ageofaliens.scenes;
 
-import static dev.licaza.temanahuiani.demo.configs.Managers.*;
-import static dev.licaza.temanahuiani.demo.configs.MediaSource.*;
+import static dev.licaza.ageofaliens.configs.Managers.*;
+import static dev.licaza.ageofaliens.configs.MediaSource.*;
 
-import dev.licaza.temanahuiani.demo.configs.Constants.*;
-import dev.licaza.temanahuiani.demo.main.Game;
-import dev.licaza.temanahuiani.demo.ui.ActionBar;
+import dev.licaza.ageofaliens.configs.Constants.*;
+import dev.licaza.ageofaliens.main.Game;
+import dev.licaza.ageofaliens.ui.ActionBar;
 import dev.licaza.temanahuiani.engine.commons.actors.Enemy;
 import dev.licaza.temanahuiani.engine.commons.actors.Tower;
 import dev.licaza.temanahuiani.engine.commons.api.SceneMethods;

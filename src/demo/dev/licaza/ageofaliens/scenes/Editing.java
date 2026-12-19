@@ -1,9 +1,9 @@
-package dev.licaza.temanahuiani.demo.scenes;
+package dev.licaza.ageofaliens.scenes;
 
-import static dev.licaza.temanahuiani.demo.configs.Constants.*;
+import static dev.licaza.ageofaliens.configs.Constants.*;
 
-import dev.licaza.temanahuiani.demo.main.Game;
-import dev.licaza.temanahuiani.demo.ui.ToolBar;
+import dev.licaza.ageofaliens.main.Game;
+import dev.licaza.ageofaliens.ui.ToolBar;
 import dev.licaza.temanahuiani.engine.commons.api.SceneMethods;
 import dev.licaza.temanahuiani.engine.commons.objects.PathPoint;
 import dev.licaza.temanahuiani.engine.commons.objects.Tile;
