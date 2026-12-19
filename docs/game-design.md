@@ -6,7 +6,8 @@ This document describes **Age of Aliens**, the demo game.
 
 - **Temanahuiani** is the engine: the repo, the `engine.*` modules and the
   build scripts. It knows nothing about aliens.
-- **Age of Aliens** is the demo game built on it, in the `demo` module.
+- **Age of Aliens** is the demo game built on it, in the
+  `dev.licaza.ageofaliens` module (`src/demo/`).
 
 The title is a playful nod to *Age of Empires*: same idea of managing
 resources to beat the enemy, but the enemy is a horde of cartoon aliens.

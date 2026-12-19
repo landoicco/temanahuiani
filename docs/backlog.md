@@ -6,10 +6,11 @@ Ideas and known issues to revisit. Remove an entry once it's done or discarded.
 
 ### One class per tower
 
-Replace the `int` constants and `switch` lookups in `demo.configs.Constants.Towers`
-with a class per tower (`Archer`, `Cannon`, `Wizard`) that defines its own
-defaults (cost, cooldown, range, damage). Solves the TODOs in
-`demo/configs/Constants.java` and `TowerManager.java` (`TowerSpecs`).
+Replace the `int` constants and `switch` lookups in
+`ageofaliens.configs.Constants.Towers` with a class per tower (`Archer`,
+`Cannon`, `Wizard`) that defines its own defaults (cost, cooldown, range,
+damage). Solves the TODOs in `ageofaliens/configs/Constants.java` and
+`TowerManager.java` (`TowerSpecs`).
 
 A base `Tower` class takes the defaults through its constructor, and each
 subclass passes its own `static final` values, e.g. `Cannon` with a range of
@@ -36,8 +37,9 @@ parked until the new terrain atlas is sourced. To resume it:
 - Restore the terrains removed by the PR (grass, water, roads) as sprite
   sheets.
 - Merge `master` into it: conflicts in `README.md` and `MediaSource.java`
-  (drop `ENEMIES`/`enemies.png`, removed in PR #6), plus the package rename
-  if it lands first.
+  (drop `ENEMIES`/`enemies.png`, removed in PR #6), plus both package
+  renames: `licaza.tdefender` → `dev.licaza.temanahuiani` (PR #11) and the
+  demo → `dev.licaza.ageofaliens` (ADR 0008).
 - Credit `favicon.png` in `src/res/LICENSES.txt`.
 - Clean up the code (the PR's "TODO: CLEAN CODE" commit).
 
@@ -64,8 +66,35 @@ which already reworks the tile system.
 The release app and its zips are still named after the engine (`APP_NAME:
 Temanahuiani` in `.github/workflows/ci.yml`, e.g.
 `Temanahuiani-v0.1.0-windows-x64.zip`). Rename them to Age of Aliens, and use
-the title in the game window and the main menu. The repo and the modules keep
-the Temanahuiani name.
+the title in the game window and the main menu. The repo and the engine
+modules keep the Temanahuiani name.
+
+### Generic engine
+
+Some rules of the old game still live in the engine, so a different game
+can't change them:
+
+- `engine.commons.misc.Constants` holds the old tower, enemy, projectile and
+  tile ids (`CANNON`, `ORC`, `BOMB`, `ROAD`...), duplicated in
+  `ageofaliens.configs.Constants`.
+- `ProjectileManager` hardcodes which tower fires which projectile, that
+  `BOMB` hits an area, that `CHAINS` slows enemies and that only `ARROW`
+  rotates.
+- `EnemyManager` and `PathFinding` treat tile id `ROAD` (`2`) as the only
+  walkable tile.
+
+The game should define these (tower and projectile specs, walkable tiles) and
+the engine only apply them. Best done with the grid work and PR #7, which
+rewrite tiles and managers anyway.
+
+### Merge the engine modules
+
+The engine is split into `commons`, `tools` and `core` (~1,900 lines), but
+nothing uses one without the others, `tools` already depends on `commons`,
+and `commons.misc` and `tools.helpers` overlap. A single
+`dev.licaza.temanahuiani.engine` module with internal packages would be
+simpler to build and to navigate. Decide it, with an ADR, once the engine is
+generic, so code isn't moved right before being rewritten.
 
 ### Local package command
 

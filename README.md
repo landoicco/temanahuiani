@@ -91,7 +91,7 @@ dev.licaza.temanahuiani.engine.tools      GUI widgets, resource loading, pathfin
         ▲
 dev.licaza.temanahuiani.engine.core       base game loop and managers
         ▲
-dev.licaza.temanahuiani.demo              Age of Aliens, the demo game: scenes, enemies, UI, assets
+dev.licaza.ageofaliens                    Age of Aliens, the demo game: scenes, enemies, UI, assets
 ```
 
 Each module only requires `java.desktop` from the JDK, plus the engine
