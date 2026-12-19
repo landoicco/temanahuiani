@@ -120,7 +120,6 @@ public class Menu extends GameScene implements SceneMethods {
 
     @Override
     public void mouseReleased(int x, int y) {
-        // Reset buttons
         bPlaying.resetBooleans();
         bEdit.resetBooleans();
         bCredits.resetBooleans();

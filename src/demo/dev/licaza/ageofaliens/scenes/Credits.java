@@ -48,7 +48,6 @@ public class Credits extends GameScene implements SceneMethods {
         g.setColor(BG_COLOR);
         g.fillRect(0, 0, 640, 800);
 
-        // Draw credits
         drawCodersSection(g);
         drawAssetsSection(g);
         drawFooterSection(g);

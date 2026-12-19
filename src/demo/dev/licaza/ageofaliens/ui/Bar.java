@@ -23,14 +23,12 @@ public abstract sealed class Bar permits ActionBar, ToolBar {
     }
 
     protected void drawButtonFeedback(Graphics g, MyButton b) {
-        // Set border color on MouseOver
         if (b.isMouseOver()) {
             g.setColor(BORDER_BASE_COLOR);
         } else {
             g.setColor(BORDER_HOVER_COLOR);
         }
 
-        // Set border color on MousePressed
         if (b.isMousePressed()) {
             g.setColor(BORDER_BASE_COLOR);
         }

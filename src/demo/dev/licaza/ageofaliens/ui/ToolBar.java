@@ -300,15 +300,12 @@ public final class ToolBar extends Bar {
         bMenu.draw(g);
         bSave.draw(g);
 
-        // Draw basic tile buttons
         drawBasicTileButtons(g, bGrass);
         drawBasicTileButtons(g, bWater);
 
-        // Draw Map tile buttons
         drawMapButtons(g);
         drawSelectedTile(g);
 
-        // Draw path definer buttons
         drawPathButton(g, bPathStart, pathStart);
         drawPathButton(g, bPathEnd, pathEnd);
     }
