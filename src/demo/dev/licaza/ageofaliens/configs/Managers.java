@@ -1,9 +1,9 @@
-package dev.licaza.temanahuiani.demo.configs;
+package dev.licaza.ageofaliens.configs;
 
-import static dev.licaza.temanahuiani.demo.configs.MediaSource.*;
+import static dev.licaza.ageofaliens.configs.MediaSource.*;
 
-import dev.licaza.temanahuiani.demo.actors.enemies.*;
-import dev.licaza.temanahuiani.demo.configs.Constants.*;
+import dev.licaza.ageofaliens.actors.enemies.*;
+import dev.licaza.ageofaliens.configs.Constants.*;
 import dev.licaza.temanahuiani.engine.commons.actors.*;
 import dev.licaza.temanahuiani.engine.commons.misc.IntArrayProvider;
 import dev.licaza.temanahuiani.engine.commons.objects.PathPoint;

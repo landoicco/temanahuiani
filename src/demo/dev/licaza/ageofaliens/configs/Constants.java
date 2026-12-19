@@ -1,4 +1,4 @@
-package dev.licaza.temanahuiani.demo.configs;
+package dev.licaza.ageofaliens.configs;
 
 public class Constants {
     public static class Tiles {

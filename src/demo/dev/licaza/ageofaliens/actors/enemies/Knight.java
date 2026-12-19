@@ -1,6 +1,6 @@
-package dev.licaza.temanahuiani.demo.actors.enemies;
+package dev.licaza.ageofaliens.actors.enemies;
 
-import static dev.licaza.temanahuiani.demo.configs.Constants.*;
+import static dev.licaza.ageofaliens.configs.Constants.*;
 
 import dev.licaza.temanahuiani.engine.commons.actors.Enemy;
 

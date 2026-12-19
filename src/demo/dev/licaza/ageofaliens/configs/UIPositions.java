@@ -1,4 +1,4 @@
-package dev.licaza.temanahuiani.demo.configs;
+package dev.licaza.ageofaliens.configs;
 
 import dev.licaza.temanahuiani.engine.commons.misc.IntPoint2D;
 
