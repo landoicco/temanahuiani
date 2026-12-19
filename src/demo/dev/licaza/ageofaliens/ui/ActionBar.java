@@ -22,7 +22,6 @@ import javax.sound.sampled.Clip;
 
 public final class ActionBar extends Bar {
 
-    // Get All Colors
     private static final Color BG_COLOR = GetColorFromPalette(ColorPalette.BACKGROUND);
     private static final Color ACCENT_ONE = GetColorFromPalette(ColorPalette.ACCENT_ONE);
     private static final Color ACCENT_TWO = GetColorFromPalette(ColorPalette.ACCENT_TWO);
@@ -30,16 +29,13 @@ public final class ActionBar extends Bar {
     private static final Color TEXT_COLOR = GetColorFromPalette(ColorPalette.TEXT);
     private static final Map<ColorPalette, Color> COLOR_MAP = GetColorMap();
 
-    // Get Audio Clips
     private static final Clip HOVER_CLIP = Sounds.GetAudioClip("HOVER");
     private static final Clip CLICK_CLIP = Sounds.GetAudioClip("CLICK");
     private static final Clip MONEY_CLIP = Sounds.GetAudioClip("MONEY");
 
-    // Get All Fonts
     private static final Font BASE_FONT = Fonts.GetBaseFont();
     private static final Font HEADER_FONT = Fonts.GetHeaderFont();
 
-    // Game Paused Label
     private static final IntPoint2D pGAME_OVER_LABEL = GetLabelPoint("GAME_OVER");
     private static final float GAME_OVER_FONT_SIZE = GetFloatValue("GAME_OVER_FONT_SIZE");
 
@@ -49,7 +45,6 @@ public final class ActionBar extends Bar {
     private MyButton[] towerButtons;
     private DecimalFormat formatter;
 
-    /** We use gold as the currency of this game */
     private int gold = 100, towerCostType;
 
     private int lives = 25;
@@ -106,12 +101,10 @@ public final class ActionBar extends Bar {
                 }
             }
 
-            // Tower adquired!
             for (MyButton b : towerButtons) {
                 if (b.getBounds().contains(x, y)) {
                     if (!isGoldEnoughForTower(b.getId())) return;
 
-                    // Play money sound
                     MONEY_CLIP.start();
 
                     selectedTower = new Tower(0, 0, -1, b.id);
@@ -191,11 +184,10 @@ public final class ActionBar extends Bar {
     }
 
     public void mouseReleased(int x, int y) {
-        // Reset audio clips
+        // Rewind the clips so they play from the start next time
         MONEY_CLIP.setFramePosition(0);
         CLICK_CLIP.setFramePosition(0);
 
-        // Reset buttons
         bMenu.resetBooleans();
         bPause.resetBooleans();
 
@@ -480,7 +472,6 @@ public final class ActionBar extends Bar {
     }
 
     private void sellTowerClicked() {
-        // Play money sound
         MONEY_CLIP.start();
 
         playing.removeTower(displayedTower);
@@ -491,7 +482,6 @@ public final class ActionBar extends Bar {
     }
 
     private void upgradeTowerClicked() {
-        // Play money sound
         MONEY_CLIP.start();
 
         playing.upgradeTower(displayedTower);

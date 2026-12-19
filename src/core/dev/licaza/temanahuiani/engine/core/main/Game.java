@@ -19,7 +19,6 @@ public class Game extends JFrame {
     protected Game(String title) {
         super(title);
 
-        // from JFrame...
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setResizable(false);

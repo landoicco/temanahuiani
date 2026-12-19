@@ -88,7 +88,6 @@ public class Enemy {
         health = 0;
     }
 
-    // For position fix
     public void setPosition(int x, int y) {
         this.x = x;
         this.y = y;
@@ -101,8 +100,6 @@ public class Enemy {
     public float getEnemySpeed() {
         return speed;
     }
-
-    // Getters
 
     public float getX() {
         return x;

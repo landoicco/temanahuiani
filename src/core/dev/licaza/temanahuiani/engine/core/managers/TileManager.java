@@ -27,7 +27,7 @@ public abstract class TileManager {
     }
 
     /**
-     * On charge of loading all 'List' objects with the images needed for the game.
+     * In charge of loading all 'List' objects with the images needed for the game.
      *
      * <p>This method should generate the 'tiles' object with each list entry being a sprite to be
      * showed on game.

@@ -11,8 +11,8 @@
 
 The engine modules know nothing about the demo. The demo extends engine
 classes (`Game` and the abstract managers) and fills in the game-specific
-parts. Some game rules still live in the engine; see "Generic engine" in the
-[backlog](backlog.md).
+parts. Some game rules still live in the engine; see D-005 in the
+[decisions](decisions.md).
 
 ## Game loop
 

@@ -14,7 +14,7 @@ import java.util.List;
 
 class LoadSaveTest {
 
-    // Levels are always 20x20 tiles
+    // Levels are 20x20 for now (D-002)
     private static final int SIZE = 20;
 
     // LoadSave appends ".txt" to the level name, so names are paths without it

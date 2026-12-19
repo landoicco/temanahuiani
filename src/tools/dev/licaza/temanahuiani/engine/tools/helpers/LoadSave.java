@@ -61,7 +61,6 @@ public class LoadSave {
             return;
         }
 
-        // If file do not exist, create one
         try {
             newLevel.createNewFile();
         } catch (IOException e) {

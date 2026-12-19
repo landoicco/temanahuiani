@@ -169,8 +169,6 @@ public final class Managers {
             createTiles();
         }
 
-        // Getters
-
         public ArrayList<Tile> getPlainRoads() {
             return plainRoads;
         }

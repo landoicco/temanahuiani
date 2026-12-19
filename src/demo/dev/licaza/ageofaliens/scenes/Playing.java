@@ -58,7 +58,6 @@ public class Playing extends GameScene implements SceneMethods {
         actionBar = new ActionBar(0, 640, 640, 160, this);
         loadLevel();
 
-        // Init managers...
         enemyManager =
                 new EnemyManager(
                         rewardPlayerCallback,
@@ -156,7 +155,6 @@ public class Playing extends GameScene implements SceneMethods {
 
     @Override
     public void render(Graphics g) {
-        // Make background music loop during gameplay
         BG_MUSIC.loop(Clip.LOOP_CONTINUOUSLY);
         drawLevel(g);
 
@@ -172,7 +170,7 @@ public class Playing extends GameScene implements SceneMethods {
 
     @Override
     public void mouseClicked(int x, int y) {
-        // Click on BottomBar
+        // Clicks below the map go to the action bar
         if (y >= 640) {
             actionBar.mouseClicked(x, y);
             return;
@@ -239,7 +237,6 @@ public class Playing extends GameScene implements SceneMethods {
     public void resetEverything() {
         actionBar.resetEverything();
 
-        // Managers
         enemyManager.reset();
         towerManager.reset();
         projectileManager.reset();
@@ -321,7 +318,6 @@ public class Playing extends GameScene implements SceneMethods {
         enemyManager.spawnEnemy(waveManager.getNextEnemy());
     }
 
-    /** On the tutorial, this name is called 'isTimeForNewEnemy' */
     private boolean shouldSpawnNewEnemy() {
         if (waveManager.shouldSpawnNewEnemy()) {
             if (waveManager.isThereEnemiesLeft()) {

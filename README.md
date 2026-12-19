@@ -20,8 +20,6 @@ no build tools, no libraries.
 who defends others (*te-* "people", *manahuia* "to defend", *-ni* "one who
 does"). A fitting name for a tower defense engine.
 
-<!-- TODO: Add link to the dictionary entry -->
-
 ## 🎯 Goals
 
 1. A fun learning project to understand how Java works at its roots, in the
@@ -115,7 +113,9 @@ Want to be sure there are no external dependencies? Run:
 ## 📚 Docs
 
 Architecture, build internals and the game programming patterns in use are
-documented in [`docs/`](docs/README.md).
+documented in [`docs/`](docs/README.md). Where the project stands and what
+comes next is in the [roadmap](docs/roadmap.md); why things are the way they
+are, in the [ADRs](docs/adr/README.md) and [decisions](docs/decisions.md).
 
 ## 🙏 Credits
 

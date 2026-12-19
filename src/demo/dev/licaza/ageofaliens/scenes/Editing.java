@@ -44,7 +44,7 @@ public class Editing extends GameScene implements SceneMethods {
 
     @Override
     public void mouseClicked(int x, int y) {
-        // Click on BottomBar
+        // Clicks below the map go to the toolbar
         if (y >= 640) {
             toolBar.mouseClicked(x, y);
         } else {
