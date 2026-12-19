@@ -35,13 +35,8 @@ public class MyButton {
     }
 
     public void draw(Graphics g) {
-        // Body
         drawBody(g);
-
-        // Border
         drawBorder(g);
-
-        // Text
         drawText(g);
     }
 

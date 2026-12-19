@@ -60,10 +60,10 @@ public abstract class TowerManager {
     public void addTower(Tower selectedTower, int xPos, int yPos) {
         int damage, range, cooldown;
 
-        // TODO: Find a good way to get tower specs. Maybe a TowerSpecs class
-        damage = 50; // GetDefaultDamage(selectedTower.getTowerType());
-        range = 100; // (int) GetDefaultRange(selectedTower.getTowerType());
-        cooldown = 60; // (int) GetDefaultCooldown(selectedTower.getTowerType());
+        // TODO: tower specs should come from the game (D-005, D-007)
+        damage = 50;
+        range = 100;
+        cooldown = 60;
 
         towers.add(
                 new Tower(

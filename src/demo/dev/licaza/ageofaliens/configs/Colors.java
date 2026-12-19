@@ -7,12 +7,6 @@ import java.util.Map;
 
 public class Colors {
 
-    // First Theme
-    // private static final Color BACKGROUND = Color.decode("#121212");
-    // private static final Color PRIMARY = Color.decode("#4B0082");
-    // private static final Color ACCENT = Color.decode("#39FF14");
-    // private static final Color TEXT = Color.decode("#E0E0E0");
-
     // Cozy theme
     private static final Color BACKGROUND = Color.decode("#D3D3D3");
     private static final Color PRIMARY = Color.decode("#C47E5A");

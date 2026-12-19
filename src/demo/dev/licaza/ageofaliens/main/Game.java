@@ -80,7 +80,6 @@ public class Game extends dev.licaza.temanahuiani.engine.core.main.Game {
         }
     }
 
-    // Getters
     public Render getRender() {
         return render;
     }

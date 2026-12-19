@@ -102,8 +102,6 @@ public class Enemy {
         return speed;
     }
 
-    // Getters
-
     public float getX() {
         return x;
     }

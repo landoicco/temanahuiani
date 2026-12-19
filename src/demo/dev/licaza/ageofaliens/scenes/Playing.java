@@ -321,7 +321,6 @@ public class Playing extends GameScene implements SceneMethods {
         enemyManager.spawnEnemy(waveManager.getNextEnemy());
     }
 
-    /** On the tutorial, this name is called 'isTimeForNewEnemy' */
     private boolean shouldSpawnNewEnemy() {
         if (waveManager.shouldSpawnNewEnemy()) {
             if (waveManager.isThereEnemiesLeft()) {

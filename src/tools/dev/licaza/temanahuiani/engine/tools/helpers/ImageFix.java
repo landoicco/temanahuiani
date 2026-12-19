@@ -5,7 +5,6 @@ import java.awt.image.BufferedImage;
 
 public class ImageFix {
 
-    // Rotate single image
     public static BufferedImage GetRotatedImage(BufferedImage img, int rotAngle) {
         int width = img.getWidth();
         int height = img.getHeight();
