@@ -1,6 +1,6 @@
-package dev.licaza.temanahuiani.demo.main;
+package dev.licaza.ageofaliens.main;
 
-import dev.licaza.temanahuiani.demo.inputs.*;
+import dev.licaza.ageofaliens.inputs.*;
 
 import java.awt.Dimension;
 import java.awt.Graphics;

@@ -1,8 +1,8 @@
-package dev.licaza.temanahuiani.demo.main;
+package dev.licaza.ageofaliens.main;
 
-import static dev.licaza.temanahuiani.demo.configs.Managers.TileManager;
+import static dev.licaza.ageofaliens.configs.Managers.TileManager;
 
-import dev.licaza.temanahuiani.demo.scenes.*;
+import dev.licaza.ageofaliens.scenes.*;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;

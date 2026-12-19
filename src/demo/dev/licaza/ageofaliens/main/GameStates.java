@@ -1,6 +1,6 @@
-package dev.licaza.temanahuiani.demo.main;
+package dev.licaza.ageofaliens.main;
 
-import static dev.licaza.temanahuiani.demo.configs.MediaSource.*;
+import static dev.licaza.ageofaliens.configs.MediaSource.*;
 
 import javax.sound.sampled.Clip;
 

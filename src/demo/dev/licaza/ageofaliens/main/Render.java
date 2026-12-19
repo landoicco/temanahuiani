@@ -1,4 +1,4 @@
-package dev.licaza.temanahuiani.demo.main;
+package dev.licaza.ageofaliens.main;
 
 import java.awt.Graphics;
 

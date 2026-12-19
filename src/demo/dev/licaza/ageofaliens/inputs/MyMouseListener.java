@@ -1,7 +1,7 @@
-package dev.licaza.temanahuiani.demo.inputs;
+package dev.licaza.ageofaliens.inputs;
 
-import dev.licaza.temanahuiani.demo.main.Game;
-import dev.licaza.temanahuiani.demo.main.GameStates;
+import dev.licaza.ageofaliens.main.Game;
+import dev.licaza.ageofaliens.main.GameStates;
 
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
