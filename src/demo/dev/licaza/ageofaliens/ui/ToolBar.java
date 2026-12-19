@@ -115,13 +115,11 @@ public final class ToolBar extends Bar {
         bMenu.setMouseOver(false);
         bSave.setMouseOver(false);
 
-        // Reset basic tile/path definer buttons
         bGrass.setMouseOver(false);
         bWater.setMouseOver(false);
         bPathStart.setMouseOver(false);
         bPathEnd.setMouseOver(false);
 
-        // Reset all tile buttons
         for (MyButton b : tilesMap.keySet()) {
             b.setMouseOver(false);
         }
@@ -173,20 +171,17 @@ public final class ToolBar extends Bar {
     }
 
     public void mouseReleased(int x, int y) {
-        // Reset audio effects
+        // Rewind the clip so it plays from the start next time
         CLICK_CLIP.setFramePosition(0);
 
-        // Reset buttons
         bMenu.resetBooleans();
         bSave.resetBooleans();
 
-        // Reset basic tile/path definer buttons
         bGrass.resetBooleans();
         bWater.resetBooleans();
         bPathStart.resetBooleans();
         bPathEnd.resetBooleans();
 
-        // Reset tile buttons
         for (MyButton b : tilesMap.keySet()) {
             b.resetBooleans();
         }

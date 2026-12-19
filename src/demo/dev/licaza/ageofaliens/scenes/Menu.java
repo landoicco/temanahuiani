@@ -45,8 +45,7 @@ public class Menu extends GameScene implements SceneMethods {
 
     @Override
     public void render(Graphics g) {
-        // Play background music
-        menuClip.loop(Clip.LOOP_CONTINUOUSLY); // Loop indefinitely
+        menuClip.loop(Clip.LOOP_CONTINUOUSLY);
 
         // Draw background
         g.setColor(BG_COLOR);
@@ -97,7 +96,7 @@ public class Menu extends GameScene implements SceneMethods {
             hoverClip.start();
             bQuit.setMouseOver(true);
         } else {
-            // Restart position of hover audio clip
+            // Rewind the clip so it plays from the start next time
             hoverClip.setFramePosition(0);
         }
     }
@@ -125,7 +124,7 @@ public class Menu extends GameScene implements SceneMethods {
         bCredits.resetBooleans();
         bQuit.resetBooleans();
 
-        // Reset click audio clip
+        // Rewind the clip so it plays from the start next time
         clickClip.setFramePosition(0);
     }
 

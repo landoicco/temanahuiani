@@ -45,7 +45,6 @@ public final class ActionBar extends Bar {
     private MyButton[] towerButtons;
     private DecimalFormat formatter;
 
-    /** We use gold as the currency of this game */
     private int gold = 100, towerCostType;
 
     private int lives = 25;
@@ -106,7 +105,6 @@ public final class ActionBar extends Bar {
                 if (b.getBounds().contains(x, y)) {
                     if (!isGoldEnoughForTower(b.getId())) return;
 
-                    // Play money sound
                     MONEY_CLIP.start();
 
                     selectedTower = new Tower(0, 0, -1, b.id);
@@ -186,11 +184,10 @@ public final class ActionBar extends Bar {
     }
 
     public void mouseReleased(int x, int y) {
-        // Reset audio clips
+        // Rewind the clips so they play from the start next time
         MONEY_CLIP.setFramePosition(0);
         CLICK_CLIP.setFramePosition(0);
 
-        // Reset buttons
         bMenu.resetBooleans();
         bPause.resetBooleans();
 
@@ -475,7 +472,6 @@ public final class ActionBar extends Bar {
     }
 
     private void sellTowerClicked() {
-        // Play money sound
         MONEY_CLIP.start();
 
         playing.removeTower(displayedTower);
@@ -486,7 +482,6 @@ public final class ActionBar extends Bar {
     }
 
     private void upgradeTowerClicked() {
-        // Play money sound
         MONEY_CLIP.start();
 
         playing.upgradeTower(displayedTower);

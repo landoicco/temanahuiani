@@ -23,14 +23,12 @@ public class Game extends dev.licaza.temanahuiani.engine.core.main.Game {
     private final Runnable updateGameCallback = this::updateGame;
 
     public Game() {
-        // from parent 'Game' class
         super("Cannons... fuck yeah!");
         setUpdateGameCallback(updateGameCallback);
         createDefaultLevel("default_level");
 
         initClasses();
 
-        // from JFrame...
         add(gameScreen);
         pack();
         setVisible(true);
