@@ -15,7 +15,9 @@ permissions:
   contents: read
 
 env:
-  APP_NAME: Temanahuiani
+  APP_NAME: Age of Aliens
+  # Launcher, folder and zip names: no spaces, safe on every OS
+  APP_FILE: AgeOfAliens
   MAIN_MODULE: dev.licaza.ageofaliens/dev.licaza.ageofaliens.main.Game
 
 jobs:
@@ -76,12 +78,12 @@ jobs:
         run: |
           jpackage \
             --type app-image \
-            --name "$APP_NAME" \
+            --name "$APP_FILE" \
             --module-path mods \
             --module "$MAIN_MODULE" \
             --dest dist
 
-      # e.g. Temanahuiani-v0.1.0-windows-x64.zip; manual runs use the commit
+      # e.g. AgeOfAliens-v0.1.0-windows-x64.zip; manual runs use the commit
       # instead of the tag. The arch tells Intel and Apple Silicon Macs apart.
       - name: Zip app image
         id: zip
@@ -89,13 +91,13 @@ jobs:
           version="${GITHUB_REF_NAME}"
           [[ "$GITHUB_REF" == refs/tags/v* ]] || version="${GITHUB_SHA::7}"
           arch=$(echo "$RUNNER_ARCH" | tr "[:upper:]" "[:lower:]")
-          file="${APP_NAME}-${version}-${{ matrix.platform }}-${arch}.zip"
+          file="${APP_FILE}-${version}-${{ matrix.platform }}-${arch}.zip"
           cd dist
           case "${{ matrix.platform }}" in
-            windows) 7z a "../$file" "$APP_NAME" ;;
+            windows) 7z a "../$file" "$APP_FILE" ;;
             # ditto keeps the .app bundle's symlinks and permissions
-            macos)   ditto -c -k --keepParent "$APP_NAME.app" "../$file" ;;
-            linux)   zip -r "../$file" "$APP_NAME" ;;
+            macos)   ditto -c -k --keepParent "$APP_FILE.app" "../$file" ;;
+            linux)   zip -r "../$file" "$APP_FILE" ;;
           esac
           echo "file=$file" >> "$GITHUB_OUTPUT"
 
