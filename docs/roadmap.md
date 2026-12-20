@@ -9,7 +9,7 @@ _Updated 2026-12-19_
 - **Done:** CI `APP_NAME: Age of Aliens` for the release title, `APP_FILE: AgeOfAliens` for launcher, folder and zip names; window title; menu title, centered; README.
 - **In progress / uncommitted:** all of the above, waiting for a play test.
 - **Next:** check the menu title in game, commit, PR; then the assets (Next 2).
-- **Open questions:** are the `Bar` border colors inverted on hover? (see Loose ends)
+- **Open questions:** none.
 
 ## Next
 1. Ship the app as Age of Aliens: CI app name, window title, main menu.
@@ -36,7 +36,7 @@ _Updated 2026-12-19_
 ## Loose ends
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on the grid work (D-002).
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
-- `Bar.drawButtonFeedback` uses the base border color on hover and the hover color otherwise; waits on confirming it in game.
+- `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
 - `EnemyManager.updateEnemyMove` is dead (private, `@Deprecated`, never called) and `TowerManager` has an empty `else`; waits on a code PR.
 
 ## On the radar
