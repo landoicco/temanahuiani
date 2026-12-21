@@ -8,12 +8,14 @@ import java.util.List;
 
 /**
  * The sprites the game design uses, by cell in the Kenney sheets (D-012). Named for what they show;
- * which tower or level uses each one is decided where it's used.
+ * which tower or level uses each one is decided where it's used. Each sheet's cell size is in
+ * D-012.
  */
 public final class SheetCells {
 
     private SheetCells() {}
 
+    /** A sprite's position in a sheet, counted from 0. */
     public record Cell(int column, int row) {}
 
     private static SpriteSheet load(String file, int cellWidth, int cellHeight) {
@@ -21,7 +23,10 @@ public final class SheetCells {
                 ResourcesLoader.Sprites.LoadSpriteFromFile(new File(file)), cellWidth, cellHeight);
     }
 
-    /** Kenney's Tower Defense (top-down): terrain, towers and projectiles. */
+    /**
+     * Kenney's Tower Defense (top-down): terrain, towers and projectiles. Road tiles are not named
+     * here: the tile system picks them (D-004).
+     */
     public static final class TowerDefense {
         public static final String FILE = "towerDefense_tilesheet.png";
 
@@ -38,7 +43,6 @@ public final class SheetCells {
         public static final Cell TURRET_TWO_ROCKETS = new Cell(21, 8);
         public static final Cell TURRET_ONE_ROCKET = new Cell(22, 8);
         public static final Cell TURRET_CANNON = new Cell(19, 9);
-        // The rocket turrets without their rockets, once fired
         public static final Cell TURRET_TWO_ROCKETS_EMPTY = new Cell(21, 9);
         public static final Cell TURRET_ONE_ROCKET_EMPTY = new Cell(22, 9);
 
@@ -85,6 +89,7 @@ public final class SheetCells {
         /** Facing the viewer, legs moving: the pack has no side view. */
         public final List<Cell> walk;
 
+        /** Standing, facing the viewer. */
         public final Cell front;
 
         /** The pack's climbing pose, the only one seen from the back. */
@@ -104,7 +109,10 @@ public final class SheetCells {
         }
     }
 
-    /** Kenney's Platformer Pack Remastered, items sheet: the flag and coins. */
+    /**
+     * Kenney's Platformer Pack Remastered, items sheet: coins. The flags on this sheet are in
+     * {@link Flag}.
+     */
     public static final class Items {
         public static final String FILE = "spritesheet_items.png";
 

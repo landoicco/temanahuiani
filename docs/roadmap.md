@@ -6,14 +6,14 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-21_
 - **Branch:** `feature/import_assets`: import the Kenney sheets and the fonts, credited and with named sprites (Next 1).
-- **Done:** the five sheets the GDD uses copied unedited to `src/res` (`towerDefense_tilesheet`, `mapPack_tilesheet`, `spritesheet_players`, `spritesheet_items`, `spritesheet_hud`); the game doesn't use them yet. Fonts replaced by the files from Google Fonts' GitHub repo (they differ from the old ones), each with its OFL text; sheets and fonts credited in `LICENSES.txt`. Named sprite cells in `ageofaliens.configs.SheetCells`, checked against the real sheets in `SheetCellsTest`; road transition tiles left to the tile system (D-004).
+- **Done:** the Kenney sheets the GDD uses, copied unedited to `src/res` (D-012), and the fonts re-sourced from Google Fonts with their OFL texts (they differ from the old ones); all credited in `LICENSES.txt`. Sprites named in `SheetCells`, checked by `SheetCellsTest`; road transition tiles left to the tile system (D-004). The game doesn't draw any of it yet.
 - **In progress / uncommitted:** nothing.
-- **Next:** `/handoff`, PR and merge; then remove the old assets and rewrite `LICENSES.txt` (Next 2).
+- **Next:** `/handoff`, PR and merge; then remove the old assets and their block in `LICENSES.txt` (Next 2).
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next
 1. Assets: import the sprites the GDD uses (terrain, roads, water, towers, projectiles, aliens, flag, coins, hearts) as unedited sheets cut with `SpriteSheet` (D-012), and the fonts (D-001).
-2. Assets: remove the old ones and rewrite `src/res/LICENSES.txt` from scratch (D-001).
+2. Assets: remove the old ones and their entries in `src/res/LICENSES.txt` (D-001).
 3. Engine: configurable tile and grid size, 1280×768 logical resolution scaled to the window (D-002).
 4. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
 5. Engine: make it generic, the game defines tower, projectile and walkable tile rules (D-005).

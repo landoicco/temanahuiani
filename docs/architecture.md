@@ -72,6 +72,7 @@ the demo's enemies and tiles.
 | `Constants`   | Tile types, plus enemy, projectile and tower ids and their stats       |
 | `Colors`      | UI color palette                                                       |
 | `MediaSource` | Fonts, sounds and sprite sheets, loaded once from the classpath (copied from `src/res`) |
+| `SheetCells`  | Names of the sprite cells in the Kenney sheets copied to `src/res` (D-012); not drawn yet |
 | `Managers`    | The demo implementations of the engine managers                        |
 | `UIPositions` | Where each UI element goes on each scene (`Menu`, `Editing`, `Playing`, `Credits`) |
 
