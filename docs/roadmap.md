@@ -6,10 +6,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-21_
 - **Branch:** `feature/import_assets`: import the Kenney sheets and the fonts, credited and with named sprites (Next 1).
-- **Done:** the five sheets the GDD uses copied unedited to `src/res` (`towerDefense_tilesheet`, `mapPack_tilesheet`, `spritesheet_players`, `spritesheet_items`, `spritesheet_hud`); the game doesn't use them yet. Fonts replaced by the files from Google Fonts' GitHub repo (they differ from the old ones), each with its OFL text; sheets and fonts credited in `LICENSES.txt`.
+- **Done:** the five sheets the GDD uses copied unedited to `src/res` (`towerDefense_tilesheet`, `mapPack_tilesheet`, `spritesheet_players`, `spritesheet_items`, `spritesheet_hud`); the game doesn't use them yet. Fonts replaced by the files from Google Fonts' GitHub repo (they differ from the old ones), each with its OFL text; sheets and fonts credited in `LICENSES.txt`. Named sprite cells in `ageofaliens.configs.SheetCells`, checked against the real sheets in `SheetCellsTest`; road transition tiles left to the tile system (D-004).
 - **In progress / uncommitted:** nothing.
-- **Next:** check the menus' text in game with the new fonts; then named sprite cells in `ageofaliens.configs`, checked against the real sheets in a test.
-- **Open questions:** none.
+- **Next:** `/handoff`, PR and merge; then remove the old assets and rewrite `LICENSES.txt` (Next 2).
+- **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next
 1. Assets: import the sprites the GDD uses (terrain, roads, water, towers, projectiles, aliens, flag, coins, hearts) as unedited sheets cut with `SpriteSheet` (D-012), and the fonts (D-001).
