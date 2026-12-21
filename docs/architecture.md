@@ -5,7 +5,7 @@
 | Module                                   | Role                                                         |
 | ---------------------------------------- | ------------------------------------------------------------ |
 | `dev.licaza.temanahuiani.engine.commons` | Shared types: `Enemy`, `Tower`, `Wave`, `Tile`, `Projectile`, `PathPoint`, the `SceneMethods` interface and constants |
-| `dev.licaza.temanahuiani.engine.tools`   | Helpers: GUI buttons, sprite/level loading (`LoadSave`), audio and font loading, image rotation, pathfinding |
+| `dev.licaza.temanahuiani.engine.tools`   | Helpers: GUI buttons, sprite/level loading (`LoadSave`), sprite sheet cutting (`SpriteSheet`), audio and font loading, image rotation, pathfinding |
 | `dev.licaza.temanahuiani.engine.core`    | The base `Game` window and loop, plus the managers           |
 | `dev.licaza.ageofaliens`                 | Age of Aliens, the demo game built on top of the engine      |
 
@@ -71,7 +71,7 @@ the demo's enemies and tiles.
 | ------------- | ---------------------------------------------------------------------- |
 | `Constants`   | Tile types, plus enemy, projectile and tower ids and their stats       |
 | `Colors`      | UI color palette                                                       |
-| `MediaSource` | Fonts, sounds and sprite atlases, loaded once from the classpath (copied from `src/res`) |
+| `MediaSource` | Fonts, sounds and sprite sheets, loaded once from the classpath (copied from `src/res`) |
 | `Managers`    | The demo implementations of the engine managers                        |
 | `UIPositions` | Where each UI element goes on each scene (`Menu`, `Editing`, `Playing`, `Credits`) |
 
