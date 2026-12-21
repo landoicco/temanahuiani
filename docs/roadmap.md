@@ -5,10 +5,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-21_
-- **Branch:** `feature/tilesheets`: tilesheets for the Kenney sprites, cut by grid or XML atlas (D-012).
-- **Done:** the four Kenney packs downloaded and unzipped in `all_assets/`; sheet formats checked; D-012 written.
+- **Branch:** `feature/tilesheets`: tilesheets for the Kenney sprites, cut by grid cell (D-012).
+- **Done:** the four Kenney packs downloaded and unzipped in `all_assets/`; sheet formats checked; D-012 written; the engine's `SpriteSheet` with unit tests, not used by the game yet.
 - **In progress / uncommitted:** nothing.
-- **Next:** the engine's sprite sheet type with unit tests; then import the sprites and fonts (Next 2).
+- **Next:** `/handoff`, PR and merge; then import the sprites and fonts with `SpriteSheet` (Next 2).
 - **Open questions:** none.
 
 ## Next
