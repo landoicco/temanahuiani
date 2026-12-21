@@ -1,13 +1,24 @@
-I DO NOT OWN ANY OF THE ASSETS USED FOR THIS PROJECT.
+Third-party assets in this folder, with their source and license (D-001).
 
-All resources listed on the credits, are listed below:
+Sprites: Kenney (www.kenney.nl), CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). Sheets copied unedited.
+
+towerDefense_tilesheet.png -> Tower Defense (top-down), https://kenney.nl/assets/tower-defense-top-down
+mapPack_tilesheet.png -> Map Pack, https://kenney.nl/assets/map-pack
+spritesheet_players.png -> Platformer Pack Remastered, https://kenney.nl/assets/platformer-pack-remastered
+spritesheet_items.png -> Platformer Pack Remastered, https://kenney.nl/assets/platformer-pack-remastered
+spritesheet_hud.png -> Platformer Pack Remastered, https://kenney.nl/assets/platformer-pack-remastered
+
+Fonts: SIL Open Font License 1.1, full text and copyright next to each font.
+Files from https://github.com/google/fonts, renamed.
+
+patrick-hand.ttf -> Patrick Hand (ofl/patrickhand/PatrickHand-Regular.ttf), OFL-patrick-hand.txt
+caveat-brush.ttf -> Caveat Brush (ofl/caveatbrush/CaveatBrush-Regular.ttf), OFL-caveat-brush.txt
+
+Old assets, being replaced (D-001):
 
 051_use_item_01.wav -> https://opengameart.org/content/10-retro-rpg-menu-sounds
 070_Equip_10.wav ->  https://opengameart.org/content/10-retro-rpg-menu-sounds
 Menu-3-1.mp3 -> https://opengameart.org/content/some-unused-menu-stuff
 
 spriteAtlas -> https://static1.squarespace.com/static/6084530dee3c2836c3604d97/t/616f3f607b3b502c4f4a64b9/1634680684762/spriteatlas_ep26.png
-
-
-Patrick Hand -> https://fonts.google.com/specimen/Patrick+Hand
-Caveat Brush -> https://fonts.google.com/specimen/Caveat+Brush

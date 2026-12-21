@@ -5,31 +5,29 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-21_
-- **Branch:** `feature/tilesheets`: tilesheets for the Kenney sprites, cut by grid cell (D-012).
-- **Done:** the four Kenney packs (Game Icons included) unzipped in `all_assets/`, sheet formats checked; D-012; the engine's `SpriteSheet` with unit tests, not used by the game yet; docs review applied. Ready to merge.
+- **Branch:** `feature/import_assets`: import the Kenney sheets and the fonts, credited and with named sprites (#22).
+- **Done:** the Kenney sheets the GDD uses, copied unedited to `src/res` (D-012), and the fonts re-sourced from Google Fonts with their OFL texts (they differ from the old ones); all credited in `LICENSES.txt`. Sprites named in `SheetCells`, checked by `SheetCellsTest`; road transition tiles left to the tile system (D-004). The game doesn't draw any of it yet. Docs review applied. Ready to merge.
 - **In progress / uncommitted:** nothing.
-- **Next:** merge; then import the sprites with `SpriteSheet` and the fonts (Next 1).
-- **Open questions:** none.
+- **Next:** merge; then the grid work, which moves the game to the Kenney sheets and removes the old assets (Next 1).
+- **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next
-1. Assets: import the sprites the GDD uses (terrain, roads, water, towers, projectiles, aliens, flag, coins, hearts) as unedited sheets cut with `SpriteSheet` (D-012), and the fonts (D-001).
-2. Assets: remove the old ones and rewrite `src/res/LICENSES.txt` from scratch (D-001).
-3. Engine: configurable tile and grid size, 1280×768 logical resolution scaled to the window (D-002).
-4. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
-5. Engine: make it generic, the game defines tower, projectile and walkable tile rules (D-005).
-6. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
-7. v0.1.0: aliens with directional sprites and the `hit` pose.
-8. v0.1.0: towers with a base and a turret that rotates towards its target.
-9. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
-10. v0.1.0: first release.
-11. Full game: the five aliens and the three towers with upgrades (D-007).
-12. Full game: economy and lives (coins, selling towers, the flag as lives).
-13. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
-14. Full game: built-in levels and the level select screen.
-15. Full game: screens (main menu, win, game over, credits for every asset pack).
-16. Full game: sounds and music.
-17. Full game: tune the numbers by playing.
-18. Release v1.0.0.
+1. Engine: configurable tile and grid size, 1280×768 logical resolution scaled to the window (D-002), moving the game to the Kenney sheets and removing the old assets and their entries in `src/res/LICENSES.txt` (D-001).
+2. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
+3. Engine: make it generic, the game defines tower, projectile and walkable tile rules (D-005).
+4. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
+5. v0.1.0: aliens with directional sprites and the `hit` pose.
+6. v0.1.0: towers with a base and a turret that rotates towards its target.
+7. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
+8. v0.1.0: first release.
+9. Full game: the five aliens and the three towers with upgrades (D-007).
+10. Full game: economy and lives (coins, selling towers, the flag as lives).
+11. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
+12. Full game: built-in levels and the level select screen.
+13. Full game: screens (main menu, win, game over, credits for every asset pack).
+14. Full game: sounds and music.
+15. Full game: tune the numbers by playing.
+16. Release v1.0.0.
 
 ## Loose ends
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on the grid work (D-002).
@@ -45,6 +43,7 @@ _Updated 2026-12-21_
 - Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
 
 ## Done
+- #22 Kenney sheets and fonts imported and credited, with named sprite cells (D-012).
 - #21 Kenney sprites from tilesheets cut by grid cell (D-012), and the engine's `SpriteSheet`.
 - #20 Shipped as Age of Aliens: CI app and zip names, window title, main menu.
 - #19 Standard state docs (`AGENTS.md`, roadmap, decisions) and code comment cleanup.
