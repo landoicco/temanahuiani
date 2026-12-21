@@ -6,9 +6,9 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-21_
 - **Branch:** `feature/import_assets`: import the Kenney sheets and the fonts, credited and with named sprites (Next 1).
-- **Done:** the five sheets the GDD uses copied unedited to `src/res` (`towerDefense_tilesheet`, `mapPack_tilesheet`, `spritesheet_players`, `spritesheet_items`, `spritesheet_hud`); the game doesn't use them yet.
+- **Done:** the five sheets the GDD uses copied unedited to `src/res` (`towerDefense_tilesheet`, `mapPack_tilesheet`, `spritesheet_players`, `spritesheet_items`, `spritesheet_hud`); the game doesn't use them yet. Fonts replaced by the files from Google Fonts' GitHub repo (they differ from the old ones), each with its OFL text; sheets and fonts credited in `LICENSES.txt`.
 - **In progress / uncommitted:** nothing.
-- **Next:** fonts from Google Fonts' GitHub repo with their OFL, credited in `LICENSES.txt` with the sheets; then named sprite cells in `ageofaliens.configs`, checked against the real sheets in a test.
+- **Next:** check the menus' text in game with the new fonts; then named sprite cells in `ageofaliens.configs`, checked against the real sheets in a test.
 - **Open questions:** none.
 
 ## Next
