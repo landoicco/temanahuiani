@@ -77,9 +77,9 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** not yet: the details will settle during the grid work.
 - **Revisit when:** the grid work (Next 5) starts.
 
-### D-012 · 2026-12-21 · Kenney sprites from tilesheets, cut in code
+### D-012 · 2026-12-21 · Kenney sprites from tilesheets, cut by grid cell
 - **Status:** Accepted
-- **Context:** each Kenney pack ships loose PNGs and sheets. *Tower Defense (top-down)* (`towerDefense_tilesheet.png`, 23×13) and *Map Pack* (`mapPack_tilesheet.png`, 17×12) are grids of 64 px tiles with no spacing; *Platformer Pack Remastered* packs sprites of mixed sizes (aliens are 128×256) with an XML atlas (`<SubTexture name x y width height/>`). Packs come from `https://kenney.nl/assets/<pack>` and live unzipped in `all_assets/`.
-- **Decision:** copy the sheets to `src/res` unedited. The engine gets a sprite sheet type that cuts by grid cell (tile size, margin and spacing configurable) or by name from a Kenney XML atlas, read with the JDK's `javax.xml` (`requires java.xml`); the game picks which sprite it uses.
+- **Context:** each Kenney pack ships loose PNGs and sheets, all uniform grids with no spacing: *Tower Defense (top-down)* (`towerDefense_tilesheet.png`, 23×13 cells of 64 px), *Map Pack* (`mapPack_tilesheet.png`, 17×12 of 64 px), and *Platformer Pack Remastered*'s `spritesheet_players.png` (128×256 cells), `spritesheet_items.png` and `spritesheet_hud.png` (128×128). Packs come from `https://kenney.nl/assets/<pack>` and live unzipped in `all_assets/`.
+- **Decision:** copy the sheets to `src/res` unedited. The engine's `SpriteSheet` cuts a sprite by column and row, with the cell's width and height set per sheet; the game names the sprites it uses as constants.
 - **Why:** a few files in `src/res` instead of hundreds; unedited sheets can be downloaded again and credited as they are.
-- **Rejected:** loose PNGs, too many files; hardcoding the Platformer Pack's coordinates in the game, which breaks silently if a sheet changes.
+- **Rejected:** loose PNGs, too many files; reading the Platformer Pack's XML atlases (`javax.xml`) to cut by name: every sprite in those sheets sits on the grid, so the XML only adds names, at the cost of a new module and a second way to cut.
