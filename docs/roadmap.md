@@ -6,9 +6,9 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-21_
 - **Branch:** `feature/import_assets`: import the Kenney sheets and the fonts, credited and with named sprites (Next 1).
-- **Done:** the Kenney sheets the GDD uses, copied unedited to `src/res` (D-012), and the fonts re-sourced from Google Fonts with their OFL texts (they differ from the old ones); all credited in `LICENSES.txt`. Sprites named in `SheetCells`, checked by `SheetCellsTest`; road transition tiles left to the tile system (D-004). The game doesn't draw any of it yet.
+- **Done:** the Kenney sheets the GDD uses, copied unedited to `src/res` (D-012), and the fonts re-sourced from Google Fonts with their OFL texts (they differ from the old ones); all credited in `LICENSES.txt`. Sprites named in `SheetCells`, checked by `SheetCellsTest`; road transition tiles left to the tile system (D-004). The game doesn't draw any of it yet. Docs review applied. Ready to merge.
 - **In progress / uncommitted:** nothing.
-- **Next:** `/handoff`, PR and merge; then remove the old assets and their block in `LICENSES.txt` (Next 2).
+- **Next:** merge; then remove the old assets and their block in `LICENSES.txt` (Next 2).
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next
@@ -45,6 +45,7 @@ _Updated 2026-12-21_
 - Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
 
 ## Done
+- #22 Kenney sheets and fonts imported and credited, with named sprite cells (D-012).
 - #21 Kenney sprites from tilesheets cut by grid cell (D-012), and the engine's `SpriteSheet`.
 - #20 Shipped as Age of Aliens: CI app and zip names, window title, main menu.
 - #19 Standard state docs (`AGENTS.md`, roadmap, decisions) and code comment cleanup.
