@@ -5,10 +5,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-21_
-- **Branch:** `feature/tilesheets`: tilesheets for the Kenney sprites, cut by grid cell (D-012).
-- **Done:** the four Kenney packs (Game Icons included) unzipped in `all_assets/`, sheet formats checked; D-012; the engine's `SpriteSheet` with unit tests, not used by the game yet; docs review applied. Ready to merge.
+- **Branch:** `feature/import_assets`: import the Kenney sheets and the fonts, credited and with named sprites (Next 1).
+- **Done:** the five sheets the GDD uses copied unedited to `src/res` (`towerDefense_tilesheet`, `mapPack_tilesheet`, `spritesheet_players`, `spritesheet_items`, `spritesheet_hud`); the game doesn't use them yet.
 - **In progress / uncommitted:** nothing.
-- **Next:** merge; then import the sprites with `SpriteSheet` and the fonts (Next 1).
+- **Next:** fonts from Google Fonts' GitHub repo with their OFL, credited in `LICENSES.txt` with the sheets; then named sprite cells in `ageofaliens.configs`, checked against the real sheets in a test.
 - **Open questions:** none.
 
 ## Next
