@@ -40,7 +40,10 @@ public final class SpriteSheet {
         return image.getHeight() / cellHeight;
     }
 
-    /** The sprite at the given cell, counted from 0 at the top left. */
+    /**
+     * The sprite at the given cell, counted from 0 at the top left; it shares pixels with the
+     * sheet.
+     */
     public BufferedImage sprite(int column, int row) {
         if (column < 0 || column >= columns() || row < 0 || row >= rows()) {
             throw new IndexOutOfBoundsException(

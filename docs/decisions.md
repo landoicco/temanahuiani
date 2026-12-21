@@ -79,7 +79,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 
 ### D-012 · 2026-12-21 · Kenney sprites from tilesheets, cut by grid cell
 - **Status:** Accepted
-- **Context:** each Kenney pack ships loose PNGs and sheets, all uniform grids with no spacing: *Tower Defense (top-down)* (`towerDefense_tilesheet.png`, 23×13 cells of 64 px), *Map Pack* (`mapPack_tilesheet.png`, 17×12 of 64 px), and *Platformer Pack Remastered*'s `spritesheet_players.png` (128×256 cells), `spritesheet_items.png` and `spritesheet_hud.png` (128×128). Packs come from `https://kenney.nl/assets/<pack>` and live unzipped in `all_assets/`.
+- **Context:** each Kenney pack (`https://kenney.nl/assets/<pack>`) ships loose PNGs plus sheets laid out as uniform grids with no spacing: *Tower Defense (top-down)* (`towerDefense_tilesheet.png`, 23×13 cells of 64 px), *Map Pack* (`mapPack_tilesheet.png`, 17×12 of 64 px) and *Platformer Pack Remastered* (`spritesheet_players.png`, 128×256 cells; `spritesheet_items.png` and `spritesheet_hud.png`, 128×128).
 - **Decision:** copy the sheets to `src/res` unedited. The engine's `SpriteSheet` cuts a sprite by column and row, with the cell's width and height set per sheet; the game names the sprites it uses as constants.
 - **Why:** a few files in `src/res` instead of hundreds; unedited sheets can be downloaded again and credited as they are.
-- **Rejected:** loose PNGs, too many files; reading the Platformer Pack's XML atlases (`javax.xml`) to cut by name: every sprite in those sheets sits on the grid, so the XML only adds names, at the cost of a new module and a second way to cut.
+- **Rejected:** loose PNGs, too many files; reading the Platformer Pack's XML atlases (`javax.xml`) to cut by name: every sprite in those sheets sits on the grid, so the XML only adds names, at the cost of a `java.xml` dependency and a second way to cut.

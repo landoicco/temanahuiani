@@ -6,14 +6,14 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-21_
 - **Branch:** `feature/tilesheets`: tilesheets for the Kenney sprites, cut by grid cell (D-012).
-- **Done:** the four Kenney packs downloaded and unzipped in `all_assets/`; sheet formats checked; D-012 written; the engine's `SpriteSheet` with unit tests, not used by the game yet.
+- **Done:** the four Kenney packs (Game Icons included) downloaded and unzipped in `all_assets/`; sheet formats checked; D-012 written; the engine's `SpriteSheet` with unit tests, not used by the game yet.
 - **In progress / uncommitted:** nothing.
-- **Next:** `/handoff`, PR and merge; then import the sprites and fonts with `SpriteSheet` (Next 2).
+- **Next:** `/handoff`, PR and merge; then import the sprites with `SpriteSheet` and the fonts (Next 2).
 - **Open questions:** none.
 
 ## Next
 1. Assets: decide loose PNGs or tilesheets for the Kenney sprites in `src/res`.
-2. Assets: import the sprites the GDD uses (terrain, roads, water, towers, projectiles, aliens, flag, coins, hearts) and the fonts (D-001).
+2. Assets: import the sprites the GDD uses (terrain, roads, water, towers, projectiles, aliens, flag, coins, hearts) as unedited sheets cut with `SpriteSheet` (D-012), and the fonts (D-001).
 3. Assets: remove the old ones and rewrite `src/res/LICENSES.txt` from scratch (D-001).
 4. Engine: configurable tile and grid size, 1280×768 logical resolution scaled to the window (D-002).
 5. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
