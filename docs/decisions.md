@@ -76,3 +76,10 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Decision:** write it as an ADR, superseding D-002.
 - **Why:** not yet: the details will settle during the grid work.
 - **Revisit when:** the grid work (Next 5) starts.
+
+### D-012 · 2026-12-21 · Kenney sprites from tilesheets, cut in code
+- **Status:** Accepted
+- **Context:** each Kenney pack ships loose PNGs and sheets. *Tower Defense (top-down)* (`towerDefense_tilesheet.png`, 23×13) and *Map Pack* (`mapPack_tilesheet.png`, 17×12) are grids of 64 px tiles with no spacing; *Platformer Pack Remastered* packs sprites of mixed sizes (aliens are 128×256) with an XML atlas (`<SubTexture name x y width height/>`). Packs come from `https://kenney.nl/assets/<pack>` and live unzipped in `all_assets/`.
+- **Decision:** copy the sheets to `src/res` unedited. The engine gets a sprite sheet type that cuts by grid cell (tile size, margin and spacing configurable) or by name from a Kenney XML atlas, read with the JDK's `javax.xml` (`requires java.xml`); the game picks which sprite it uses.
+- **Why:** a few files in `src/res` instead of hundreds; unedited sheets can be downloaded again and credited as they are.
+- **Rejected:** loose PNGs, too many files; hardcoding the Platformer Pack's coordinates in the game, which breaks silently if a sheet changes.

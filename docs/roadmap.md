@@ -4,11 +4,11 @@ The way to **Age of Aliens** on the **Temanahuiani** engine. Details live in
 the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
-_Updated 2026-12-20_
-- **Branch:** `feature/ship_as_age_of_aliens`: the app, window and menu say Age of Aliens; ready to merge.
-- **Done:** played locally; a manual CI run (`workflow_dispatch`) made the three `AgeOfAliens-*.zip` with the right names.
+_Updated 2026-12-21_
+- **Branch:** `feature/tilesheets`: tilesheets for the Kenney sprites, cut by grid or XML atlas (D-012).
+- **Done:** the four Kenney packs downloaded and unzipped in `all_assets/`; sheet formats checked; D-012 written.
 - **In progress / uncommitted:** nothing.
-- **Next:** merge; then decide loose PNGs or tilesheets for the Kenney sprites (Next 1).
+- **Next:** the engine's sprite sheet type with unit tests; then import the sprites and fonts (Next 2).
 - **Open questions:** none.
 
 ## Next
