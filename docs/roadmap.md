@@ -9,9 +9,9 @@ _Updated 2026-12-21_
   - **A:** tile and grid size as engine config; level files store their width and height. The game stays at 32 px, 20×20. With tests.
   - **B:** fixed logical resolution scaled to the window, mouse coordinates divided by the scale; no hardcoded pixel checks (`y < 640`, `* 32`).
   - **C:** the game at 64 px, 20×10, 1280×768, drawn with `SheetCells`; `UIPositions` redone; the old assets and their `LICENSES.txt` block removed; a new default level; aliens use the front-facing `walk` until directional sprites (Next 5).
-- **Done:** ADR 0009 promotes D-002 (D-011).
-- **In progress / uncommitted:** ADR 0009.
-- **Next:** the grid config and the new level format (PR A).
+- **Done:** ADR 0009 promotes D-002 (D-011). The game sets a `Grid` (tile size, columns, rows) that the engine reads instead of `32` and `400`; level files start with their columns and rows, and files in the old format are rejected. `EnemyManager`'s dead legacy pathfinding removed. Tests for `Grid` and the level format. The game plays as before.
+- **In progress / uncommitted:** nothing.
+- **Next:** handoff and merge PR A; then PR B.
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next
@@ -36,7 +36,7 @@ _Updated 2026-12-21_
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on the grid work (ADR 0009).
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
-- `EnemyManager.updateEnemyMove` is dead (private, `@Deprecated`, never called) and `TowerManager` has an empty `else`; waits on a code PR.
+- `TowerManager` has an empty `else`; waits on a code PR.
 
 ## On the radar
 - Ice cannon, with effects drawn in code as simple particles (GDD **[open]**).
