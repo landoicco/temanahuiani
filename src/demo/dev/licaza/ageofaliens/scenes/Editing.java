@@ -27,7 +27,7 @@ public class Editing extends GameScene implements SceneMethods {
         super(game);
 
         loadLevel();
-        toolBar = new ToolBar(0, 640, 640, 160, this);
+        toolBar = new ToolBar(0, GRID.height(), LOGICAL_WIDTH, ACTION_BAR_HEIGHT, this);
     }
 
     public void update() {
@@ -45,7 +45,7 @@ public class Editing extends GameScene implements SceneMethods {
     @Override
     public void mouseClicked(int x, int y) {
         // Clicks below the map go to the toolbar
-        if (y >= 640) {
+        if (y >= GRID.height()) {
             toolBar.mouseClicked(x, y);
         } else {
             changeTile(mouseX, mouseY);
@@ -54,19 +54,19 @@ public class Editing extends GameScene implements SceneMethods {
 
     @Override
     public void mouseMoved(int x, int y) {
-        if (y >= 640) {
+        if (y >= GRID.height()) {
             toolBar.mouseMoved(x, y);
             drawSelected = false;
         } else {
-            mouseX = (x / 32) * 32;
-            mouseY = (y / 32) * 32;
+            mouseX = (x / GRID.tileSize()) * GRID.tileSize();
+            mouseY = (y / GRID.tileSize()) * GRID.tileSize();
             drawSelected = true;
         }
     }
 
     @Override
     public void mousePressed(int x, int y) {
-        if (y >= 640) {
+        if (y >= GRID.height()) {
             toolBar.mousePressed(x, y);
         }
     }
@@ -84,7 +84,7 @@ public class Editing extends GameScene implements SceneMethods {
 
     @Override
     public void mouseDragged(int x, int y) {
-        if (y < 640) {
+        if (y < GRID.height()) {
             changeTile(x, y);
         }
     }
@@ -112,8 +112,8 @@ public class Editing extends GameScene implements SceneMethods {
             return;
         }
 
-        int tileX = x / 32;
-        int tileY = y / 32;
+        int tileX = x / GRID.tileSize();
+        int tileY = y / GRID.tileSize();
 
         if (selectedTile.getId() >= 0) {
 
@@ -143,9 +143,13 @@ public class Editing extends GameScene implements SceneMethods {
             for (int j = 0; j < lvl[i].length; j++) {
                 int id = lvl[i][j];
                 if (isAnimation(id)) {
-                    g.drawImage(getSprite(id, animationIndex), j * 32, i * 32, null);
+                    g.drawImage(
+                            getSprite(id, animationIndex),
+                            j * GRID.tileSize(),
+                            i * GRID.tileSize(),
+                            null);
                 } else {
-                    g.drawImage(getSprite(id), j * 32, i * 32, null);
+                    g.drawImage(getSprite(id), j * GRID.tileSize(), i * GRID.tileSize(), null);
                 }
             }
         }
@@ -153,16 +157,30 @@ public class Editing extends GameScene implements SceneMethods {
 
     private void drawSelectedTile(Graphics g) {
         if (selectedTile != null && drawSelected) {
-            g.drawImage(selectedTile.getSprite(), mouseX, mouseY, 32, 32, null);
+            g.drawImage(
+                    selectedTile.getSprite(),
+                    mouseX,
+                    mouseY,
+                    GRID.tileSize(),
+                    GRID.tileSize(),
+                    null);
         }
     }
 
     private void drawPathPoints(Graphics g) {
         if (start != null) {
-            g.drawImage(toolBar.getStartPathImg(), start.xCord() * 32, start.yCord() * 32, null);
+            g.drawImage(
+                    toolBar.getStartPathImg(),
+                    start.xCord() * GRID.tileSize(),
+                    start.yCord() * GRID.tileSize(),
+                    null);
         }
         if (end != null) {
-            g.drawImage(toolBar.getEndPathImg(), end.xCord() * 32, end.yCord() * 32, null);
+            g.drawImage(
+                    toolBar.getEndPathImg(),
+                    end.xCord() * GRID.tileSize(),
+                    end.yCord() * GRID.tileSize(),
+                    null);
         }
     }
 }

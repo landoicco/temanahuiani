@@ -1,6 +1,8 @@
 package dev.licaza.ageofaliens.scenes;
 
 import static dev.licaza.ageofaliens.configs.Colors.*;
+import static dev.licaza.ageofaliens.configs.Constants.LOGICAL_HEIGHT;
+import static dev.licaza.ageofaliens.configs.Constants.LOGICAL_WIDTH;
 import static dev.licaza.ageofaliens.configs.MediaSource.*;
 import static dev.licaza.ageofaliens.configs.UIPositions.Menu.*;
 
@@ -49,7 +51,7 @@ public class Menu extends GameScene implements SceneMethods {
 
         // Draw background
         g.setColor(BG_COLOR);
-        g.fillRect(0, 0, 640, 800);
+        g.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
 
         drawHeader(g);
         drawButtons(g);
@@ -171,7 +173,7 @@ public class Menu extends GameScene implements SceneMethods {
         g.setColor(TEXT_COLOR);
 
         String title = "Age of Aliens";
-        int xPos = (640 - g.getFontMetrics().stringWidth(title)) / 2;
+        int xPos = (LOGICAL_WIDTH - g.getFontMetrics().stringWidth(title)) / 2;
 
         g.drawString(title, xPos, 180);
     }

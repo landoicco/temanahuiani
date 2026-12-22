@@ -2,110 +2,48 @@ package dev.licaza.ageofaliens.inputs;
 
 import dev.licaza.ageofaliens.main.Game;
 import dev.licaza.ageofaliens.main.GameStates;
+import dev.licaza.temanahuiani.engine.commons.api.SceneMethods;
 
+import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
+import java.util.Optional;
+import java.util.function.BiFunction;
 
+/** Forwards mouse events to the current scene in logical coordinates (ADR 0009). */
 public class MyMouseListener implements MouseListener, MouseMotionListener {
 
-    private Game game;
+    private interface SceneEvent {
+        void send(SceneMethods scene, int x, int y);
+    }
 
-    public MyMouseListener(Game game) {
+    private final Game game;
+    private final BiFunction<Integer, Integer, Optional<Point>> toLogical;
+
+    public MyMouseListener(Game game, BiFunction<Integer, Integer, Optional<Point>> toLogical) {
         this.game = game;
+        this.toLogical = toLogical;
     }
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        if (e.getButton() == MouseEvent.BUTTON1)
-            switch (GameStates.gameState) {
-                case MENU:
-                    game.getMenu().mouseClicked(e.getX(), e.getY());
-                    break;
-                case PLAYING:
-                    game.getPlaying().mouseClicked(e.getX(), e.getY());
-                    break;
-                case CREDITS:
-                    game.getCredits().mouseClicked(e.getX(), e.getY());
-                    break;
-                case EDIT:
-                    game.getEditing().mouseClicked(e.getX(), e.getY());
-                    break;
-                case GAME_OVER:
-                    game.getGameOver().mouseClicked(e.getX(), e.getY());
-                    break;
-                default:
-                    break;
-            }
+        if (e.getButton() == MouseEvent.BUTTON1) forward(e, SceneMethods::mouseClicked);
     }
 
     @Override
     public void mousePressed(MouseEvent e) {
-        switch (GameStates.gameState) {
-            case MENU:
-                game.getMenu().mousePressed(e.getX(), e.getY());
-                break;
-            case PLAYING:
-                game.getPlaying().mousePressed(e.getX(), e.getY());
-                break;
-            case CREDITS:
-                game.getCredits().mousePressed(e.getX(), e.getY());
-                break;
-            case EDIT:
-                game.getEditing().mousePressed(e.getX(), e.getY());
-                break;
-            case GAME_OVER:
-                game.getGameOver().mousePressed(e.getX(), e.getY());
-                break;
-            default:
-                break;
-        }
+        forward(e, SceneMethods::mousePressed);
     }
 
     @Override
     public void mouseMoved(MouseEvent e) {
-        switch (GameStates.gameState) {
-            case MENU:
-                game.getMenu().mouseMoved(e.getX(), e.getY());
-                break;
-            case PLAYING:
-                game.getPlaying().mouseMoved(e.getX(), e.getY());
-                break;
-            case CREDITS:
-                game.getCredits().mouseMoved(e.getX(), e.getY());
-                break;
-            case EDIT:
-                game.getEditing().mouseMoved(e.getX(), e.getY());
-                break;
-            case GAME_OVER:
-                game.getGameOver().mouseMoved(e.getX(), e.getY());
-                break;
-            default:
-                break;
-        }
+        forward(e, SceneMethods::mouseMoved);
     }
 
     @Override
     public void mouseReleased(MouseEvent e) {
-        switch (GameStates.gameState) {
-            case MENU:
-                game.getMenu().mouseReleased(e.getX(), e.getY());
-                break;
-            case PLAYING:
-                game.getPlaying().mouseReleased(e.getX(), e.getY());
-                break;
-            case CREDITS:
-                game.getCredits().mouseReleased(e.getX(), e.getY());
-                break;
-            case EDIT:
-                game.getEditing().mouseReleased(e.getX(), e.getY());
-                break;
-            case GAME_OVER:
-                game.getGameOver().mouseReleased(e.getX(), e.getY());
-                break;
-            default:
-                break;
-        }
+        forward(e, SceneMethods::mouseReleased);
     }
 
     @Override
@@ -116,21 +54,22 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        switch (GameStates.gameState) {
-            case MENU:
-                game.getMenu().mouseDragged(e.getX(), e.getY());
-                break;
-            case PLAYING:
-                game.getPlaying().mouseDragged(e.getX(), e.getY());
-                break;
-            case CREDITS:
-                game.getCredits().mouseDragged(e.getX(), e.getY());
-                break;
-            case EDIT:
-                game.getEditing().mouseDragged(e.getX(), e.getY());
-                break;
-            default:
-                break;
-        }
+        forward(e, SceneMethods::mouseDragged);
+    }
+
+    // Events in the bars around the game are dropped: scenes would read them
+    // as positions off the map
+    private void forward(MouseEvent e, SceneEvent event) {
+        toLogical.apply(e.getX(), e.getY()).ifPresent(p -> event.send(currentScene(), p.x, p.y));
+    }
+
+    private SceneMethods currentScene() {
+        return switch (GameStates.gameState) {
+            case MENU -> game.getMenu();
+            case PLAYING -> game.getPlaying();
+            case CREDITS -> game.getCredits();
+            case EDIT -> game.getEditing();
+            case GAME_OVER -> game.getGameOver();
+        };
     }
 }

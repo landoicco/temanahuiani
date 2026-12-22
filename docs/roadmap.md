@@ -5,17 +5,17 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-21_
-- **Branch:** `feature/configurable_grid`: PR A (#23) of the grid work (Next 1), split in three PRs that each leave the game playable:
-  - **A:** tile and grid size as engine config; level files store their width and height. The game stays at 32 px, 20×20. With tests.
+- **Branch:** `feature/scaled_resolution`: PR B (#24) of the grid work (Next 1), split in three PRs that each leave the game playable:
+  - **A (#23, merged):** tile and grid size as engine config; level files store their width and height.
   - **B:** fixed logical resolution scaled to the window, mouse coordinates divided by the scale; no hardcoded pixel checks (`y < 640`, `* 32`).
   - **C:** the game at 64 px, 20×10, 1280×768, drawn with `SheetCells`; `UIPositions` redone; the old assets and their `LICENSES.txt` block removed; a new default level; aliens use the front-facing `walk` until directional sprites (Next 5).
-- **Done:** ADR 0009 promotes D-002 (D-011). The game sets a `Grid` (tile size, columns, rows) that the engine reads instead of `32` and `400`; level files start with their columns and rows, and files in the old format are rejected. `EnemyManager`'s dead legacy pathfinding removed. Tests for `Grid` and the level format. The game plays as before. Docs review applied; ADRs migrated to the standard format (a Date line). Ready to merge.
+- **Done:** the engine's `ScaledScreen` and `Viewport` draw the game at its logical size scaled to the window; the window is resizable; the mouse listener sends logical coordinates and drops events in the bars; scenes, bars and `ProjectileManager` take positions from `Grid` and the logical size instead of `32`, `640` and `800`. Left for C: the old atlas cuts and `UIPositions`. Docs review applied. Ready to merge.
 - **In progress / uncommitted:** nothing.
-- **Next:** merge PR A; then PR B on a new branch: `Game` draws at the logical size (`Grid` plus the action bar) scaled to the window, and the scenes, `ProjectileManager` and `Editing` take positions from `Grid` instead of `32` and `640`.
+- **Next:** merge PR B; then PR C on a new branch, starting with drawing the terrain from `SheetCells` at 64 px on a new 20×10 default level.
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next
-1. Engine: configurable tile and grid size, 1280×768 logical resolution scaled to the window (ADR 0009), moving the game to the Kenney sheets and removing the old assets and their entries in `src/res/LICENSES.txt` (D-001).
+1. Engine: the game at 64 px on 20×10, 1280×768 (ADR 0009; the configurable grid and the scaling are done), moving the game to the Kenney sheets and removing the old assets and their entries in `src/res/LICENSES.txt` (D-001).
 2. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
 3. Engine: make it generic, the game defines tower, projectile and walkable tile rules (D-005).
 4. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
@@ -46,6 +46,7 @@ _Updated 2026-12-21_
 - Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
 
 ## Done
+- #24 Logical resolution scaled to a resizable window, no pixel literals in scenes (ADR 0009, grid work B).
 - #23 Grid size as engine config and level files that store their size (ADR 0009, grid work A).
 - #22 Kenney sheets and fonts imported and credited, with named sprite cells (D-012).
 - #21 Kenney sprites from tilesheets cut by grid cell (D-012), and the engine's `SpriteSheet`.

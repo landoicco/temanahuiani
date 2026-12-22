@@ -1,32 +1,30 @@
 package dev.licaza.ageofaliens.main;
 
+import static dev.licaza.ageofaliens.configs.Constants.LOGICAL_HEIGHT;
+import static dev.licaza.ageofaliens.configs.Constants.LOGICAL_WIDTH;
+
 import dev.licaza.ageofaliens.inputs.*;
+import dev.licaza.temanahuiani.engine.core.main.ScaledScreen;
 
-import java.awt.Dimension;
-import java.awt.Graphics;
+import java.awt.Graphics2D;
 
-import javax.swing.JPanel;
-
-public class GameScreen extends JPanel {
+public class GameScreen extends ScaledScreen {
     private Game game;
-    private Dimension size;
     private MyMouseListener mouseListener;
     private KeyboardListener keyboardListener;
 
     public GameScreen(Game game) {
+        super(LOGICAL_WIDTH, LOGICAL_HEIGHT);
         this.game = game;
-        setPanelSize();
     }
 
     @Override
-    public void paintComponent(Graphics g) {
-        super.paintComponent(g);
-
+    protected void render(Graphics2D g) {
         game.getRender().render(g);
     }
 
     public void initInputs() {
-        mouseListener = new MyMouseListener(game);
+        mouseListener = new MyMouseListener(game, this::toLogical);
         keyboardListener = new KeyboardListener(game);
 
         addMouseListener(mouseListener);
@@ -34,12 +32,5 @@ public class GameScreen extends JPanel {
         addKeyListener(keyboardListener);
 
         requestFocus();
-    }
-
-    private void setPanelSize() {
-        size = new Dimension(640, 800);
-        setMinimumSize(size);
-        setPreferredSize(size);
-        setMaximumSize(size);
     }
 }

@@ -6,7 +6,7 @@
 | ---------------------------------------- | ------------------------------------------------------------ |
 | `dev.licaza.temanahuiani.engine.commons` | Shared types: `Enemy`, `Tower`, `Wave`, `Tile`, `Projectile`, `PathPoint`, the `SceneMethods` interface and constants |
 | `dev.licaza.temanahuiani.engine.tools`   | Helpers: GUI buttons, sprite/level loading (`LoadSave`), sprite sheet cutting (`SpriteSheet`), audio and font loading, image rotation, pathfinding |
-| `dev.licaza.temanahuiani.engine.core`    | The base `Game` window and loop, plus the managers           |
+| `dev.licaza.temanahuiani.engine.core`    | The base `Game` window and loop, the `ScaledScreen` panel (logical size scaled to the window), plus the managers |
 | `dev.licaza.ageofaliens`                 | Age of Aliens, the demo game built on top of the engine      |
 
 The engine modules know nothing about the demo. The demo extends engine
@@ -16,11 +16,17 @@ parts. Some game rules still live in the engine; see D-005 in the
 
 ## Game loop
 
-`core.main.Game` is a `JFrame` that runs the loop on its own thread:
+`core.main.Game` is a resizable `JFrame` that runs the loop on its own thread:
 
 - **Update** at 60 UPS: calls the update callback set by the subclass.
 - **Render** at 120 FPS: calls `repaint()`, which ends up in
-  `GameScreen.paintComponent()`.
+  `ScaledScreen.paintComponent()`, which calls `GameScreen.render()` and
+  then `Render`.
+
+`core.main.ScaledScreen` is the panel the game draws on. It draws at a fixed
+logical size, scaled to fit the window and centered between black bars
+(`Viewport` does the math), so scenes never see the window size
+([ADR 0009](adr/0009-configurable-grid-and-scaled-logical-resolution.md)).
 
 ## States and scenes
 
@@ -39,8 +45,10 @@ implementing `SceneMethods`:
 | `GAME_OVER` | `GameOver` |
 
 Every frame, `ageofaliens.main.Game` (update) and `Render` (draw) switch on the
-current state and delegate to the matching scene. Mouse and keyboard
-listeners in `ageofaliens.inputs` forward events the same way.
+current state and delegate to the matching scene. The mouse listener in
+`ageofaliens.inputs` turns window coordinates into logical ones
+(`ScaledScreen.toLogical`), drops events in the black bars and forwards the
+rest to the current scene; the keyboard listener forwards events as they come.
 
 ## Managers
 

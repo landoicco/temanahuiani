@@ -1,5 +1,8 @@
 package dev.licaza.ageofaliens.scenes;
 
+import static dev.licaza.ageofaliens.configs.Constants.ACTION_BAR_HEIGHT;
+import static dev.licaza.ageofaliens.configs.Constants.GRID;
+import static dev.licaza.ageofaliens.configs.Constants.LOGICAL_WIDTH;
 import static dev.licaza.ageofaliens.configs.Managers.*;
 import static dev.licaza.ageofaliens.configs.MediaSource.*;
 
@@ -53,7 +56,7 @@ public class Playing extends GameScene implements SceneMethods {
         super(game);
         this.game = game;
 
-        actionBar = new ActionBar(0, 640, 640, 160, this);
+        actionBar = new ActionBar(0, GRID.height(), LOGICAL_WIDTH, ACTION_BAR_HEIGHT, this);
         loadLevel();
 
         enemyManager =
@@ -65,7 +68,7 @@ public class Playing extends GameScene implements SceneMethods {
                         start,
                         end);
         towerManager = new TowerManager(enemiesSupplier, shootEnemyConsumer);
-        projectileManager = new ProjectileManager(enemiesSupplier);
+        projectileManager = new ProjectileManager(game.getGrid(), enemiesSupplier);
         waveManager = new WaveManager();
     }
 
@@ -153,7 +156,7 @@ public class Playing extends GameScene implements SceneMethods {
     @Override
     public void mouseClicked(int x, int y) {
         // Clicks below the map go to the action bar
-        if (y >= 640) {
+        if (y >= GRID.height()) {
             actionBar.mouseClicked(x, y);
             return;
         } else {
@@ -175,17 +178,17 @@ public class Playing extends GameScene implements SceneMethods {
 
     @Override
     public void mouseMoved(int x, int y) {
-        if (y >= 640) {
+        if (y >= GRID.height()) {
             actionBar.mouseMoved(x, y);
         } else {
-            mouseX = (x / 32) * 32;
-            mouseY = (y / 32) * 32;
+            mouseX = (x / GRID.tileSize()) * GRID.tileSize();
+            mouseY = (y / GRID.tileSize()) * GRID.tileSize();
         }
     }
 
     @Override
     public void mousePressed(int x, int y) {
-        if (y >= 640) {
+        if (y >= GRID.height()) {
             actionBar.mousePressed(x, y);
         }
     }
@@ -247,11 +250,11 @@ public class Playing extends GameScene implements SceneMethods {
 
     private void drawHighlight(Graphics g) {
         g.setColor(Color.WHITE);
-        g.drawRect(mouseX, mouseY, 32, 32);
+        g.drawRect(mouseX, mouseY, GRID.tileSize(), GRID.tileSize());
     }
 
     private boolean isTileGrass(int x, int y) {
-        int id = lvl[y / 32][x / 32];
+        int id = lvl[y / GRID.tileSize()][x / GRID.tileSize()];
         int tyleType = game.getTileManager().getTile(id).getTileType();
         return tyleType == Tiles.GRASS;
     }
@@ -282,9 +285,13 @@ public class Playing extends GameScene implements SceneMethods {
             for (int j = 0; j < lvl[i].length; j++) {
                 int id = lvl[i][j];
                 if (isAnimation(id)) {
-                    g.drawImage(getSprite(id, animationIndex), j * 32, i * 32, null);
+                    g.drawImage(
+                            getSprite(id, animationIndex),
+                            j * GRID.tileSize(),
+                            i * GRID.tileSize(),
+                            null);
                 } else {
-                    g.drawImage(getSprite(id), j * 32, i * 32, null);
+                    g.drawImage(getSprite(id), j * GRID.tileSize(), i * GRID.tileSize(), null);
                 }
             }
         }

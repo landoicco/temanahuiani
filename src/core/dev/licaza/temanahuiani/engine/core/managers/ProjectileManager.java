@@ -5,6 +5,7 @@ import static dev.licaza.temanahuiani.engine.commons.misc.Constants.Towers.*;
 
 import dev.licaza.temanahuiani.engine.commons.actors.Enemy;
 import dev.licaza.temanahuiani.engine.commons.actors.Tower;
+import dev.licaza.temanahuiani.engine.commons.misc.Grid;
 import dev.licaza.temanahuiani.engine.commons.objects.Projectile;
 
 import java.awt.Graphics;
@@ -18,13 +19,15 @@ import java.util.function.Supplier;
 public abstract class ProjectileManager {
     private ArrayList<Projectile> projectiles = new ArrayList<>();
     private ArrayList<Explosion> explosions = new ArrayList<>();
+    private final Grid grid;
     private Supplier<List<Enemy>> enemiesSupplier;
 
     private int projectileID;
 
     protected BufferedImage[] projectileImages, explosionImages;
 
-    public ProjectileManager(Supplier<List<Enemy>> enemiesSupplier) {
+    public ProjectileManager(Grid grid, Supplier<List<Enemy>> enemiesSupplier) {
+        this.grid = grid;
         this.enemiesSupplier = enemiesSupplier;
 
         loadProjectileImages();
@@ -199,12 +202,13 @@ public abstract class ProjectileManager {
                         null);
     }
 
+    // Projectiles chase enemies, which only walk on the map
     private boolean isProjectileOutOfBounds(Projectile p) {
-        if (p.getPosition().x >= 0)
-            if (p.getPosition().x <= 640)
-                if (p.getPosition().y >= 0) if (p.getPosition().y <= 800) return false;
-
-        return true;
+        Point2D.Float position = p.getPosition();
+        return position.x < 0
+                || position.x > grid.width()
+                || position.y < 0
+                || position.y > grid.height();
     }
 
     /** Since only here we care about explosions, it stays here */
