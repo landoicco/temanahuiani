@@ -1,6 +1,7 @@
 package dev.licaza.ageofaliens.ui;
 
 import static dev.licaza.ageofaliens.configs.Colors.*;
+import static dev.licaza.ageofaliens.configs.Constants.GRID;
 import static dev.licaza.ageofaliens.configs.MediaSource.*;
 import static dev.licaza.ageofaliens.configs.UIPositions.Playing.ActionBar.*;
 import static dev.licaza.ageofaliens.main.GameStates.*;
@@ -370,7 +371,7 @@ public final class ActionBar extends Bar {
 
     private void drawDisplayedTowerBorder(Graphics g) {
         g.setColor(ACCENT_TWO);
-        g.drawRect(displayedTower.getX(), displayedTower.getY(), 32, 32);
+        g.drawRect(displayedTower.getX(), displayedTower.getY(), GRID.tileSize(), GRID.tileSize());
     }
 
     private void drawDisplayedTowerRange(Graphics g) {

@@ -9,9 +9,9 @@ _Updated 2026-12-21_
   - **A (#23, merged):** tile and grid size as engine config; level files store their width and height.
   - **B:** fixed logical resolution scaled to the window, mouse coordinates divided by the scale; no hardcoded pixel checks (`y < 640`, `* 32`).
   - **C:** the game at 64 px, 20×10, 1280×768, drawn with `SheetCells`; `UIPositions` redone; the old assets and their `LICENSES.txt` block removed; a new default level; aliens use the front-facing `walk` until directional sprites (Next 5).
-- **Done:** the engine's `ScaledScreen` draws the game at its logical size (map plus action bar), scaled to the window and centered between black bars (`Viewport`, tested); the window is resizable; the mouse listener sends scenes logical coordinates and drops events in the bars.
+- **Done:** the engine's `ScaledScreen` draws the game at its logical size (map plus action bar), scaled to the window and centered between black bars (`Viewport`, tested); the window is resizable; the mouse listener sends scenes logical coordinates and drops events in the bars. Scenes, the action and tool bars and `ProjectileManager` take positions from `Grid` and the logical size instead of `32`, `640` and `800`; what's left is the old atlas cuts and `UIPositions`, both replaced in C.
 - **In progress / uncommitted:** nothing.
-- **Next:** scenes, `ProjectileManager` and the bars take positions from `Grid` and the logical size instead of `32`, `640` and `800`.
+- **Next:** docs review, handoff and merge PR B; then PR C.
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next

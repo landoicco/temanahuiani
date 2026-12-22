@@ -21,8 +21,8 @@ import javax.sound.sampled.*;
 public final class Managers {
     public static final class ProjectileManager
             extends dev.licaza.temanahuiani.engine.core.managers.ProjectileManager {
-        public ProjectileManager(Supplier<List<Enemy>> enemiesSupplier) {
-            super(enemiesSupplier);
+        public ProjectileManager(Grid grid, Supplier<List<Enemy>> enemiesSupplier) {
+            super(grid, enemiesSupplier);
         }
 
         @Override

@@ -1,6 +1,8 @@
 package dev.licaza.ageofaliens.scenes;
 
 import static dev.licaza.ageofaliens.configs.Colors.*;
+import static dev.licaza.ageofaliens.configs.Constants.LOGICAL_HEIGHT;
+import static dev.licaza.ageofaliens.configs.Constants.LOGICAL_WIDTH;
 import static dev.licaza.ageofaliens.configs.MediaSource.*;
 import static dev.licaza.ageofaliens.configs.UIPositions.Credits.*;
 
@@ -46,7 +48,7 @@ public class Credits extends GameScene implements SceneMethods {
     public void render(Graphics g) {
         // Draw background
         g.setColor(BG_COLOR);
-        g.fillRect(0, 0, 640, 800);
+        g.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
 
         drawCodersSection(g);
         drawAssetsSection(g);
