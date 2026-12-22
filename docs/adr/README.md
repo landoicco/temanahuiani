@@ -15,6 +15,7 @@ rejected or deferred ideas go in [decisions.md](../decisions.md).
 | [0006](0006-nix-dev-shells-for-development-and-ci.md)        | Nix dev shells for development and CI            | Accepted |
 | [0007](0007-ci-and-releases-with-github-actions.md)          | CI and releases with GitHub Actions and `jpackage` app images | Accepted |
 | [0008](0008-game-package-apart-from-the-engine.md)           | Game in `dev.licaza.ageofaliens`, apart from the engine | Accepted |
+| [0009](0009-configurable-grid-and-scaled-logical-resolution.md) | Configurable grid, logical resolution scaled to the window | Accepted |
 
 ## Writing a new one
 

@@ -9,7 +9,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** respect licenses, and don't build levels or releases on assets that will be replaced.
 
 ### D-002 · 2026-11-12 · 64 px tiles on a 20×10 grid, 1280×768 logical resolution
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0009](adr/0009-configurable-grid-and-scaled-logical-resolution.md)
 - **Context:** the Kenney packs are 64×64; the code assumes 32 px tiles and a 20×20 grid in many places. 1280×768 is the 20×10 map (1280×640) plus a 128 px action bar ([GDD](game-design.md#screen-size)).
 - **Decision:** the engine makes tile size and grid size configuration; level files store their width and height (no fixed 400 tiles in `LoadSave` and `Functions.Matrix`); `Game` draws at a fixed logical size and scales it to the window with `Graphics2D.scale`, dividing mouse coordinates by the same scale; hardcoded pixel checks go (`y < 640` in `Editing`, `* 32` in scenes and managers). The game then sets 64 px and 20×10 and redoes `UIPositions` for 1280 px.
 - **Why:** native size for the art, and the window can be resized without redoing the UI.
@@ -71,7 +71,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** the format is the same in every repo; changes to it belong in the shared handoff standard, not here. D-004 keeps its checklist, as the roadmap only holds one-liners and the PR description isn't in the repo.
 
 ### D-011 · 2026-12-19 · Promote D-002 to an ADR
-- **Status:** Deferred
+- **Status:** Accepted, done in [ADR 0009](adr/0009-configurable-grid-and-scaled-logical-resolution.md)
 - **Context:** D-002 reshapes the engine (configurable grid, scaling, level file format) and is hard to reverse, which is what ADRs are for (D-008).
 - **Decision:** write it as an ADR, superseding D-002.
 - **Why:** not yet: the details will settle during the grid work.
