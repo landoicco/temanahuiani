@@ -54,7 +54,7 @@ public abstract class EnemyManager {
     public void update() {
         for (Enemy e : enemies) {
             if (e.isAlive()) {
-                updateEnemyMoveNew(e);
+                updateEnemyMove(e);
             }
         }
     }
@@ -116,8 +116,7 @@ public abstract class EnemyManager {
         roadDirectionArray = GetRoadDirectionArray(typeArrayCallback.get(), start, end);
     }
 
-    /** Moves the enemy along the precomputed road direction array. */
-    private void updateEnemyMoveNew(Enemy e) {
+    private void updateEnemyMove(Enemy e) {
         PathPoint currentTile = getEnemyTile(e);
         int direction = roadDirectionArray[currentTile.yCord()][currentTile.xCord()];
 

@@ -79,6 +79,8 @@ the demo's enemies and tiles.
 ## Levels
 
 Levels are plain text files in the working directory (the repo root when run
-through `init.sh`). `default_level.txt` holds 400 tile ids (a 20×20 grid)
-followed by the start and end path points. It is created on first run if
-missing, and saved from the `Editing` scene.
+through `init.sh`). `default_level.txt` starts with its columns and rows,
+then holds the tile ids row by row, then the start and end path points
+([ADR 0009](adr/0009-configurable-grid-and-scaled-logical-resolution.md)). It
+is created on first run if missing, at the `Grid` size the game sets, and
+saved from the `Editing` scene.
