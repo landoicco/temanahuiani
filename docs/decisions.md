@@ -71,7 +71,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** the format is the same in every repo; changes to it belong in the shared handoff standard, not here. D-004 keeps its checklist, as the roadmap only holds one-liners and the PR description isn't in the repo.
 
 ### D-011 · 2026-12-19 · Promote D-002 to an ADR
-- **Status:** Accepted, done in [ADR 0009](adr/0009-configurable-grid-and-scaled-logical-resolution.md)
+- **Status:** Superseded by [ADR 0009](adr/0009-configurable-grid-and-scaled-logical-resolution.md)
 - **Context:** D-002 reshapes the engine (configurable grid, scaling, level file format) and is hard to reverse, which is what ADRs are for (D-008).
 - **Decision:** write it as an ADR, superseding D-002.
 - **Why:** not yet: the details will settle during the grid work.

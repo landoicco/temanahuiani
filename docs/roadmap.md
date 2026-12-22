@@ -5,13 +5,13 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-21_
-- **Branch:** `feature/configurable_grid`: PR A of the grid work (Next 1), split in three PRs that each leave the game playable:
+- **Branch:** `feature/configurable_grid`: PR A (#23) of the grid work (Next 1), split in three PRs that each leave the game playable:
   - **A:** tile and grid size as engine config; level files store their width and height. The game stays at 32 px, 20×20. With tests.
   - **B:** fixed logical resolution scaled to the window, mouse coordinates divided by the scale; no hardcoded pixel checks (`y < 640`, `* 32`).
   - **C:** the game at 64 px, 20×10, 1280×768, drawn with `SheetCells`; `UIPositions` redone; the old assets and their `LICENSES.txt` block removed; a new default level; aliens use the front-facing `walk` until directional sprites (Next 5).
-- **Done:** ADR 0009 promotes D-002 (D-011). The game sets a `Grid` (tile size, columns, rows) that the engine reads instead of `32` and `400`; level files start with their columns and rows, and files in the old format are rejected. `EnemyManager`'s dead legacy pathfinding removed. Tests for `Grid` and the level format. The game plays as before.
+- **Done:** ADR 0009 promotes D-002 (D-011). The game sets a `Grid` (tile size, columns, rows) that the engine reads instead of `32` and `400`; level files start with their columns and rows, and files in the old format are rejected. `EnemyManager`'s dead legacy pathfinding removed. Tests for `Grid` and the level format. The game plays as before. Docs review applied; ADRs migrated to the standard format (a Date line). Ready to merge.
 - **In progress / uncommitted:** nothing.
-- **Next:** handoff and merge PR A; then PR B.
+- **Next:** merge PR A; then PR B on a new branch: `Game` draws at the logical size (`Grid` plus the action bar) scaled to the window, and the scenes, `ProjectileManager` and `Editing` take positions from `Grid` instead of `32` and `640`.
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next
@@ -46,6 +46,7 @@ _Updated 2026-12-21_
 - Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
 
 ## Done
+- #23 Grid size as engine config and level files that store their size (ADR 0009, grid work A).
 - #22 Kenney sheets and fonts imported and credited, with named sprite cells (D-012).
 - #21 Kenney sprites from tilesheets cut by grid cell (D-012), and the engine's `SpriteSheet`.
 - #20 Shipped as Age of Aliens: CI app and zip names, window title, main menu.
