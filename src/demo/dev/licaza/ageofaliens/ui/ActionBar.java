@@ -428,14 +428,14 @@ public final class ActionBar extends Bar {
 
     private void drawEnemiesLeftInfo(Graphics g) {
         int remaining = playing.getEnemyManager().getAmountOfAliveEnemies();
-        g.drawString("Enemies left: " + remaining, 10, 660);
+        g.drawString("Enemies left: " + remaining, 20, 658);
     }
 
     private void drawWavesLeftInfo(Graphics g) {
         int current = playing.getWaveManager().getWaveIndex();
         int size = playing.getWaveManager().getWaves().size();
 
-        g.drawString("Wave " + (current + 1) + " / " + size, 560, 660);
+        g.drawString("Wave " + (current + 1) + " / " + size, 1120, 658);
     }
 
     private void drawWaveTimerInfo(Graphics g) {
@@ -443,7 +443,7 @@ public final class ActionBar extends Bar {
             float timeLeft = playing.getWaveManager().getTimeLeft();
             String formattedTimeLeft = formatter.format(timeLeft);
 
-            g.drawString("Next wave in: " + formattedTimeLeft + "s", 260, 660);
+            g.drawString("Next wave in: " + formattedTimeLeft + "s", 520, 658);
         }
     }
 
@@ -452,23 +452,23 @@ public final class ActionBar extends Bar {
         float fontSize = 18f;
 
         g.setColor(ACCENT_THREE);
-        g.fillRect(470, 670, 160, 120);
+        g.fillRect(940, 664, 160, 96);
 
         g.setColor(TEXT_COLOR);
         g.setFont(BASE_FONT.deriveFont(fontSize));
 
         // Show tower name
         g.setFont(HEADER_FONT.deriveFont(towerNameFontSize));
-        g.drawString("" + getTowerCostName(), 520, 695);
+        g.drawString("" + getTowerCostName(), 1040, 684);
 
         // Show tower specs
         g.setFont(BASE_FONT.deriveFont(fontSize));
-        g.drawString("Cost: " + getTowerCostCost() + "g", 480, 730);
+        g.drawString("Cost: " + getTowerCostCost() + "g", 960, 712);
 
         // Show if player cannot afford a tower
         if (isTowerCostMoreThanCurrentGold()) {
             g.setColor(Color.RED);
-            g.drawString("Not enough gold...", 490, 780);
+            g.drawString("Not enough gold...", 980, 752);
         }
     }
 

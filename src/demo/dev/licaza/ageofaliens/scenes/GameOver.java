@@ -66,7 +66,7 @@ public class GameOver extends GameScene implements SceneMethods {
         int height, width, xPos, yPos, padding;
         height = 50;
         width = 120;
-        xPos = 270;
+        xPos = 590;
         yPos = 300;
         padding = 20;
 

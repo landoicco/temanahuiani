@@ -304,9 +304,9 @@ public final class ToolBar extends Bar {
 
     private void drawSelectedTile(Graphics g) {
         if (selectedTile != null) {
-            g.drawImage(selectedTile.getSprite(), 550, 670, 50, 50, null);
+            g.drawImage(selectedTile.getSprite(), 1100, 660, 50, 50, null);
             g.setColor(Color.BLACK);
-            g.drawRect(550, 670, 50, 50);
+            g.drawRect(1100, 660, 50, 50);
         }
     }
 

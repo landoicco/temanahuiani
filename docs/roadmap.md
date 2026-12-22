@@ -12,9 +12,9 @@ _Updated 2026-12-21_
   4. Towers and projectiles from the Kenney sheet, renamed, ranges in tiles (D-014, D-016).
   5. Aliens from the Kenney sheet, renamed, front-facing `walk`, speeds in tiles (D-014, D-016).
   6. The old assets and their `LICENSES.txt` block removed.
-- **Done:** steps 1 and 2; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. Until steps 3–5, the bars, towers and enemies keep their old layout and 32 px art on the 64 px map.
-- **In progress / uncommitted:** step 2.
-- **Next:** step 3.
+- **Done:** steps 1 to 3; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. Screens and bars laid out for 1280×768 (bars spread across the width and squeezed to 128 px, full screens centered). Until steps 4–5, towers and enemies keep their 32 px art on the 64 px map.
+- **In progress / uncommitted:** step 3.
+- **Next:** step 4.
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next

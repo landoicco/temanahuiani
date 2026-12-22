@@ -7,8 +7,7 @@ public class Constants {
     public static final Grid GRID = new Grid(64, 20, 10);
 
     // The action bar sits below the map; together they are the logical size.
-    // TODO: 128 px with the 64 px grid (roadmap Next 1)
-    public static final int ACTION_BAR_HEIGHT = 160;
+    public static final int ACTION_BAR_HEIGHT = 128;
     public static final int LOGICAL_WIDTH = GRID.width();
     public static final int LOGICAL_HEIGHT = GRID.height() + ACTION_BAR_HEIGHT;
 

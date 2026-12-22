@@ -41,7 +41,7 @@ public class Credits extends GameScene implements SceneMethods {
         super(game);
 
         // Init menu button
-        bMenu = new TextButton("Menu", 270, 745, 100, 30, colorPalette);
+        bMenu = new TextButton("Menu", 590, 730, 100, 30, colorPalette);
     }
 
     @Override

@@ -11,7 +11,7 @@ public final class UIPositions {
 
     public static final class Menu {
         // Header
-        private static final IntPoint2D HEADER = new IntPoint2D(260, 330);
+        private static final IntPoint2D HEADER = new IntPoint2D(580, 330);
         private static final float HEADER_X_OFFSET = 30;
         private static final float HEADER_Y_OFFSET = 60;
 
@@ -28,7 +28,7 @@ public final class UIPositions {
         }
 
         // Buttons
-        private static final IntPoint2D PLAY_BTN = new IntPoint2D(270, 300);
+        private static final IntPoint2D PLAY_BTN = new IntPoint2D(590, 300);
         private static final int BTN_WIDTH = 120, BTN_HEIGHT = 50;
         private static final int BTNS_Y_PADDING = 20;
 
@@ -50,18 +50,18 @@ public final class UIPositions {
         public static final class ToolBar {
             // Tile descriptor
             private static final IntPoint2D TILE_DESCRIPTOR = new IntPoint2D(0, 640),
-                    TILE_DESCRIPTION = new IntPoint2D(300, 660);
-            private static final int TILE_DESCRIPTOR_WIDTH = 650, TILE_DESCRIPTOR_HEIGHT = 25;
+                    TILE_DESCRIPTION = new IntPoint2D(600, 658);
+            private static final int TILE_DESCRIPTOR_WIDTH = 1280, TILE_DESCRIPTOR_HEIGHT = 25;
             private static final float TILE_DESCRIPTOR_FONT_SIZE = 30f;
 
             // Non-gameplay buttons
-            private static final IntPoint2D MENU_BTN = new IntPoint2D(10, 735);
-            private static final IntPoint2D SAVE_BTN = new IntPoint2D(10, 760);
+            private static final IntPoint2D MENU_BTN = new IntPoint2D(20, 700);
+            private static final IntPoint2D SAVE_BTN = new IntPoint2D(20, 734);
             private static final float BTNS_FONT_SIZE = 25f;
             private static final int BTNS_WIDTH = 100, BTNS_HEIGHT = 30;
 
             // Tile buttons
-            private static final IntPoint2D FIRST_TILE_BTN = new IntPoint2D(120, 680);
+            private static final IntPoint2D FIRST_TILE_BTN = new IntPoint2D(240, 660);
 
             public static final float GetFloatValue(String s) {
                 return switch (s) {
@@ -98,52 +98,52 @@ public final class UIPositions {
         public static final class ActionBar {
             private static final int BTNS_HEIGHT = 30;
             private static final float GAME_OVER_FONT_SIZE = 60f;
-            private static final IntPoint2D GAME_OVER_LABEL = new IntPoint2D(170, 350);
+            private static final IntPoint2D GAME_OVER_LABEL = new IntPoint2D(490, 350);
 
             // Non-gameplay buttons
-            private static final IntPoint2D MENU_BTN = new IntPoint2D(10, 735);
-            private static final IntPoint2D PAUSE_BTN = new IntPoint2D(10, 760);
+            private static final IntPoint2D MENU_BTN = new IntPoint2D(20, 700);
+            private static final IntPoint2D PAUSE_BTN = new IntPoint2D(20, 734);
             private static final int NON_GAMEPLAY_BTNS_WIDTH = 100;
             private static final float NON_GAMEPLAY_BTNS_FONT_SIZE = 25f;
 
             // Tower buttons
-            private static final IntPoint2D FIRST_TOWER_BTN = new IntPoint2D(220, 670);
+            private static final IntPoint2D FIRST_TOWER_BTN = new IntPoint2D(440, 664);
             private static final int IMAGE_BTN_SIZE = 50, X_OFFSET = (int) (IMAGE_BTN_SIZE * 1.1f);
 
             // Sell/Upgrade tower buttons
-            private static final IntPoint2D SELL_BTN = new IntPoint2D(480, 745);
-            private static final IntPoint2D UPGRADE_BTN = new IntPoint2D(540, 745);
+            private static final IntPoint2D SELL_BTN = new IntPoint2D(960, 732);
+            private static final IntPoint2D UPGRADE_BTN = new IntPoint2D(1080, 732);
             private static final int SELL_BTN_WIDTH = 50, UPGRADE_BTN_WIDTH = 80;
 
             // Draw displayed tower
-            private static IntPoint2D DISPLAYED_TOWER_BACKGROUND_RECT = new IntPoint2D(470, 670),
-                    SPRITE = new IntPoint2D(480, 680);
+            private static IntPoint2D DISPLAYED_TOWER_BACKGROUND_RECT = new IntPoint2D(940, 664),
+                    SPRITE = new IntPoint2D(950, 669);
             private static final float DISPLAYED_TOWER_FONT_SIZE = 18f;
             private static final int DISPLAYED_TOWER_BACKGROUND_RECT_WIDTH = 160,
-                    DISPLAYED_TOWER_BACKGROUND_RECT_HEIGHT = 80,
+                    DISPLAYED_TOWER_BACKGROUND_RECT_HEIGHT = 64,
                     SPRITE_SIZE = 50;
             // Text
-            private static IntPoint2D TOWER_NAME = new IntPoint2D(560, 695),
-                    TOWER_ID = new IntPoint2D(560, 715),
-                    TOWER_TIER = new IntPoint2D(560, 735);
+            private static IntPoint2D TOWER_NAME = new IntPoint2D(1010, 682),
+                    TOWER_ID = new IntPoint2D(1010, 700),
+                    TOWER_TIER = new IntPoint2D(1010, 718);
             // Sell/Upgrade tower labels
-            private static final IntPoint2D SELL_LABEL = new IntPoint2D(500, 795),
-                    UPGRADE_LABEL = new IntPoint2D(500, 795);
+            private static final IntPoint2D SELL_LABEL = new IntPoint2D(1000, 764),
+                    UPGRADE_LABEL = new IntPoint2D(1000, 764);
 
             // Enemies/Wave info
             private static final IntPoint2D WAVE_INFO_BACKGROUND = new IntPoint2D(0, 640),
                     ENEMIES_LEFT_LABEL = new IntPoint2D(0, 0),
                     WAVE_TIMER_LABEL = new IntPoint2D(100, 150),
                     WAVES_LEFT_LABEL = new IntPoint2D(210, 200);
-            private static final int WAVE_INFO_BACKGROUND_WIDTH = 650,
+            private static final int WAVE_INFO_BACKGROUND_WIDTH = 1280,
                     WAVE_INFO_BACKGROUND_HEIGHT = 25;
 
             // Gold and lives info
-            private static final IntPoint2D GOLD_AND_LIVES_BACKGROUND = new IntPoint2D(10, 670),
-                    LIVES_LABEL = new IntPoint2D(20, 700),
-                    GOLD_LABEL = new IntPoint2D(20, 725);
+            private static final IntPoint2D GOLD_AND_LIVES_BACKGROUND = new IntPoint2D(140, 670),
+                    LIVES_LABEL = new IntPoint2D(150, 698),
+                    GOLD_LABEL = new IntPoint2D(150, 726);
             private static final int GOLD_AND_LIVES_BACKGROUND_WIDTH = 120,
-                    GOLD_AND_LIVES_BACKGROUND_HEIGHT = 70;
+                    GOLD_AND_LIVES_BACKGROUND_HEIGHT = 64;
             private static final float GOLD_AND_LIVES_FONT_SIZE = 30f;
 
             /*
@@ -229,8 +229,8 @@ public final class UIPositions {
         private static final int TEXT_Y_OFFSET = 20;
 
         // PANEL 1: Coders
-        private static final IntPoint2D PANEL1_HEADER = new IntPoint2D(120, 100);
-        private static final IntPoint2D PANEL1_TEXT = new IntPoint2D(180, 170);
+        private static final IntPoint2D PANEL1_HEADER = new IntPoint2D(440, 100);
+        private static final IntPoint2D PANEL1_TEXT = new IntPoint2D(500, 170);
 
         public static final IntPoint2D GetPanel1ElementPoint(String s) {
             return switch (s) {
@@ -244,16 +244,16 @@ public final class UIPositions {
         private static final float PANEL2_TEXT_FONT_SIZE = 20f;
         private static final float PANEL2_SUBHEADER_FONT_SIZE = 40f;
 
-        private static final IntPoint2D PANEL2_HEADER = new IntPoint2D(230, 270);
+        private static final IntPoint2D PANEL2_HEADER = new IntPoint2D(550, 270);
 
-        private static final IntPoint2D PANEL2_MUSIC_SUBHEADER = new IntPoint2D(120, 325);
-        private static final IntPoint2D PANEL2_MUSIC_TEXT = new IntPoint2D(90, 350);
+        private static final IntPoint2D PANEL2_MUSIC_SUBHEADER = new IntPoint2D(440, 325);
+        private static final IntPoint2D PANEL2_MUSIC_TEXT = new IntPoint2D(410, 350);
 
-        private static final IntPoint2D PANEL2_SPRITES_SUBHEADER = new IntPoint2D(400, 325);
-        private static final IntPoint2D PANEL2_SPRITES_TEXT = new IntPoint2D(385, 350);
+        private static final IntPoint2D PANEL2_SPRITES_SUBHEADER = new IntPoint2D(720, 325);
+        private static final IntPoint2D PANEL2_SPRITES_TEXT = new IntPoint2D(705, 350);
 
-        private static final IntPoint2D PANEL2_FONTS_SUBHEADER = new IntPoint2D(280, 450);
-        private static final IntPoint2D PANEL2_FONTS_TEXT = new IntPoint2D(270, 470);
+        private static final IntPoint2D PANEL2_FONTS_SUBHEADER = new IntPoint2D(600, 450);
+        private static final IntPoint2D PANEL2_FONTS_TEXT = new IntPoint2D(590, 470);
 
         public static final IntPoint2D GetPanel2ElementPoint(String s) {
             return switch (s) {
@@ -283,7 +283,7 @@ public final class UIPositions {
         // PANEL 3: Footer
         private static final float PANEL3_FONT_SIZE = 30f;
 
-        private static final IntPoint2D PANEL3_MESSAGE = new IntPoint2D(170, 740);
+        private static final IntPoint2D PANEL3_MESSAGE = new IntPoint2D(490, 715);
 
         public static final float GetPanel3FontSize() {
             return PANEL3_FONT_SIZE;

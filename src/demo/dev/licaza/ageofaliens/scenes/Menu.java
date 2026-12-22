@@ -182,6 +182,6 @@ public class Menu extends GameScene implements SceneMethods {
         g.setColor(PRIMARY_COLOR);
         g.setFont(baseFont.deriveFont(FOOTER_FONT_SIZE));
 
-        g.drawString("v0.0.1", 580, 790);
+        g.drawString("v0.0.1", 1200, 758);
     }
 }
