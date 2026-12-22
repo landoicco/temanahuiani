@@ -20,7 +20,7 @@ public class Game extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-        // The game scales to the window (ADR 0009)
+        // Resizable on purpose: ScaledScreen scales the game to the window (ADR 0009)
         setResizable(true);
     }
 

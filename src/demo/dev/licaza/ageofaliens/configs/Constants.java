@@ -6,7 +6,8 @@ public class Constants {
     // TODO: 64 px on 20x10 when the game moves to the Kenney sheets (roadmap Next 1)
     public static final Grid GRID = new Grid(32, 20, 20);
 
-    // The action bar sits below the map; together they are the logical size
+    // The action bar sits below the map; together they are the logical size.
+    // TODO: 128 px with the 64 px grid (roadmap Next 1)
     public static final int ACTION_BAR_HEIGHT = 160;
     public static final int LOGICAL_WIDTH = GRID.width();
     public static final int LOGICAL_HEIGHT = GRID.height() + ACTION_BAR_HEIGHT;
