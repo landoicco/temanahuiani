@@ -1,5 +1,6 @@
 # 0003. Code formatting with google-java-format
 
+**Date:** 2026-11-12
 **Status:** Accepted
 
 ## Context

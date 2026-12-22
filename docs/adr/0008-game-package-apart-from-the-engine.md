@@ -1,6 +1,8 @@
 # 0008. Game package apart from the engine
 
-**Status:** Accepted. Supersedes [0005](0005-package-name-apart-from-game-title.md).
+**Date:** 2026-12-19
+**Status:** Accepted
+Supersedes [0005](0005-package-name-apart-from-game-title.md).
 
 ## Context
 

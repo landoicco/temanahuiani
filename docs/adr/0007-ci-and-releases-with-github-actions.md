@@ -1,5 +1,6 @@
 # 0007. CI and releases with GitHub Actions
 
+**Date:** 2026-11-12
 **Status:** Accepted
 
 ## Context

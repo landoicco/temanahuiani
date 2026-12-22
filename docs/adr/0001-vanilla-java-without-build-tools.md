@@ -1,5 +1,6 @@
 # 0001. Vanilla Java without build tools
 
+**Date:** 2026-11-12
 **Status:** Accepted
 
 ## Context

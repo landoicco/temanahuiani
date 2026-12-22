@@ -1,6 +1,8 @@
 # 0006. Nix dev shells for development and CI
 
-**Status:** Accepted. Supersedes [0002](0002-nix-flake-dev-environment.md).
+**Date:** 2026-11-12
+**Status:** Accepted
+Supersedes [0002](0002-nix-flake-dev-environment.md).
 
 ## Context
 

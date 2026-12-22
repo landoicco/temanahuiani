@@ -1,6 +1,8 @@
 # 0009. Configurable grid and scaled logical resolution
 
-**Status:** Accepted. Supersedes [D-002](../decisions.md#d-002--2026-11-12--64-px-tiles-on-a-2010-grid-1280768-logical-resolution).
+**Date:** 2026-12-21
+**Status:** Accepted
+Supersedes [D-002](../decisions.md#d-002--2026-11-12--64-px-tiles-on-a-2010-grid-1280768-logical-resolution).
 
 ## Context
 
