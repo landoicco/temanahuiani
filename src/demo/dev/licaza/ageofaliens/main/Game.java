@@ -1,5 +1,6 @@
 package dev.licaza.ageofaliens.main;
 
+import static dev.licaza.ageofaliens.configs.Constants.GRID;
 import static dev.licaza.ageofaliens.configs.Managers.TileManager;
 
 import dev.licaza.ageofaliens.scenes.*;
@@ -23,7 +24,7 @@ public class Game extends dev.licaza.temanahuiani.engine.core.main.Game {
     private final Runnable updateGameCallback = this::updateGame;
 
     public Game() {
-        super("Age of Aliens");
+        super("Age of Aliens", GRID);
         setUpdateGameCallback(updateGameCallback);
         createDefaultLevel("default_level");
 

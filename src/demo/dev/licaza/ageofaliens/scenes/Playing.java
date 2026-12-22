@@ -20,7 +20,6 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
-import java.util.function.IntBinaryOperator;
 import java.util.function.IntConsumer;
 import java.util.function.Supplier;
 
@@ -49,7 +48,6 @@ public class Playing extends GameScene implements SceneMethods {
     private final BiConsumer<Tower, Enemy> shootEnemyConsumer = this::shootEnemy;
     private final IntConsumer rewardPlayerCallback = this::rewardPlayer;
     private final Runnable removeOneLiveRunnable = this::removeOneLive;
-    private final IntBinaryOperator getTileTypeOperator = this::getTileType;
 
     public Playing(Game game) {
         super(game);
@@ -60,9 +58,9 @@ public class Playing extends GameScene implements SceneMethods {
 
         enemyManager =
                 new EnemyManager(
+                        game.getGrid(),
                         rewardPlayerCallback,
                         removeOneLiveRunnable,
-                        getTileTypeOperator,
                         typeArrayProvider,
                         start,
                         end);
@@ -99,22 +97,6 @@ public class Playing extends GameScene implements SceneMethods {
         enemyManager.update();
         towerManager.update();
         projectileManager.update();
-    }
-
-    public int getTileType(int x, int y) {
-
-        int xCord = x / 32;
-        int yCord = y / 32;
-
-        if (xCord < 0 || xCord > 19) {
-            return 0;
-        }
-        if (yCord < 0 || yCord > 19) {
-            return 0;
-        }
-
-        int id = lvl[y / 32][x / 32];
-        return game.getTileManager().getTile(id).getTileType();
     }
 
     public void shootEnemy(Tower t, Enemy e) {

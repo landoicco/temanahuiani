@@ -1,5 +1,6 @@
 package dev.licaza.temanahuiani.engine.core.main;
 
+import dev.licaza.temanahuiani.engine.commons.misc.Grid;
 import dev.licaza.temanahuiani.engine.tools.helpers.LoadSave;
 
 import java.util.concurrent.locks.LockSupport;
@@ -10,14 +11,12 @@ public class Game extends JFrame {
 
     private final double FPS_SET = 120.0;
     private final double UPS_SET = 60.0;
+    private final Grid grid;
     private Runnable updateGameCallback;
 
-    protected Game() {
-        this("Tower Defender - Java");
-    }
-
-    protected Game(String title) {
+    protected Game(String title, Grid grid) {
         super(title);
+        this.grid = grid;
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
@@ -28,13 +27,13 @@ public class Game extends JFrame {
         this.updateGameCallback = updateGameCallback;
     }
 
-    protected void createDefaultLevel(String fileName) {
-        int[] arr = new int[400];
-        for (int i = 0; i < arr.length; i++) {
-            arr[i] = 0;
-        }
+    public Grid getGrid() {
+        return grid;
+    }
 
-        LoadSave.CreateLevel(fileName, arr);
+    /** Creates a level of tile 0 at the grid's size, unless it already exists. */
+    protected void createDefaultLevel(String fileName) {
+        LoadSave.CreateLevel(fileName, new int[grid.rows()][grid.columns()]);
     }
 
     protected Runnable getGameLoop() {

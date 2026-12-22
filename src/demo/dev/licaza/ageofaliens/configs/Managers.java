@@ -5,6 +5,7 @@ import static dev.licaza.ageofaliens.configs.MediaSource.*;
 import dev.licaza.ageofaliens.actors.enemies.*;
 import dev.licaza.ageofaliens.configs.Constants.*;
 import dev.licaza.temanahuiani.engine.commons.actors.*;
+import dev.licaza.temanahuiani.engine.commons.misc.Grid;
 import dev.licaza.temanahuiani.engine.commons.misc.IntArrayProvider;
 import dev.licaza.temanahuiani.engine.commons.objects.PathPoint;
 import dev.licaza.temanahuiani.engine.commons.objects.Tile;
@@ -74,19 +75,13 @@ public final class Managers {
 
         // "Callbacks"
         public EnemyManager(
+                Grid grid,
                 IntConsumer rewardPlayerCallback,
                 Runnable removeOneLiveCallback,
-                IntBinaryOperator getTileTypeCallback,
                 IntArrayProvider typeArrayCallback,
                 PathPoint start,
                 PathPoint end) {
-            super(
-                    rewardPlayerCallback,
-                    removeOneLiveCallback,
-                    getTileTypeCallback,
-                    typeArrayCallback,
-                    start,
-                    end);
+            super(grid, rewardPlayerCallback, removeOneLiveCallback, typeArrayCallback, start, end);
 
             this.rewardPlayerCallback = rewardPlayerCallback;
             this.start = start;
@@ -111,8 +106,8 @@ public final class Managers {
 
         @Override
         public void addEnemy(int enemyType) {
-            int x = start.xCord() * 32;
-            int y = start.yCord() * 32;
+            int x = start.xCord() * getGrid().tileSize();
+            int y = start.yCord() * getGrid().tileSize();
             List<dev.licaza.temanahuiani.engine.commons.actors.Enemy> enemies = getEnemies();
 
             switch (enemyType) {
