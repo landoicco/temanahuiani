@@ -20,7 +20,8 @@ public class Game extends JFrame {
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-        setResizable(false);
+        // The game scales to the window (ADR 0009)
+        setResizable(true);
     }
 
     protected void setUpdateGameCallback(Runnable updateGameCallback) {
