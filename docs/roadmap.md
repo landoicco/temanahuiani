@@ -9,31 +9,32 @@ _Updated 2026-12-21_
   1. Decisions D-013 (names), D-014 (towers and aliens), D-015 (roads), D-016 (units in tiles).
   2. Grid and terrain: 64 px, 20×10, terrain from the Tower Defense sheet, water and roads from the Map Pack (D-015), a new default level.
   3. UI: `UIPositions` and a 128 px action bar for 1280×768.
-  4. Towers and projectiles from the Kenney sheet, renamed, ranges in tiles (D-014, D-016).
+  4. Towers and projectiles from the Kenney sheet, renamed, with the GDD's starting numbers; the engine's `TowerManager` asks the game for each tower's stats instead of fixing them for all (D-014, D-016).
   5. Aliens from the Kenney sheet, renamed, front-facing `walk`, speeds in tiles (D-014, D-016).
   6. The old assets and their `LICENSES.txt` block removed.
-- **Done:** steps 1 to 3; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. Screens and bars laid out for 1280×768 (bars spread across the width and squeezed to 128 px, full screens centered). Until steps 4–5, towers and enemies keep their 32 px art on the 64 px map.
-- **In progress / uncommitted:** step 3.
+- **Done:** steps 1 to 3; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. Screens and bars laid out for 1280×768; `ScaledScreen` scales the whole frame at once, as scaling each sprite left gaps between tiles. Until steps 4–5, towers and enemies keep their 32 px art on the 64 px map.
+- **In progress / uncommitted:** the GDD gets the starting numbers for towers and aliens and the roads from the Map Pack; D-017 defers levels in two layers to its own PR (Next 2).
 - **Next:** step 4.
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next
 1. Engine: the game at 64 px on 20×10, 1280×768 (ADR 0009; the configurable grid and the scaling are done), moving the game to the Kenney sheets and removing the old assets and their entries in `src/res/LICENSES.txt` (D-001).
-2. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
-3. Engine: make it generic, the game defines tower, projectile and walkable tile rules (D-005).
-4. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
-5. v0.1.0: aliens with directional sprites and the `hit` pose.
-6. v0.1.0: towers with a base and a turret that rotates towards its target.
-7. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
-8. v0.1.0: first release.
-9. Full game: the five aliens and the three towers with upgrades (D-007).
-10. Full game: economy and lives (coins, selling towers, the flag as lives).
-11. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
-12. Full game: built-in levels and the level select screen.
-13. Full game: screens (main menu, win, game over, credits for every asset pack).
-14. Full game: sounds and music.
-15. Full game: tune the numbers by playing.
-16. Release v1.0.0.
+2. Engine: levels in two layers, ground and road, so any ground lies under the yellow paths (D-017).
+3. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
+4. Engine: make it generic, the game defines tower, projectile and walkable tile rules (D-005).
+5. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
+6. v0.1.0: aliens with directional sprites and the `hit` pose.
+7. v0.1.0: towers with a base and a turret that rotates towards its target.
+8. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
+9. v0.1.0: first release.
+10. Full game: the five aliens and the three towers with upgrades (D-007).
+11. Full game: economy and lives (coins, selling towers, the flag as lives).
+12. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
+13. Full game: built-in levels and the level select screen.
+14. Full game: screens (main menu, win, game over, credits for every asset pack).
+15. Full game: sounds and music.
+16. Full game: tune the numbers by playing.
+17. Release v1.0.0.
 
 ## Loose ends
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on the grid work (ADR 0009).

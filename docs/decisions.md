@@ -94,7 +94,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Status:** Accepted
 - **Context:** the game has three towers (Cannon, Archer, Wizard) and four enemies (Orc, Bat, Knight, Wolf); the GDD has three other towers and five aliens, each with a role.
 - **Decision:** Archer becomes the machine gun, Cannon the cannon, and Wizard the rocket launcher, which drops the slowing effect and gets more range, damage and cost. Enemies map by speed: Orc → green, Wolf → blue, Bat → yellow, Knight → pink, with health and coins set to their GDD roles (the blue alien fast but weak, the pink one slow with high health). The beige boss comes with the full roster (D-007).
-- **Why:** the game plays like the design with the art it will ship, without redesigning the roster first. The numbers are a starting point for tuning (Next 15).
+- **Why:** the game plays like the design with the art it will ship, without redesigning the roster first. The numbers are a starting point for tuning (Next 16).
 - **Rejected:** keeping today's numbers, which contradict the roles (the fastest enemy had the most health); keeping the slowing effect on the rocket launcher, which the GDD doesn't give it (the ice cannon stays on the radar).
 
 ### D-015 · 2026-12-21 · Map Pack path pieces as roads
@@ -109,3 +109,11 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Context:** enemy and projectile speeds are in pixels per update and tower ranges in pixels, tuned for 32 px tiles: at 64 px everything would be half as fast and half as far, in tiles.
 - **Decision:** the game sets speeds in tiles per second and ranges in tiles, and turns them into pixels with the grid's tile size. The starting values keep today's speeds and ranges, measured in tiles.
 - **Why:** the game feels the same at any tile size, and numbers read in the units of the map.
+
+### D-017 · 2026-12-21 · Levels in two layers: ground and road
+- **Status:** Deferred
+- **Context:** roads are the Map Pack's yellow paths over the ground (D-015), and the GDD wants any buildable ground under them, but a level is one layer of tile ids, so each road tile bakes in its ground (grass for now).
+- **Decision:** level files store a ground layer and a road layer; the game draws the ground, then the path, then the aliens. The level format changes from ADR 0009's single layer, so it needs a new record.
+- **Why:** not in the grid work, which is big enough; it also shapes the tile system (D-004) and the editor's terrain and road painting.
+- **Rejected:** baking every road piece over every ground (6 × 4 tiles), which crowds the editor.
+- **Revisit when:** the grid work is merged, as its own PR before the tile system.

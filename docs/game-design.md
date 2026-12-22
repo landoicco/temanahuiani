@@ -44,6 +44,8 @@ Pillars:
 - Aliens only walk on the road; towers are only built on buildable terrain.
 - Terrain types: buildable ground (grass, dirt, sand, stone), road, and
   blocking terrain (water).
+- The road is a yellow path drawn over the ground, so any buildable ground
+  can lie under it; aliens walk on top of the path.
 
 ## Aliens (enemies)
 
@@ -60,7 +62,15 @@ has none (its `walk` faces the viewer), so left/right needs another pose.
 | Pink   | Tank          | Slow   | High   | Medium |
 | Beige  | Boss          | Slow   | Very high | High, last wave only |
 
-Exact numbers **[open]**, to be tuned by playing.
+Starting numbers, to be tuned by playing:
+
+| Alien  | Speed (tiles/s) | Health | Coins |
+| ------ | --------------- | ------ | ----- |
+| Green  | 0.94            | 60     | 5     |
+| Blue   | 1.4             | 30     | 5     |
+| Yellow | 0.94            | 15     | 2     |
+| Pink   | 0.56            | 200    | 15    |
+| Beige  | **[open]**      | **[open]** | **[open]** |
 
 ## Towers
 
@@ -72,6 +82,14 @@ its target.
 | Machine gun   | Bullets  | Fast fire, good vs runners | Low damage          |
 | Cannon        | Shells   | Area damage, good vs swarms | Slow fire          |
 | Rocket launcher | Rockets | Long range, high damage, good vs tanks | Expensive |
+
+Starting numbers, to be tuned by playing:
+
+| Tower           | Damage | Fires every | Range (tiles) | Cost | Projectile (tiles/s) |
+| --------------- | ------ | ----------- | ------------- | ---- | -------------------- |
+| Machine gun     | 15     | 0.25 s      | 3             | 30   | 15                   |
+| Cannon          | 40, within 1.25 tiles | 1.5 s | 3       | 65   | 7.5                  |
+| Rocket launcher | 100    | 2 s         | 5             | 90   | 5                    |
 
 - Each tower can be upgraded (the pack has 1- and 2-rocket launchers and
   several turret variants for upgrade levels).
@@ -117,8 +135,8 @@ bar) → win or game over. Credits list every asset pack.
 
 | Use                  | Source                                          |
 | -------------------- | ----------------------------------------------- |
-| Level terrain, roads, decoration | Kenney *Tower Defense (top-down)*   |
-| Water                | Kenney *Map Pack*                               |
+| Level terrain, decoration | Kenney *Tower Defense (top-down)*          |
+| Water, roads (yellow paths) | Kenney *Map Pack*                        |
 | Towers, projectiles, explosions | Kenney *Tower Defense (top-down)*    |
 | Aliens               | Kenney *Platformer Pack Remastered* (players)   |
 | Flag, coins, hearts  | Kenney *Platformer Pack Remastered* (items, HUD) |
