@@ -1,8 +1,5 @@
 package dev.licaza.temanahuiani.engine.core.managers;
 
-import static dev.licaza.temanahuiani.engine.commons.misc.Constants.Projectiles.*;
-import static dev.licaza.temanahuiani.engine.commons.misc.Constants.Towers.*;
-
 import dev.licaza.temanahuiani.engine.commons.actors.Enemy;
 import dev.licaza.temanahuiani.engine.commons.actors.Tower;
 import dev.licaza.temanahuiani.engine.commons.misc.Grid;
@@ -16,6 +13,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
+/**
+ * Fires, moves and draws projectiles. The game says what each tower fires and how its projectiles
+ * behave.
+ */
 public abstract class ProjectileManager {
     private ArrayList<Projectile> projectiles = new ArrayList<>();
     private ArrayList<Explosion> explosions = new ArrayList<>();
@@ -40,7 +41,7 @@ public abstract class ProjectileManager {
                 if (isProjectileHittingEnemy(p)) {
                     p.setActive(false);
 
-                    if (p.getProjectileType() == BOMB) {
+                    if (getExplosionRadius(p.getProjectileType()) > 0) {
                         explosions.add(new Explosion(p.getPosition()));
                         explodeOnEnemies(p);
                     }
@@ -48,10 +49,10 @@ public abstract class ProjectileManager {
                     p.setActive(false);
                 }
             }
+        }
 
-            for (Explosion e : explosions) {
-                if (e.getIndex() < 7) e.update();
-            }
+        for (Explosion e : explosions) {
+            if (e.getIndex() < explosionImages.length) e.update();
         }
     }
 
@@ -60,19 +61,22 @@ public abstract class ProjectileManager {
 
         for (Projectile p : projectiles) {
             if (p.isActive()) {
-                if (shouldProjectileRotate(p.getProjectileType())) {
+                BufferedImage img = projectileImages[p.getProjectileType()];
+                int halfWidth = img.getWidth() / 2, halfHeight = img.getHeight() / 2;
+
+                if (isRotating(p.getProjectileType())) {
                     g2d.translate(p.getPosition().x, p.getPosition().y);
                     g2d.rotate(Math.toRadians(p.getRotation()));
 
-                    g2d.drawImage(projectileImages[p.getProjectileType()], -16, -16, null);
+                    g2d.drawImage(img, -halfWidth, -halfHeight, null);
 
                     g2d.rotate(-Math.toRadians(p.getRotation()));
                     g2d.translate(-p.getPosition().x, -p.getPosition().y);
                 } else {
                     g2d.drawImage(
-                            projectileImages[p.getProjectileType()],
-                            (int) p.getPosition().x - 16,
-                            (int) p.getPosition().y - 16,
+                            img,
+                            (int) p.getPosition().x - halfWidth,
+                            (int) p.getPosition().y - halfHeight,
                             null);
                 }
             }
@@ -82,7 +86,8 @@ public abstract class ProjectileManager {
     }
 
     public void newProjectile(Tower t, Enemy e) {
-        int type = getProjectileType(t);
+        int type = getProjectileType(t.getTowerType());
+        float speed = getProjectileSpeed(type);
 
         int xDistance = (int) (t.getX() - e.getX());
         int yDistance = (int) (t.getY() - e.getY());
@@ -92,15 +97,16 @@ public abstract class ProjectileManager {
         // Split the speed between x and y in proportion to the distance
         float xPer = (float) Math.abs(xDistance) / totalDistance;
 
-        float xSpeed = xPer * GetSpeed(type);
-        float ySpeed = GetSpeed(type) - xSpeed;
+        float xSpeed = xPer * speed;
+        float ySpeed = speed - xSpeed;
 
         if (t.getX() > e.getX()) xSpeed *= -1;
         if (t.getY() > e.getY()) ySpeed *= -1;
 
+        // Rotating sprites point up; turn them clockwise towards the target
         float rotate = 0;
 
-        if (shouldProjectileRotate(type)) {
+        if (isRotating(type)) {
             float arcValue = (float) Math.atan(yDistance / (float) xDistance);
             rotate = (float) Math.toDegrees(arcValue);
 
@@ -108,24 +114,20 @@ public abstract class ProjectileManager {
             else rotate += 270;
         }
 
+        // Fired from the middle of the tower's tile
+        int x = t.getX() + grid.tileSize() / 2;
+        int y = t.getY() + grid.tileSize() / 2;
+
         for (Projectile p : projectiles) {
             if (!p.isActive())
                 if (p.getProjectileType() == type) {
-                    p.reuse(t.getX() + 16, t.getY() + 16, xSpeed, ySpeed, t.getDamage(), rotate);
+                    p.reuse(x, y, xSpeed, ySpeed, t.getDamage(), rotate);
                     return;
                 }
         }
 
         projectiles.add(
-                new Projectile(
-                        t.getX() + 16,
-                        t.getY() + 16,
-                        xSpeed,
-                        ySpeed,
-                        t.getDamage(),
-                        rotate,
-                        projectileID++,
-                        type));
+                new Projectile(x, y, xSpeed, ySpeed, t.getDamage(), rotate, projectileID++, type));
     }
 
     public void reset() {
@@ -139,17 +141,23 @@ public abstract class ProjectileManager {
 
     protected abstract void loadExplosionImages();
 
+    /** The type of projectile a tower type fires, an index into {@code projectileImages}. */
+    protected abstract int getProjectileType(int towerType);
+
+    /** Speed in pixels per update. */
+    protected abstract float getProjectileSpeed(int projectileType);
+
+    /** Whether the sprite turns to face its target. */
+    protected abstract boolean isRotating(int projectileType);
+
+    /** Radius in pixels hurt on impact, besides the enemy hit; 0 for none. */
+    protected abstract float getExplosionRadius(int projectileType);
+
     private boolean isProjectileHittingEnemy(Projectile p) {
         for (Enemy e : enemiesSupplier.get()) {
             if (e.isAlive()) {
                 if (e.getRectangle().contains(p.getPosition())) {
                     e.hurt(p.getDamage());
-
-                    // Game rule in the engine: CHAINS slows the enemy (D-005)
-                    if (p.getProjectileType() == CHAINS) {
-                        e.slow();
-                    }
-
                     return true;
                 }
             }
@@ -157,24 +165,11 @@ public abstract class ProjectileManager {
         return false;
     }
 
-    private int getProjectileType(Tower t) {
-        switch (t.getTowerType()) {
-            case ARCHER:
-                return ARROW;
-            case CANNON:
-                return BOMB;
-            case WIZARD:
-                return CHAINS;
-        }
-
-        return 0;
-    }
-
     private void explodeOnEnemies(Projectile p) {
+        float radius = getExplosionRadius(p.getProjectileType());
+
         for (Enemy e : enemiesSupplier.get()) {
             if (e.isAlive()) {
-                float radius = 40.0f;
-
                 float xDistance = Math.abs(p.getPosition().x - e.getX());
                 float yDistance = Math.abs(p.getPosition().y - e.getY());
 
@@ -187,19 +182,16 @@ public abstract class ProjectileManager {
         }
     }
 
-    /** Game rule in the engine: only ARROW rotates towards its target (D-005). */
-    private boolean shouldProjectileRotate(int type) {
-        return type == ARROW;
-    }
-
     private void drawExplosions(Graphics2D g2d) {
         for (Explosion e : explosions)
-            if (e.getIndex() < 7)
+            if (e.getIndex() < explosionImages.length) {
+                BufferedImage img = explosionImages[e.getIndex()];
                 g2d.drawImage(
-                        explosionImages[e.getIndex()],
-                        (int) e.getPosition().x - 16,
-                        (int) e.getPosition().y - 16,
+                        img,
+                        (int) e.getPosition().x - img.getWidth() / 2,
+                        (int) e.getPosition().y - img.getHeight() / 2,
                         null);
+            }
     }
 
     // Projectiles chase enemies, which only walk on the map

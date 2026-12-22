@@ -58,22 +58,7 @@ public abstract class TowerManager {
     }
 
     public void addTower(Tower selectedTower, int xPos, int yPos) {
-        int damage, range, cooldown;
-
-        // TODO: tower specs should come from the game (D-005, D-007)
-        damage = 50;
-        range = 100;
-        cooldown = 60;
-
-        towers.add(
-                new Tower(
-                        xPos,
-                        yPos,
-                        towerCount++,
-                        selectedTower.getTowerType(),
-                        damage,
-                        range,
-                        cooldown));
+        towers.add(createTower(selectedTower.getTowerType(), xPos, yPos, towerCount++));
     }
 
     public void removeTower(Tower displayedTower) {
@@ -95,6 +80,9 @@ public abstract class TowerManager {
     }
 
     protected abstract void loadTowerImages();
+
+    /** A new tower of the given type, with the game's damage, range and cooldown. */
+    protected abstract Tower createTower(int towerType, int x, int y, int id);
 
     private void attackEnemyIfClose(Tower t) {
         for (Enemy e : enemiesSupplier.get()) {

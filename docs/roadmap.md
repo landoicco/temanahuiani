@@ -12,9 +12,9 @@ _Updated 2026-12-21_
   4. Towers and projectiles from the Kenney sheet, renamed, with the GDD's starting numbers; the engine's `TowerManager` asks the game for each tower's stats instead of fixing them for all (D-014, D-016).
   5. Aliens from the Kenney sheet, renamed, front-facing `walk`, speeds in tiles (D-014, D-016).
   6. The old assets and their `LICENSES.txt` block removed.
-- **Done:** steps 1 to 3; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. Screens and bars laid out for 1280×768; `ScaledScreen` scales the whole frame at once, as scaling each sprite left gaps between tiles. Until steps 4–5, towers and enemies keep their 32 px art on the 64 px map.
-- **In progress / uncommitted:** the GDD gets the starting numbers for towers and aliens and the roads from the Map Pack; D-017 defers levels in two layers to its own PR (Next 2).
-- **Next:** step 4.
+- **Done:** steps 1 to 4; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. `ScaledScreen` scales the whole frame at once, as scaling each sprite left gaps between tiles. The GDD has the starting numbers; D-017 defers levels in two layers (Next 2). Towers fire with their own numbers: the engine asks the game for tower stats and projectile behavior, and no longer slows enemies. Until step 5, enemies keep their 32 px art and old numbers.
+- **In progress / uncommitted:** step 4.
+- **Next:** step 5.
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next

@@ -27,26 +27,49 @@ public final class Managers {
             super(grid, enemiesSupplier);
         }
 
+        // Indexed by projectile type
         @Override
         protected void loadProjectileImages() {
-            BufferedImage atlas = Sprites.GetSprite("ACTORS");
+            SpriteSheet sheet = SheetCells.TowerDefense.load();
             projectileImages = new BufferedImage[3];
-
-            for (int i = 0; i < 3; i++) {
-                projectileImages[i] = atlas.getSubimage((20 + i) * 32, (10) * 32, 32, 32);
-            }
+            projectileImages[Projectiles.SHELL] =
+                    sprite(sheet, SheetCells.TowerDefense.BALLS.get(3));
+            projectileImages[Projectiles.BULLET] =
+                    sprite(sheet, SheetCells.TowerDefense.BALLS.get(0));
+            projectileImages[Projectiles.ROCKET] =
+                    sprite(sheet, SheetCells.TowerDefense.ROCKET_SMALL);
 
             loadExplosionImages();
         }
 
         @Override
         protected void loadExplosionImages() {
-            BufferedImage atlas = Sprites.GetSprite("LEGACY");
-            explosionImages = new BufferedImage[7];
+            SpriteSheet sheet = SheetCells.TowerDefense.load();
+            explosionImages =
+                    SheetCells.TowerDefense.SMOKE.stream()
+                            .map(cell -> sprite(sheet, cell))
+                            .toArray(BufferedImage[]::new);
+        }
 
-            for (int i = 0; i < 7; i++) {
-                explosionImages[i] = atlas.getSubimage(i * 32, 2 * 32, 32, 32);
-            }
+        @Override
+        protected int getProjectileType(int towerType) {
+            return Projectiles.GetType(towerType);
+        }
+
+        @Override
+        protected float getProjectileSpeed(int projectileType) {
+            return Constants.TilesPerSecondToPixels(
+                    Projectiles.GetSpeedInTilesPerSecond(projectileType));
+        }
+
+        @Override
+        protected boolean isRotating(int projectileType) {
+            return Projectiles.IsRotating(projectileType);
+        }
+
+        @Override
+        protected float getExplosionRadius(int projectileType) {
+            return Constants.TilesToPixels(Projectiles.GetExplosionRadiusInTiles(projectileType));
         }
     }
 
@@ -58,16 +81,41 @@ public final class Managers {
             super(enemiesSupplier, shootEnemyConsumer);
         }
 
+        // A base with a turret on top, indexed by tower type; the turret will
+        // turn on its own later (roadmap Next 7)
         @Override
         protected void loadTowerImages() {
-            BufferedImage atlas = Sprites.GetSprite("ACTORS");
+            SpriteSheet sheet = SheetCells.TowerDefense.load();
+            List<Cell> bases = SheetCells.TowerDefense.TOWER_BASES;
             towerImgs = new BufferedImage[3];
-            for (int i = 0; i < 3; i++) {
-                BufferedImage topImg = atlas.getSubimage((20 + i) * 32, (8) * 32, 32, 32);
-                BufferedImage backgroundImg = atlas.getSubimage((20 + i) * 32, (7) * 32, 32, 32);
-                towerImgs[i] = ImageFix.BuildImage(new BufferedImage[] {backgroundImg, topImg});
-            }
+            towerImgs[Towers.CANNON] =
+                    tower(sheet, bases.get(0), SheetCells.TowerDefense.TURRET_CANNON);
+            towerImgs[Towers.MACHINE_GUN] =
+                    tower(sheet, bases.get(1), SheetCells.TowerDefense.TURRET_TWIN_GUN);
+            towerImgs[Towers.ROCKET_LAUNCHER] =
+                    tower(sheet, bases.get(2), SheetCells.TowerDefense.TURRET_ONE_ROCKET);
         }
+
+        @Override
+        protected Tower createTower(int towerType, int x, int y, int id) {
+            return new Tower(
+                    x,
+                    y,
+                    id,
+                    towerType,
+                    Towers.GetDamage(towerType),
+                    Math.round(Constants.TilesToPixels(Towers.GetRangeInTiles(towerType))),
+                    Constants.SecondsToUpdates(Towers.GetCooldownInSeconds(towerType)));
+        }
+
+        private static BufferedImage tower(SpriteSheet sheet, Cell base, Cell turret) {
+            return ImageFix.BuildImage(
+                    new BufferedImage[] {sprite(sheet, base), sprite(sheet, turret)});
+        }
+    }
+
+    private static BufferedImage sprite(SpriteSheet sheet, Cell cell) {
+        return sheet.sprite(cell.column(), cell.row());
     }
 
     public static final class EnemyManager
@@ -196,10 +244,6 @@ public final class Managers {
             tiles.addAll(plainRoads);
             tiles.addAll(cornerRoads);
             tiles.addAll(terrains);
-        }
-
-        private static BufferedImage sprite(SpriteSheet sheet, Cell cell) {
-            return sheet.sprite(cell.column(), cell.row());
         }
 
         private static BufferedImage overGrass(BufferedImage grass, BufferedImage road) {

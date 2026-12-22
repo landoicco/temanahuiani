@@ -1,6 +1,7 @@
 package dev.licaza.ageofaliens.configs;
 
 import dev.licaza.temanahuiani.engine.commons.misc.Grid;
+import dev.licaza.temanahuiani.engine.core.main.Game;
 
 public class Constants {
     // The Kenney sheets' native tile size (ADR 0009)
@@ -34,32 +35,35 @@ public class Constants {
         }
     }
 
-    public static class Projectiles {
-        public static final int ARROW = 0;
-        public static final int BOMB = 1;
-        public static final int CHAINS = 2;
+    // The game's numbers use tiles and seconds; the engine works in pixels and
+    // updates (D-016)
 
-        public static float GetSpeed(int type) {
-            return switch (type) {
-                case ARROW -> 8f;
-                case BOMB -> 4f;
-                case CHAINS -> 2f;
-                default -> 0;
-            };
-        }
+    /** Pixels for a distance in tiles. */
+    public static float TilesToPixels(float tiles) {
+        return tiles * GRID.tileSize();
     }
 
-    // TODO: Move this to separate "Towers" classes
+    /** Pixels per update for a speed in tiles per second. */
+    public static float TilesPerSecondToPixels(float tilesPerSecond) {
+        return (float) (TilesToPixels(tilesPerSecond) / Game.UPS);
+    }
+
+    /** Updates for a time in seconds. */
+    public static int SecondsToUpdates(float seconds) {
+        return (int) Math.round(seconds * Game.UPS);
+    }
+
+    /** Towers and their starting numbers, from the GDD (D-014). */
     public static class Towers {
         public static final int CANNON = 0;
-        public static final int ARCHER = 1;
-        public static final int WIZARD = 2;
+        public static final int MACHINE_GUN = 1;
+        public static final int ROCKET_LAUNCHER = 2;
 
         public static int GetTowerCost(int towerType) {
             return switch (towerType) {
                 case CANNON -> 65;
-                case ARCHER -> 30;
-                case WIZARD -> 45;
+                case MACHINE_GUN -> 30;
+                case ROCKET_LAUNCHER -> 90;
                 default -> 0;
             };
         }
@@ -67,37 +71,71 @@ public class Constants {
         public static String GetName(int towerType) {
             return switch (towerType) {
                 case CANNON -> "Cannon";
-                case ARCHER -> "Archer";
-                case WIZARD -> "Wizard";
+                case MACHINE_GUN -> "Machine gun";
+                case ROCKET_LAUNCHER -> "Rocket launcher";
                 default -> "";
             };
         }
 
-        public static int GetDefaultDamage(int towerType) {
+        public static int GetDamage(int towerType) {
             return switch (towerType) {
-                case CANNON -> 1;
-                case ARCHER -> 1;
-                case WIZARD -> 1;
+                case CANNON -> 40;
+                case MACHINE_GUN -> 15;
+                case ROCKET_LAUNCHER -> 100;
                 default -> 0;
             };
         }
 
-        public static float GetDefaultRange(int towerType) {
+        public static float GetRangeInTiles(int towerType) {
             return switch (towerType) {
-                case CANNON -> 100;
-                case ARCHER -> 150;
-                case WIZARD -> 100;
+                case CANNON, MACHINE_GUN -> 3;
+                case ROCKET_LAUNCHER -> 5;
                 default -> 0;
             };
         }
 
-        public static float GetDefaultCooldown(int towerType) {
+        public static float GetCooldownInSeconds(int towerType) {
             return switch (towerType) {
-                case CANNON -> 50;
-                case ARCHER -> 25;
-                case WIZARD -> 40;
+                case CANNON -> 1.5f;
+                case MACHINE_GUN -> 0.25f;
+                case ROCKET_LAUNCHER -> 2;
                 default -> 0;
             };
+        }
+    }
+
+    /** What each tower fires, from the GDD (D-014). */
+    public static class Projectiles {
+        public static final int SHELL = 0;
+        public static final int BULLET = 1;
+        public static final int ROCKET = 2;
+
+        public static int GetType(int towerType) {
+            return switch (towerType) {
+                case Towers.CANNON -> SHELL;
+                case Towers.MACHINE_GUN -> BULLET;
+                case Towers.ROCKET_LAUNCHER -> ROCKET;
+                default -> throw new IllegalArgumentException("Unknown tower: " + towerType);
+            };
+        }
+
+        public static float GetSpeedInTilesPerSecond(int projectileType) {
+            return switch (projectileType) {
+                case SHELL -> 7.5f;
+                case BULLET -> 15;
+                case ROCKET -> 5;
+                default -> 0;
+            };
+        }
+
+        /** Shells hurt every enemy this close to where they land. */
+        public static float GetExplosionRadiusInTiles(int projectileType) {
+            return projectileType == SHELL ? 1.25f : 0;
+        }
+
+        /** Only rockets have a front to point at their target. */
+        public static boolean IsRotating(int projectileType) {
+            return projectileType == ROCKET;
         }
     }
 }

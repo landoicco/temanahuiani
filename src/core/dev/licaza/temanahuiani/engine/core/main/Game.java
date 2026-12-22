@@ -10,7 +10,10 @@ import javax.swing.JFrame;
 public class Game extends JFrame {
 
     private final double FPS_SET = 120.0;
-    private final double UPS_SET = 60.0;
+
+    /** Game updates per second: speeds and cooldowns per update are based on it. */
+    public static final double UPS = 60.0;
+
     private final Grid grid;
     private Runnable updateGameCallback;
 
@@ -44,7 +47,7 @@ public class Game extends JFrame {
     private final Runnable gameLoop =
             () -> {
                 double timePerFrame = 1_000_000_000.0 / FPS_SET;
-                double timePerUpdate = 1_000_000_000.0 / UPS_SET;
+                double timePerUpdate = 1_000_000_000.0 / UPS;
                 long lastFrame = System.nanoTime();
                 long lastTimeUPS = System.nanoTime();
 
