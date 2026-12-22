@@ -83,3 +83,29 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Decision:** copy the sheets to `src/res` unedited. The engine's `SpriteSheet` cuts a sprite by column and row, with the cell's width and height set per sheet; the game names the sprites it uses as constants.
 - **Why:** a few files in `src/res` instead of hundreds; unedited sheets can be downloaded again and credited as they are.
 - **Rejected:** loose PNGs, too many files; reading the Platformer Pack's XML atlases (`javax.xml`) to cut by name: every sprite in those sheets sits on the grid, so the XML only adds names, at the cost of a `java.xml` dependency and a second way to cut.
+
+### D-013 · 2026-12-21 · Abstract names in the engine, Kenney's names in the game
+- **Status:** Accepted
+- **Context:** the game moves to the Kenney packs, while the code still names towers and enemies after the old art (`ARCHER`, `WIZARD`, `ORC`...), in the game and in the engine.
+- **Decision:** the engine uses abstract names; the game uses the names of its art and of the [GDD](game-design.md) (machine gun, cannon, rocket launcher; green, blue, yellow, pink alien). The game's names change with the move to the Kenney sheets; the engine's, with D-005.
+- **Why:** names match what the player sees, and the engine stays reusable for other games.
+
+### D-014 · 2026-12-21 · Current towers and enemies become the GDD's
+- **Status:** Accepted
+- **Context:** the game has three towers (Cannon, Archer, Wizard) and four enemies (Orc, Bat, Knight, Wolf); the GDD has three other towers and five aliens, each with a role.
+- **Decision:** Archer becomes the machine gun, Cannon the cannon, and Wizard the rocket launcher, which drops the slowing effect and gets more range, damage and cost. Enemies map by speed: Orc → green, Wolf → blue, Bat → yellow, Knight → pink, with health and coins set to their GDD roles (the blue alien fast but weak, the pink one slow with high health). The beige boss comes with the full roster (D-007).
+- **Why:** the game plays like the design with the art it will ship, without redesigning the roster first. The numbers are a starting point for tuning (Next 15).
+- **Rejected:** keeping today's numbers, which contradict the roles (the fastest enemy had the most health); keeping the slowing effect on the rocket launcher, which the GDD doesn't give it (the ice cannon stays on the radar).
+
+### D-015 · 2026-12-21 · Straight and corner road tiles until the tile system
+- **Status:** Accepted
+- **Context:** road transition tiles belong to the new tile system (D-004), but the game needs a road at 64 px before it.
+- **Decision:** name one straight and one corner road tile from the Tower Defense sheet in `SheetCells`, rotated like today's roads.
+- **Why:** roads that look right without waiting for the tile system.
+- **Rejected:** a flat fill tile, which reads too much like buildable terrain.
+
+### D-016 · 2026-12-21 · Speeds and ranges in tiles
+- **Status:** Accepted
+- **Context:** enemy and projectile speeds are in pixels per update and tower ranges in pixels, tuned for 32 px tiles: at 64 px everything would be half as fast and half as far, in tiles.
+- **Decision:** the game sets speeds in tiles per second and ranges in tiles, and turns them into pixels with the grid's tile size. The starting values keep today's speeds and ranges, measured in tiles.
+- **Why:** the game feels the same at any tile size, and numbers read in the units of the map.

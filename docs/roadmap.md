@@ -5,13 +5,16 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-21_
-- **Branch:** `feature/scaled_resolution`: PR B (#24) of the grid work (Next 1), split in three PRs that each leave the game playable:
-  - **A (#23, merged):** tile and grid size as engine config; level files store their width and height.
-  - **B:** fixed logical resolution scaled to the window, mouse coordinates divided by the scale; no hardcoded pixel checks (`y < 640`, `* 32`).
-  - **C:** the game at 64 px, 20×10, 1280×768, drawn with `SheetCells`; `UIPositions` redone; the old assets and their `LICENSES.txt` block removed; a new default level; aliens use the front-facing `walk` until directional sprites (Next 5).
-- **Done:** the engine's `ScaledScreen` and `Viewport` draw the game at its logical size scaled to the window; the window is resizable; the mouse listener sends logical coordinates and drops events in the bars; scenes, bars and `ProjectileManager` take positions from `Grid` and the logical size instead of `32`, `640` and `800`. Left for C: the old atlas cuts and `UIPositions`. Docs review applied. Ready to merge.
-- **In progress / uncommitted:** nothing.
-- **Next:** merge PR B; then PR C on a new branch, starting with drawing the terrain from `SheetCells` at 64 px on a new 20×10 default level.
+- **Branch:** `feature/kenney_grid`: PR C, the last of the grid work (Next 1; A #23 and B #24 merged): the game at 64 px, 20×10, 1280×768, on the Kenney sheets. Commits of up to 10 files, in this order:
+  1. Decisions D-013 (names), D-014 (towers and aliens), D-015 (interim roads), D-016 (units in tiles).
+  2. Grid and terrain: 64 px, 20×10, terrain and roads from `SheetCells`, a new default level.
+  3. UI: `UIPositions` and a 128 px action bar for 1280×768.
+  4. Towers and projectiles from the Kenney sheet, renamed, ranges in tiles (D-014, D-016).
+  5. Aliens from the Kenney sheet, renamed, front-facing `walk`, speeds in tiles (D-014, D-016).
+  6. The old assets and their `LICENSES.txt` block removed.
+- **Done:** step 1.
+- **In progress / uncommitted:** step 1.
+- **Next:** step 2.
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next
