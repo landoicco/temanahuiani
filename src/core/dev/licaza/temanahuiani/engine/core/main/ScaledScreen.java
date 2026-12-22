@@ -5,6 +5,8 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 import java.util.Optional;
 
 import javax.swing.JPanel;
@@ -20,23 +22,42 @@ public abstract class ScaledScreen extends JPanel {
     protected ScaledScreen(int logicalWidth, int logicalHeight) {
         this.logicalWidth = logicalWidth;
         this.logicalHeight = logicalHeight;
+        this.frame = new BufferedImage(logicalWidth, logicalHeight, BufferedImage.TYPE_INT_RGB);
 
         setPreferredSize(new Dimension(logicalWidth, logicalHeight));
         // Color of the bars around the game when the window's aspect ratio differs
         setBackground(Color.BLACK);
     }
 
+    // The game is drawn here at its logical size, then scaled to the window in one
+    // go: scaling each sprite instead leaves gaps between tiles at fractional scales
+    private final BufferedImage frame;
+
     @Override
     protected final void paintComponent(Graphics g) {
         super.paintComponent(g);
 
+        Graphics2D frameGraphics = frame.createGraphics();
+        try {
+            frameGraphics.setColor(getBackground());
+            frameGraphics.fillRect(0, 0, logicalWidth, logicalHeight);
+            render(frameGraphics);
+        } finally {
+            frameGraphics.dispose();
+        }
+
         Viewport viewport = viewport();
         Graphics2D g2d = (Graphics2D) g.create();
         try {
-            g2d.translate(viewport.offsetX(), viewport.offsetY());
-            g2d.scale(viewport.scale(), viewport.scale());
-            g2d.clipRect(0, 0, logicalWidth, logicalHeight);
-            render(g2d);
+            g2d.setRenderingHint(
+                    RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            g2d.drawImage(
+                    frame,
+                    (int) Math.round(viewport.offsetX()),
+                    (int) Math.round(viewport.offsetY()),
+                    (int) Math.round(logicalWidth * viewport.scale()),
+                    (int) Math.round(logicalHeight * viewport.scale()),
+                    null);
         } finally {
             g2d.dispose();
         }
