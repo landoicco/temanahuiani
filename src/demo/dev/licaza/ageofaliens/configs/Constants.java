@@ -1,6 +1,11 @@
 package dev.licaza.ageofaliens.configs;
 
+import dev.licaza.temanahuiani.engine.commons.misc.Grid;
+
 public class Constants {
+    // TODO: 64 px on 20x10 when the game moves to the Kenney sheets (roadmap Next 1)
+    public static final Grid GRID = new Grid(32, 20, 20);
+
     public static class Tiles {
         public static final int WATER = 0;
         public static final int GRASS = 1;

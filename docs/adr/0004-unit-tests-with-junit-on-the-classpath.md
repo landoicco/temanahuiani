@@ -1,5 +1,6 @@
 # 0004. Unit tests with JUnit on the classpath
 
+**Date:** 2026-11-12
 **Status:** Accepted
 
 ## Context

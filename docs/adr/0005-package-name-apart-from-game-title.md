@@ -1,5 +1,6 @@
 # 0005. Package name apart from the game title
 
+**Date:** 2026-11-12
 **Status:** Superseded by [0008](0008-game-package-apart-from-the-engine.md)
 
 ## Context
