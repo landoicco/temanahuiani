@@ -24,8 +24,8 @@ public final class SheetCells {
     }
 
     /**
-     * Kenney's Tower Defense (top-down): terrain, towers and projectiles. Road tiles are not named
-     * here: the tile system picks them (D-004).
+     * Kenney's Tower Defense (top-down): terrain, towers and projectiles. The transitions between
+     * terrains are not named here: the tile system picks them (D-004).
      */
     public static final class TowerDefense {
         public static final String FILE = "towerDefense_tilesheet.png";
@@ -62,12 +62,24 @@ public final class SheetCells {
         }
     }
 
-    /** Kenney's Map Pack: water, which the Tower Defense pack lacks. */
+    /**
+     * Kenney's Map Pack: water and one-tile roads, which the Tower Defense pack lacks. Road pieces
+     * have transparent backgrounds, to draw over terrain (D-015).
+     */
     public static final class MapPack {
         public static final String FILE = "mapPack_tilesheet.png";
 
         public static final List<Cell> WATER =
                 List.of(new Cell(16, 10), new Cell(15, 11), new Cell(16, 11));
+
+        public static final Cell ROAD_HORIZONTAL = new Cell(6, 8);
+        public static final Cell ROAD_VERTICAL = new Cell(5, 8);
+
+        // Rounded corners, named for the two sides they join
+        public static final Cell ROAD_BOTTOM_RIGHT = new Cell(0, 8);
+        public static final Cell ROAD_LEFT_BOTTOM = new Cell(1, 8);
+        public static final Cell ROAD_TOP_LEFT = new Cell(1, 9);
+        public static final Cell ROAD_RIGHT_TOP = new Cell(0, 9);
 
         private MapPack() {}
 

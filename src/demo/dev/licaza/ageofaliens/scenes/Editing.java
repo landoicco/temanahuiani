@@ -11,6 +11,7 @@ import dev.licaza.temanahuiani.engine.tools.helpers.LoadSave;
 
 import java.awt.Graphics;
 import java.awt.event.KeyEvent;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class Editing extends GameScene implements SceneMethods {
@@ -169,18 +170,16 @@ public class Editing extends GameScene implements SceneMethods {
 
     private void drawPathPoints(Graphics g) {
         if (start != null) {
-            g.drawImage(
-                    toolBar.getStartPathImg(),
-                    start.xCord() * GRID.tileSize(),
-                    start.yCord() * GRID.tileSize(),
-                    null);
+            drawOnTile(g, toolBar.getStartPathImg(), start);
         }
         if (end != null) {
-            g.drawImage(
-                    toolBar.getEndPathImg(),
-                    end.xCord() * GRID.tileSize(),
-                    end.yCord() * GRID.tileSize(),
-                    null);
+            drawOnTile(g, toolBar.getEndPathImg(), end);
         }
+    }
+
+    // Scaled to the tile, as the markers' art may come at another size
+    private void drawOnTile(Graphics g, BufferedImage img, PathPoint point) {
+        int size = GRID.tileSize();
+        g.drawImage(img, point.xCord() * size, point.yCord() * size, size, size, null);
     }
 }

@@ -44,14 +44,7 @@ public final class ToolBar extends Bar {
     private Editing editing;
 
     private Map<MyButton, ArrayList<Tile>> tilesMap = new HashMap<>();
-    private MyButton bGrass,
-            bWater,
-            bPlainRoads,
-            bCornerRoads,
-            bWaterCorners,
-            bWaterCoasts,
-            bWaterIslands,
-            currentButton;
+    private MyButton bGrass, bWater, bPlainRoads, bCornerRoads, bTerrains, currentButton;
     private int currentBtnIndex;
 
     public ToolBar(int x, int y, int width, int height, Editing editing) {
@@ -250,26 +243,8 @@ public final class ToolBar extends Bar {
                 height,
                 id++);
         initMapButtons(
-                bWaterCorners,
-                editing.getGame().getTileManager().getCorners(),
-                xStart,
-                yStart,
-                xOffset,
-                width,
-                height,
-                id++);
-        initMapButtons(
-                bWaterCoasts,
-                editing.getGame().getTileManager().getCoasts(),
-                xStart,
-                yStart,
-                xOffset,
-                width,
-                height,
-                id++);
-        initMapButtons(
-                bWaterIslands,
-                editing.getGame().getTileManager().getIslands(),
+                bTerrains,
+                editing.getGame().getTileManager().getTerrains(),
                 xStart,
                 yStart,
                 xOffset,

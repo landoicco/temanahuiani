@@ -4,12 +4,14 @@ import static dev.licaza.ageofaliens.configs.MediaSource.*;
 
 import dev.licaza.ageofaliens.actors.enemies.*;
 import dev.licaza.ageofaliens.configs.Constants.*;
+import dev.licaza.ageofaliens.configs.SheetCells.Cell;
 import dev.licaza.temanahuiani.engine.commons.actors.*;
 import dev.licaza.temanahuiani.engine.commons.misc.Grid;
 import dev.licaza.temanahuiani.engine.commons.misc.IntArrayProvider;
 import dev.licaza.temanahuiani.engine.commons.objects.PathPoint;
 import dev.licaza.temanahuiani.engine.commons.objects.Tile;
 import dev.licaza.temanahuiani.engine.tools.helpers.ImageFix;
+import dev.licaza.temanahuiani.engine.tools.helpers.SpriteSheet;
 
 import java.awt.image.BufferedImage;
 import java.util.*;
@@ -127,39 +129,21 @@ public final class Managers {
         }
     }
 
+    /**
+     * The level's tiles. Ids are what level files store, so new tiles go at the end; 0 and 1 are
+     * the toolbar's grass and water buttons. Terrain comes from the Tower Defense sheet, water and
+     * roads from the Map Pack, with roads drawn over grass (D-015).
+     */
     public static final class TileManager
             extends dev.licaza.temanahuiani.engine.core.managers.TileManager {
-        public static final String TILE_ATLAS_PATH = "default_level";
+        public static final String LEVEL_NAME = "default_level";
 
-        public Tile GRASS,
-                WATER,
-                BL_WATER_CORNER,
-                TL_WATER_CORNER,
-                TR_WATER_CORNER,
-                BR_WATER_CORNER,
-                TL_ISLAND,
-                TR_ISLAND,
-                BR_ISLAND,
-                BL_ISLAND,
-                T_WATER,
-                R_WATER,
-                B_WATER,
-                L_WATER,
-                ROAD_L_TO_R,
-                ROAD_B_TO_T,
-                BR_ROAD,
-                LB_ROAD,
-                TL_ROAD,
-                RT_ROAD;
-
-        public static ArrayList<Tile> plainRoads = new ArrayList<>();
-        public static ArrayList<Tile> cornerRoads = new ArrayList<>();
-        public static ArrayList<Tile> corners = new ArrayList<>();
-        public static ArrayList<Tile> coasts = new ArrayList<>();
-        public static ArrayList<Tile> islands = new ArrayList<>();
+        private final ArrayList<Tile> plainRoads = new ArrayList<>();
+        private final ArrayList<Tile> cornerRoads = new ArrayList<>();
+        private final ArrayList<Tile> terrains = new ArrayList<>();
 
         public TileManager() {
-            super(TILE_ATLAS_PATH);
+            super(LEVEL_NAME);
 
             createTiles();
         }
@@ -172,149 +156,54 @@ public final class Managers {
             return cornerRoads;
         }
 
-        public ArrayList<Tile> getCorners() {
-            return corners;
+        /** Buildable terrain besides grass. */
+        public ArrayList<Tile> getTerrains() {
+            return terrains;
         }
 
-        public ArrayList<Tile> getCoasts() {
-            return coasts;
-        }
-
-        public ArrayList<Tile> getIslands() {
-            return islands;
-        }
-
+        @Override
         public void createTiles() {
+            SpriteSheet towerDefense = SheetCells.TowerDefense.load();
+            SpriteSheet mapPack = SheetCells.MapPack.load();
+            BufferedImage grass = sprite(towerDefense, SheetCells.TowerDefense.GRASS);
             int id = 0;
 
-            // Basics
-            tiles.add(GRASS = new Tile(getSprite(0, 2), id++, Tiles.GRASS));
-            tiles.add(WATER = new Tile(getSprite(0, 3), id++, Tiles.WATER));
+            tiles.add(new Tile(grass, id++, Tiles.GRASS));
+            tiles.add(
+                    new Tile(sprite(mapPack, SheetCells.MapPack.WATER.get(0)), id++, Tiles.WATER));
 
-            // Plain roads
-            plainRoads.add(
-                    ROAD_L_TO_R =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(0, 1), 0),
-                                    id++,
-                                    Tiles.ROAD));
-            plainRoads.add(
-                    ROAD_B_TO_T =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(0, 1), 90),
-                                    id++,
-                                    Tiles.ROAD));
+            for (Cell road :
+                    List.of(SheetCells.MapPack.ROAD_HORIZONTAL, SheetCells.MapPack.ROAD_VERTICAL)) {
+                plainRoads.add(new Tile(overGrass(grass, sprite(mapPack, road)), id++, Tiles.ROAD));
+            }
+            for (Cell road :
+                    List.of(
+                            SheetCells.MapPack.ROAD_BOTTOM_RIGHT,
+                            SheetCells.MapPack.ROAD_LEFT_BOTTOM,
+                            SheetCells.MapPack.ROAD_TOP_LEFT,
+                            SheetCells.MapPack.ROAD_RIGHT_TOP)) {
+                cornerRoads.add(
+                        new Tile(overGrass(grass, sprite(mapPack, road)), id++, Tiles.ROAD));
+            }
+            for (Cell terrain :
+                    List.of(
+                            SheetCells.TowerDefense.DIRT,
+                            SheetCells.TowerDefense.STONE,
+                            SheetCells.TowerDefense.SAND)) {
+                terrains.add(new Tile(sprite(towerDefense, terrain), id++, Tiles.GRASS));
+            }
 
-            // Corner roads
-            cornerRoads.add(
-                    BR_ROAD =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 0), 0),
-                                    id++,
-                                    Tiles.ROAD));
-            cornerRoads.add(
-                    LB_ROAD =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 0), 90),
-                                    id++,
-                                    Tiles.ROAD));
-            cornerRoads.add(
-                    TL_ROAD =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 0), 180),
-                                    id++,
-                                    Tiles.ROAD));
-            cornerRoads.add(
-                    RT_ROAD =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 0), 270),
-                                    id++,
-                                    Tiles.ROAD));
-
-            // Water corners
-            corners.add(
-                    BL_WATER_CORNER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 5), 0),
-                                    id++,
-                                    Tiles.WATER));
-            corners.add(
-                    TL_WATER_CORNER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 5), 90),
-                                    id++,
-                                    Tiles.WATER));
-            corners.add(
-                    TR_WATER_CORNER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 5), 180),
-                                    id++,
-                                    Tiles.WATER));
-            corners.add(
-                    BR_WATER_CORNER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 5), 270),
-                                    id++,
-                                    Tiles.WATER));
-
-            // Coasts
-            coasts.add(
-                    T_WATER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(2, 7), 0),
-                                    id++,
-                                    Tiles.WATER));
-            coasts.add(
-                    R_WATER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(2, 7), 90),
-                                    id++,
-                                    Tiles.WATER));
-            coasts.add(
-                    B_WATER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(2, 7), 180),
-                                    id++,
-                                    Tiles.WATER));
-            coasts.add(
-                    L_WATER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(2, 7), 270),
-                                    id++,
-                                    Tiles.WATER));
-
-            // Island corners
-            islands.add(
-                    TL_ISLAND =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(9, 7), 0),
-                                    id++,
-                                    Tiles.WATER));
-            islands.add(
-                    TR_ISLAND =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(9, 7), 90),
-                                    id++,
-                                    Tiles.WATER));
-            islands.add(
-                    BR_ISLAND =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(9, 7), 180),
-                                    id++,
-                                    Tiles.WATER));
-            islands.add(
-                    BL_ISLAND =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(9, 7), 270),
-                                    id++,
-                                    Tiles.WATER));
-
-            // Add all tiles to original ArrayList
             tiles.addAll(plainRoads);
             tiles.addAll(cornerRoads);
-            tiles.addAll(corners);
-            tiles.addAll(coasts);
-            tiles.addAll(islands);
+            tiles.addAll(terrains);
+        }
+
+        private static BufferedImage sprite(SpriteSheet sheet, Cell cell) {
+            return sheet.sprite(cell.column(), cell.row());
+        }
+
+        private static BufferedImage overGrass(BufferedImage grass, BufferedImage road) {
+            return ImageFix.BuildImage(new BufferedImage[] {grass, road});
         }
     }
 }

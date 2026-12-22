@@ -97,12 +97,12 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** the game plays like the design with the art it will ship, without redesigning the roster first. The numbers are a starting point for tuning (Next 15).
 - **Rejected:** keeping today's numbers, which contradict the roles (the fastest enemy had the most health); keeping the slowing effect on the rocket launcher, which the GDD doesn't give it (the ice cannon stays on the radar).
 
-### D-015 · 2026-12-21 · Straight and corner road tiles until the tile system
+### D-015 · 2026-12-21 · Map Pack path pieces as roads
 - **Status:** Accepted
-- **Context:** road transition tiles belong to the new tile system (D-004), but the game needs a road at 64 px before it.
-- **Decision:** name one straight and one corner road tile from the Tower Defense sheet in `SheetCells`, rotated like today's roads.
-- **Why:** roads that look right without waiting for the tile system.
-- **Rejected:** a flat fill tile, which reads too much like buildable terrain.
+- **Context:** the game needs a road one tile wide at 64 px, but the Tower Defense sheet has none: its transitions between terrains only shape areas two or more tiles wide, which the tile system will use (D-004).
+- **Decision:** roads are the Map Pack's yellow path pieces (straight and rounded corners, with transparent backgrounds) drawn over grass, named in `SheetCells`.
+- **Why:** one tile wide with proper corners, in the same Kenney style, without waiting for the tile system.
+- **Rejected:** a flat dirt fill, with square edges, which reads like buildable terrain; roads two tiles wide from the Tower Defense transitions, which crowd a 20×10 map, change pathfinding and pull the tile system forward.
 
 ### D-016 · 2026-12-21 · Speeds and ranges in tiles
 - **Status:** Accepted

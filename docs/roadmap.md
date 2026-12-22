@@ -6,15 +6,15 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-21_
 - **Branch:** `feature/kenney_grid`: PR C, the last of the grid work (Next 1; A #23 and B #24 merged): the game at 64 px, 20×10, 1280×768, on the Kenney sheets. Commits of up to 10 files, in this order:
-  1. Decisions D-013 (names), D-014 (towers and aliens), D-015 (interim roads), D-016 (units in tiles).
-  2. Grid and terrain: 64 px, 20×10, terrain and roads from `SheetCells`, a new default level.
+  1. Decisions D-013 (names), D-014 (towers and aliens), D-015 (roads), D-016 (units in tiles).
+  2. Grid and terrain: 64 px, 20×10, terrain from the Tower Defense sheet, water and roads from the Map Pack (D-015), a new default level.
   3. UI: `UIPositions` and a 128 px action bar for 1280×768.
   4. Towers and projectiles from the Kenney sheet, renamed, ranges in tiles (D-014, D-016).
   5. Aliens from the Kenney sheet, renamed, front-facing `walk`, speeds in tiles (D-014, D-016).
   6. The old assets and their `LICENSES.txt` block removed.
-- **Done:** step 1.
-- **In progress / uncommitted:** step 1.
-- **Next:** step 2.
+- **Done:** steps 1 and 2; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. Until steps 3–5, the bars, towers and enemies keep their old layout and 32 px art on the 64 px map.
+- **In progress / uncommitted:** step 2.
+- **Next:** step 3.
 - **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
 
 ## Next
