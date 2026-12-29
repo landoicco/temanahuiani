@@ -309,7 +309,8 @@ public final class Managers {
             return id >= 0 && id < terrainOfId.size() ? terrainOfId.get(id) : null;
         }
 
-        // Each lip's pixels that differ from its block's flat background are copied over the fill
+        // Copy only the pixels that differ from the flat background, so the fill shows through
+        // (D-021)
         private BufferedImage compose(Ground ground) {
             BufferedImage fill = getSprite(ground.id());
             BufferedImage out =

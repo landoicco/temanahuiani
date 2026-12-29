@@ -82,6 +82,8 @@ by direction, the ground tiles and the road pieces.
 | `Colors`      | UI color palette                                                       |
 | `MediaSource` | Fonts and sounds, loaded once from the classpath (copied from `src/res`) |
 | `SheetCells`  | Names of the sprite cells in the Kenney sheets copied to `src/res` (D-012), and loading each sheet |
+| `TerrainEdges` | Which edges a ground cell takes from its neighbors (D-021)            |
+| `RoadPieces`  | Which piece a road cell takes from its neighbors                       |
 | `Managers`    | The demo implementations of the engine managers                        |
 | `UIPositions` | Where each UI element goes on each scene (`Menu`, `Editing`, `Playing`, `Credits`) |
 
@@ -92,6 +94,6 @@ through `init.sh`). `default_level.txt` starts with its format
 version (`2`), columns and rows, then holds the ground ids row by row, the
 road layer (`0` or `1`) row by row, and the start and end path points
 ([ADR 0010](adr/0010-levels-in-two-layers.md)). The game draws the ground,
-then the road with pieces picked from their neighbors (`RoadPieces`), and
+with edges picked from the neighbors (`TerrainEdges`, D-021), then the road with pieces picked from their neighbors (`RoadPieces`), and
 aliens walk only on road cells. The file is created on first run if missing,
 at the `Grid` size the game sets, and saved from the `Editing` scene.
