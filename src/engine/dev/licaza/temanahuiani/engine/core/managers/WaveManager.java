@@ -58,6 +58,11 @@ public class WaveManager {
         return waveIndex + 1 < waves.size();
     }
 
+    /** Whether every enemy of every wave has been spawned. */
+    public boolean isLastEnemySpawned() {
+        return !isThereMoreWaves() && !isThereEnemiesLeft();
+    }
+
     public boolean isWaveTimerOver() {
         return waveTickTimerOver;
     }
