@@ -125,6 +125,12 @@ A main menu option. The player:
 The editor must reject levels whose road doesn't connect the landing point
 to the flag (today `PathFinding` loops forever on them).
 
+Assets **[open]**, to decide when the editor is built (roadmap Next 11): the
+terrains in the palette (decorations such as trees or rocks, and whether they
+block building), the icons and buttons (the Game Icons pack, not imported
+yet, or the Platformer Pack's HUD), and the landing point and flag markers.
+Until then the editor keeps today's terrain buttons and markers.
+
 ## Screens
 
 Main menu (Play, Editor, Credits, Quit) → level select → level (map + action

@@ -5,10 +5,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-28_
-- **Branch:** none yet (suggested `feature/two_layer_levels`): Next 1, levels in two layers (ADR 0010).
-- **Done:** ADR 0010 (supersedes D-017): a road layer of 0/1, pieces picked from neighbors, walkable = road, versioned level files.
+- **Branch:** `feature/two_layer_levels`: Next 1, levels in two layers (ADR 0010).
+- **Done:** ADR 0010 (supersedes D-017). C1: level files in format 2 (version, ground, road layer); the editor saves the road layer from today's road tiles.
 - **In progress / uncommitted:** nothing.
-- **Next:** implement ADR 0010: `LoadSave` format 2 and the converted default level; the game picks road pieces; path finding reads the road layer; the editor paints road.
+- **Next:** C2, path finding reads the road layer and the engine drops `ROAD_TILE`; C3, the game draws the road with pieces picked from neighbors and the editor gets one Road button; C4, docs and `/handoff`.
 - **Open questions:** none.
 
 ## Next

@@ -90,8 +90,19 @@ public class Editing extends GameScene implements SceneMethods {
     }
 
     public void saveLevel() {
-        LoadSave.SaveLevel("default_level", lvl, start, end);
+        LoadSave.SaveLevel("default_level", lvl, roadLayer(), start, end);
         game.getPlaying().setLevel(lvl);
+    }
+
+    // Road tiles still bake the road into the ground until the game draws the
+    // road layer on its own (ADR 0010)
+    private int[][] roadLayer() {
+        int[][] roads = new int[lvl.length][lvl[0].length];
+        for (int y = 0; y < lvl.length; y++)
+            for (int x = 0; x < lvl[y].length; x++)
+                if (game.getTileManager().getTile(lvl[y][x]).getTileType() == Tiles.ROAD)
+                    roads[y][x] = 1;
+        return roads;
     }
 
     public void setSelectedTile(Tile tile) {
