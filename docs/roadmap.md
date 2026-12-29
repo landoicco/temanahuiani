@@ -11,10 +11,10 @@ _Updated 2026-12-28_
   3. UI: `UIPositions` and a 128 px action bar for 1280×768.
   4. Towers and projectiles from the Kenney sheet, renamed, with the GDD's starting numbers; the engine's `TowerManager` asks the game for each tower's stats instead of fixing them for all (D-014, D-016).
   5. Aliens from the Kenney sheet, renamed, posed by direction (D-018), speeds in tiles (D-014, D-016).
-  6. The old assets and their `LICENSES.txt` block removed.
-- **Done:** steps 1 to 4; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. `ScaledScreen` scales the whole frame at once, as scaling each sprite left gaps between tiles. The GDD has the starting numbers; D-017 defers levels in two layers (Next 2). Towers fire with their own numbers: the engine asks the game for tower stats and projectile behavior, and no longer slows enemies. Until step 5, enemies keep their 32 px art and old numbers.
-- **In progress / uncommitted:** step 5, aliens posed by direction (D-018): `walk` for right and down, mirrored for left, `climb` for up.
-- **Next:** step 5 code (engine asks the game for each alien's sprite; Orc, Bat, Knight and Wolf go), then step 6, which also drops the engine's unused `Enemies` constants.
+  6. The old sprite atlases and their `LICENSES.txt` entry removed; the old sounds stay until new ones (Next 15).
+- **Done:** steps 1 to 6; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. `ScaledScreen` scales the whole frame at once, as scaling each sprite left gaps between tiles. The GDD has the starting numbers; D-017 defers levels in two layers (Next 2). Towers fire with their own numbers: the engine asks the game for tower stats and projectile behavior, and no longer slows enemies. Aliens use the players sheet, posed by direction (D-018), with the GDD's numbers; the engine asks the game for each alien's sprite. The editor marks the landing point with the green alien and the end with the red flag.
+- **In progress / uncommitted:** step 6.
+- **Next:** play the game to check the aliens, `/handoff`, a docs-gardener review, then merge PR C.
 - **Open questions:** none.
 
 ## Next
@@ -41,6 +41,7 @@ _Updated 2026-12-28_
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
 - `TowerManager` has an empty `else`; waits on a code PR.
+- `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
 
 ## On the radar
 - Ice cannon, with effects drawn in code as simple particles (GDD **[open]**).

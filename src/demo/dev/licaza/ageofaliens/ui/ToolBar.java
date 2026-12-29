@@ -4,6 +4,8 @@ import static dev.licaza.ageofaliens.configs.Colors.*;
 import static dev.licaza.ageofaliens.configs.MediaSource.*;
 import static dev.licaza.ageofaliens.configs.UIPositions.Editing.ToolBar.*;
 
+import dev.licaza.ageofaliens.configs.SheetCells;
+import dev.licaza.ageofaliens.configs.SheetCells.Cell;
 import dev.licaza.ageofaliens.main.GameStates;
 import dev.licaza.ageofaliens.scenes.Editing;
 import dev.licaza.temanahuiani.engine.commons.misc.ColorPalette;
@@ -11,7 +13,6 @@ import dev.licaza.temanahuiani.engine.commons.misc.IntPoint2D;
 import dev.licaza.temanahuiani.engine.commons.objects.Tile;
 import dev.licaza.temanahuiani.engine.tools.gui.MyButton;
 import dev.licaza.temanahuiani.engine.tools.gui.TextButton;
-import dev.licaza.temanahuiani.engine.tools.helpers.LoadSave;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -257,10 +258,22 @@ public final class ToolBar extends Bar {
         bPathEnd = new MyButton("End", xStart + xOffset, yStart + xOffset, width, height, id++);
     }
 
+    // The landing point is the green alien and the end the flag the aliens walk
+    // to, made square to fit the buttons and tiles
     private void initPathImages() {
-        pathStart =
-                LoadSave.GetSpriteAtlas("spriteatlas_legacy").getSubimage(7 * 32, 2 * 32, 32, 32);
-        pathEnd = LoadSave.GetSpriteAtlas("spriteatlas_legacy").getSubimage(8 * 32, 2 * 32, 32, 32);
+        Cell alien = SheetCells.Alien.GREEN.front;
+        pathStart = square(SheetCells.Alien.load().sprite(alien.column(), alien.row()));
+        Cell flag = SheetCells.Flag.RED.waving.get(0);
+        pathEnd = SheetCells.Items.load().sprite(flag.column(), flag.row());
+    }
+
+    private static BufferedImage square(BufferedImage img) {
+        int side = Math.max(img.getWidth(), img.getHeight());
+        BufferedImage out = new BufferedImage(side, side, BufferedImage.TYPE_INT_ARGB);
+        Graphics g = out.getGraphics();
+        g.drawImage(img, (side - img.getWidth()) / 2, side - img.getHeight(), null);
+        g.dispose();
+        return out;
     }
 
     private void drawButtons(Graphics g) {

@@ -3,7 +3,6 @@ package dev.licaza.ageofaliens.configs;
 import dev.licaza.temanahuiani.engine.tools.helpers.ResourcesLoader;
 
 import java.awt.Font;
-import java.awt.image.BufferedImage;
 import java.io.File;
 
 import javax.sound.sampled.Clip;
@@ -44,24 +43,6 @@ public class MediaSource {
                 case "PLAY" -> PLAY;
                 case "MONEY" -> MONEY;
                 default -> throw new IllegalArgumentException("Audio clip not defined!");
-            };
-        }
-    }
-
-    public static final class Sprites {
-        private static final BufferedImage
-                LEGACY =
-                        ResourcesLoader.Sprites.LoadSpriteFromFile(
-                                new File("spriteatlas_legacy.png")),
-                ACTORS =
-                        ResourcesLoader.Sprites.LoadSpriteFromFile(
-                                new File("spriteatlas_actors.png"));
-
-        public static final BufferedImage GetSprite(String s) {
-            return switch (s) {
-                case "LEGACY" -> LEGACY;
-                case "ACTORS" -> ACTORS;
-                default -> throw new IllegalArgumentException("Sprite not defined!");
             };
         }
     }
