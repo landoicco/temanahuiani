@@ -83,7 +83,7 @@ public final class Managers {
         }
 
         // A base with a turret on top, indexed by tower type; the turret will
-        // turn on its own later (roadmap Next 6)
+        // turn on its own later (roadmap: rotating turrets)
         @Override
         protected void loadTowerImages() {
             SpriteSheet sheet = SheetCells.TowerDefense.load();
@@ -228,9 +228,7 @@ public final class Managers {
 
     /**
      * The level's ground tiles. Ids are what level files store, so new tiles go at the end; 0 and 1
-     * are the toolbar's grass and water buttons. Terrain comes from the Tower Defense sheet and
-     * water from the Map Pack. Roads are a layer of their own, drawn over the ground with the Map
-     * Pack's pieces (D-015, ADR 0010).
+     * are the toolbar's grass and water buttons. Roads are a layer of their own (D-015, ADR 0010).
      */
     public static final class TileManager
             extends dev.licaza.temanahuiani.engine.core.managers.TileManager {
@@ -250,7 +248,6 @@ public final class Managers {
             return terrains;
         }
 
-        /** A road piece, with a transparent background to draw over the ground. */
         public BufferedImage getRoadSprite(RoadPieces.Piece piece) {
             return roadPieces.get(piece);
         }
@@ -279,10 +276,7 @@ public final class Managers {
             tiles.addAll(terrains);
         }
 
-        /**
-         * Draws the road layer over the ground, each road cell with the piece its neighbors call
-         * for.
-         */
+        /** Draws the road layer over the ground. */
         public void drawRoads(Graphics g, int[][] roads, PathPoint start, PathPoint end) {
             int size = Constants.GRID.tileSize();
             for (int y = 0; y < roads.length; y++)

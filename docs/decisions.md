@@ -111,7 +111,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** the game feels the same at any tile size, and numbers read in the units of the map.
 
 ### D-017 · 2026-12-21 · Levels in two layers: ground and road
-- **Status:** Superseded by ADR 0010
+- **Status:** Superseded by [ADR 0010](adr/0010-levels-in-two-layers.md)
 - **Context:** roads are the Map Pack's yellow paths over the ground (D-015), and the GDD wants any buildable ground under them, but a level is one layer of tile ids, so each road tile bakes in its ground (grass for now).
 - **Decision:** level files store a ground layer and a road layer; the game draws the ground, then the path, then the aliens. The level format changes from ADR 0009's single layer, so it needs a new record.
 - **Why:** not in the grid work, which is big enough; it also shapes the tile system (D-004) and the editor's terrain and road painting.
@@ -130,4 +130,11 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Context:** of D-005's game rules in the engine, tower and projectile specs moved to the game with the Kenney move (D-014) and walkable tiles became the road layer (ADR 0010); only the waves remain, written out in the engine's `WaveManager.createWaves`.
 - **Decision:** the game defines its waves; the engine only spawns them.
 - **Why:** the engine must be reusable for other games (ADR 0008).
-- **Revisit when:** levels carry their own waves (built-in levels, roadmap Next 12), or earlier if a second game needs other waves.
+- **Revisit when:** levels carry their own waves (roadmap: built-in levels), or earlier if a second game needs other waves.
+
+### D-020 · 2026-12-28 · Name roadmap items instead of numbering them
+- **Status:** Accepted
+- **Context:** docs, decisions, an ADR and code comments cite roadmap items as "Next N", but the numbers shift on every merge and reorder, so citations go stale, including in accepted ADRs and old entries that can't be edited (ADR 0010 and D-014 already point at the wrong items).
+- **Decision:** cite a roadmap item by a short name from its line (e.g. "roadmap: map editor"), never by its number. Numbers in the roadmap's own "Now" may stay, as the handoff rewrites them.
+- **Why:** a name survives reorders and merges; a number doesn't.
+- **Rejected:** stable ids on each item (`N-012`), one more scheme to keep; renumbering citations on every merge, which can't reach accepted ADRs or old entries.

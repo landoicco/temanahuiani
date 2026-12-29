@@ -6,37 +6,37 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-28_
 - **Branch:** `feature/two_layer_levels`: Next 1, levels in two layers (ADR 0010).
-- **Done:** ADR 0010 (supersedes D-017): level files in format 2 with a road layer; path finding reads it; the game draws the road over any ground with pieces picked from neighbors; the editor paints road with one Road button. D-019 supersedes D-005, as only the waves remain in the engine.
+- **Done:** ADR 0010 (supersedes D-017): format 2 level files with a road layer, path finding on it, road pieces picked from neighbors, one Road button in the editor. D-019 supersedes D-005 (only the waves remain in the engine); D-020 cites roadmap items by name.
 - **In progress / uncommitted:** nothing.
-- **Next:** open and merge the PR, then move Next 1 to Done with its number; then Next 2, the tile system (D-004), on the road layer.
+- **Next:** open and merge the PR, then move Next 1 to Done with its number; then Next 2 (D-004), on the road layer.
 - **Open questions:** none.
 
 ## Next
 1. Engine: levels in two layers, ground and road, so any ground lies under the yellow paths (ADR 0010).
 2. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
-3. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
-4. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
-5. v0.1.0: the aliens' `hit` pose when they take damage.
-6. v0.1.0: towers with a base and a turret that rotates towards its target.
-7. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
-8. v0.1.0: first release.
-9. Full game: the five aliens and the three towers with upgrades (D-007).
-10. Full game: economy and lives (coins, selling towers, the flag as lives).
-11. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
-12. Full game: built-in levels and the level select screen.
+3. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
+4. v0.1.0: the aliens' `hit` pose when they take damage.
+5. v0.1.0: towers with a base and a turret that rotates towards its target.
+6. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
+7. v0.1.0: first release.
+8. Full game: the five aliens and the three towers with upgrades (D-007).
+9. Full game: economy and lives (coins, selling towers, the flag as lives).
+10. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
+11. Full game: built-in levels and the level select screen.
+12. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
 13. Full game: screens (main menu, win, game over, credits for every asset pack).
 14. Full game: sounds and music.
 15. Full game: tune the numbers by playing.
 16. Release v1.0.0.
 
 ## Loose ends
-- `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on a code PR, or on the editor rejecting such roads (Next 11).
+- `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on a code PR, or on the editor rejecting such roads (roadmap: map editor).
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
 - `TowerManager` has an empty `else`; waits on a code PR.
 - `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
 - `LICENSES.txt` and the credits don't match the sounds in `src/res` (five `.wav` files under other names, and a `Menu1.mp3` with no entry); waits on finding their sources (D-001).
-- The editor saves over the tracked `default_level.txt` in the repo root, so testing it dirties the tree; waits on Next 7.
+- The editor saves over the tracked `default_level.txt` in the repo root, so testing it dirties the tree; waits on levels in a user data folder.
 
 ## On the radar
 - Ice cannon, with effects drawn in code as simple particles (GDD **[open]**).
