@@ -5,10 +5,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-29_
-- **Branch:** `feature/beta_plan`: the v0.1.0 beta scope and the README banner.
-- **Done:** README banner (light and dark) and social preview in `docs/images/`; v0.1.0 scope in Next (D-024); second demo on the radar (D-025); docs review applied.
+- **Branch:** none, on `master` after #31.
+- **Done:** #31 README banner, social preview and the v0.1.0 beta plan (D-024).
 - **In progress / uncommitted:** none.
-- **Next:** upload the social preview in the repo settings and merge the PR; then the towers with a base and a turret that rotates towards its target.
+- **Next:** start the towers with a base and a turret that rotates towards its target.
 - **Open questions:** none.
 
 ## Next
@@ -49,6 +49,7 @@ _Updated 2026-12-29_
 - A second, simpler demo game on the engine, with shapes drawn in code (D-025).
 
 ## Done
+- #31 README banner and social preview from the Kenney art; SemVer with 0.x betas and the v0.1.0 scope (D-024); a second demo on the radar (D-025).
 - #30 The aliens' `hit` pose on each blow, the killing blow included (D-023).
 - #29 One engine module instead of `commons`, `tools` and `core`, package names unchanged (ADR 0011, D-022).
 - #28 Terrain edges and corners between ground tiles, picked from their neighbors (D-021).
