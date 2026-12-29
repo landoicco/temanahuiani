@@ -6,15 +6,15 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-28_
 - **Branch:** `feature/two_layer_levels`: Next 1, levels in two layers (ADR 0010).
-- **Done:** ADR 0010 (supersedes D-017). C1: level files in format 2 (version, ground, road layer); the editor saves the road layer from today's road tiles. C2: path finding reads the road layer; the engine has no tile type constants left (`ROAD_TILE` gone). C3: the game draws the road over any ground, picking pieces from neighbors; the editor has one Road button (a click adds or removes road, dragging adds it).
+- **Done:** ADR 0010 (supersedes D-017): level files in format 2 with a road layer; path finding reads it; the game draws the road over any ground with pieces picked from neighbors; the editor paints road with one Road button. D-019 supersedes D-005, as only the waves remain in the engine.
 - **In progress / uncommitted:** nothing.
-- **Next:** C4: docs (level format in `architecture.md`, Next 3 now done) and `/handoff`.
+- **Next:** open and merge the PR, then move Next 1 to Done with its number; then Next 2, the tile system (D-004), on the road layer.
 - **Open questions:** none.
 
 ## Next
 1. Engine: levels in two layers, ground and road, so any ground lies under the yellow paths (ADR 0010).
 2. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
-3. Engine: make it generic: the game defines which tiles are walkable (D-005).
+3. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
 4. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
 5. v0.1.0: the aliens' `hit` pose when they take damage.
 6. v0.1.0: towers with a base and a turret that rotates towards its target.
@@ -36,7 +36,7 @@ _Updated 2026-12-28_
 - `TowerManager` has an empty `else`; waits on a code PR.
 - `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
 - `LICENSES.txt` and the credits don't match the sounds in `src/res` (five `.wav` files under other names, and a `Menu1.mp3` with no entry); waits on finding their sources (D-001).
-- D-005's context names tower and projectile ids the engine no longer has; only the walkable tiles remain (Next 3); waits on Next 4.
+- The editor saves over the tracked `default_level.txt` in the repo root, so testing it dirties the tree; waits on Next 7.
 
 ## On the radar
 - Ice cannon, with effects drawn in code as simple particles (GDD **[open]**).

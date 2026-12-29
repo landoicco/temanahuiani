@@ -29,7 +29,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Revisit when:** the new terrain atlas is in `src/res`.
 
 ### D-005 · 2026-12-19 · Generic engine
-- **Status:** Deferred
+- **Status:** Superseded by D-019
 - **Context:** rules of the old game still live in the engine: tower, enemy, projectile and tile ids in `engine.commons.misc.Constants` (duplicated in `ageofaliens.configs.Constants`); `ProjectileManager` fixes which tower fires what, that `BOMB` hits an area, that `CHAINS` slows and that only `ARROW` rotates; `EnemyManager` and `PathFinding` treat `ROAD` (`2`) as the only walkable tile.
 - **Decision:** the game defines tower and projectile specs and walkable tiles; the engine only applies them.
 - **Why:** the engine must be reusable for other games (ADR 0008 keeps game code out of it).
@@ -124,3 +124,10 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Decision:** `walk` for right and down, `walk` mirrored for left, and `climb` for up. Sprites are drawn at 0.4 scale, standing on their tile.
 - **Why:** of the sketches compared, it reads best: the slight turn of `walk` makes the mirror look like a side view, and the back shows when they walk away.
 - **Rejected:** `walk` in every direction, which never shows where they go; `walk` mirrored without `climb`, which faces the viewer while walking away.
+
+### D-019 · 2026-12-28 · Generic engine: the waves remain
+- **Status:** Deferred
+- **Context:** of D-005's game rules in the engine, tower and projectile specs moved to the game with the Kenney move (D-014) and walkable tiles became the road layer (ADR 0010); only the waves remain, written out in the engine's `WaveManager.createWaves`.
+- **Decision:** the game defines its waves; the engine only spawns them.
+- **Why:** the engine must be reusable for other games (ADR 0008).
+- **Revisit when:** levels carry their own waves (built-in levels, roadmap Next 12), or earlier if a second game needs other waves.
