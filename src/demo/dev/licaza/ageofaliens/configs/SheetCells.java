@@ -1,10 +1,13 @@
 package dev.licaza.ageofaliens.configs;
 
+import dev.licaza.ageofaliens.configs.TerrainEdges.Edge;
+import dev.licaza.ageofaliens.configs.TerrainEdges.Terrain;
 import dev.licaza.temanahuiani.engine.tools.helpers.ResourcesLoader;
 import dev.licaza.temanahuiani.engine.tools.helpers.SpriteSheet;
 
 import java.io.File;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The sprites the game design uses, by cell in the Kenney sheets (D-012). Named for what they show;
@@ -23,17 +26,9 @@ public final class SheetCells {
                 ResourcesLoader.Sprites.LoadSpriteFromFile(new File(file)), cellWidth, cellHeight);
     }
 
-    /**
-     * Kenney's Tower Defense (top-down): terrain, towers and projectiles. The transitions between
-     * terrains are not named here: the tile system picks them (D-004).
-     */
+    /** Kenney's Tower Defense (top-down): terrain, towers and projectiles. */
     public static final class TowerDefense {
         public static final String FILE = "towerDefense_tilesheet.png";
-
-        public static final Cell GRASS = new Cell(19, 6);
-        public static final Cell DIRT = new Cell(20, 6);
-        public static final Cell STONE = new Cell(21, 6);
-        public static final Cell SAND = new Cell(22, 6);
 
         public static final List<Cell> TOWER_BASES =
                 List.of(new Cell(19, 7), new Cell(20, 7), new Cell(21, 7), new Cell(22, 7));
@@ -55,10 +50,67 @@ public final class SheetCells {
         public static final List<Cell> SMOKE =
                 List.of(new Cell(19, 0), new Cell(20, 0), new Cell(21, 0));
 
+        /**
+         * The transitions come in bands of three rows, one per background terrain. Each band holds
+         * three blocks of 5×3 cells, one per terrain drawn over it: a 3×3 island whose outer cells
+         * are the lips, an inner-corner circle and a dot (both unused), and the flat background at
+         * (4, 2) of the block.
+         */
+        static final Map<Terrain, Integer> BAND_ROWS =
+                Map.of(Terrain.DIRT, 0, Terrain.GRASS, 3, Terrain.SAND, 6, Terrain.STONE, 9);
+
+        static final Map<Terrain, List<Terrain>> BAND_BLOCKS =
+                Map.of(
+                        Terrain.DIRT, List.of(Terrain.GRASS, Terrain.SAND, Terrain.STONE),
+                        Terrain.GRASS, List.of(Terrain.DIRT, Terrain.SAND, Terrain.STONE),
+                        Terrain.SAND, List.of(Terrain.GRASS, Terrain.DIRT, Terrain.STONE),
+                        Terrain.STONE, List.of(Terrain.GRASS, Terrain.DIRT, Terrain.SAND));
+
+        /** Where each lip sits in its block's 3×3 island: across from the edge it comes in from. */
+        static final Map<Edge, Cell> LIP_OFFSETS =
+                Map.of(
+                        Edge.TOP, new Cell(1, 2),
+                        Edge.BOTTOM, new Cell(1, 0),
+                        Edge.LEFT, new Cell(2, 1),
+                        Edge.RIGHT, new Cell(0, 1),
+                        Edge.TOP_LEFT, new Cell(2, 2),
+                        Edge.TOP_RIGHT, new Cell(0, 2),
+                        Edge.BOTTOM_LEFT, new Cell(2, 0),
+                        Edge.BOTTOM_RIGHT, new Cell(0, 0));
+
         private TowerDefense() {}
 
         public static SpriteSheet load() {
             return SheetCells.load(FILE, 64, 64);
+        }
+
+        /** The lip of {@code over} coming into a {@code base} cell from {@code edge}. */
+        public static Cell Lip(Terrain base, Terrain over, Edge edge) {
+            Cell block = block(base, over);
+            Cell offset = LIP_OFFSETS.get(edge);
+            return new Cell(block.column() + offset.column(), block.row() + offset.row());
+        }
+
+        /**
+         * The fill of a {@code terrain} cell: the flat background of its band, not the textured
+         * cells at (19..22, 6), so edges meet it without a seam (D-021).
+         */
+        public static Cell Fill(Terrain terrain) {
+            return LipBackground(terrain, BAND_BLOCKS.get(terrain).get(0));
+        }
+
+        /** The flat background of the block {@link #Lip} takes {@code over}'s lips from. */
+        public static Cell LipBackground(Terrain base, Terrain over) {
+            Cell block = block(base, over);
+            return new Cell(block.column() + 4, block.row() + 2);
+        }
+
+        private static Cell block(Terrain base, Terrain over) {
+            int index = BAND_BLOCKS.get(base).indexOf(over);
+            if (index < 0) {
+                throw new IllegalArgumentException(over + " has no lips over " + base);
+            }
+            return new Cell(index * 5, BAND_ROWS.get(base));
         }
     }
 

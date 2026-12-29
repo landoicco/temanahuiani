@@ -229,14 +229,21 @@ public final class Managers {
     /**
      * The level's ground tiles. Ids are what level files store, so new tiles go at the end; 0 and 1
      * are the toolbar's grass and water buttons. Roads are a layer of their own (D-015, ADR 0010).
+     * Ground cells take edges from their neighbors (D-021); water has none.
      */
     public static final class TileManager
             extends dev.licaza.temanahuiani.engine.core.managers.TileManager {
         public static final String LEVEL_NAME = "default_level";
 
+        /** A terrain's fill with its lips drawn over it, the key of a composed sprite. */
+        private record Ground(int id, List<TerrainEdges.Lip> lips) {}
+
         private final ArrayList<Tile> terrains = new ArrayList<>();
+        private final List<TerrainEdges.Terrain> terrainOfId = new ArrayList<>();
+        private final Map<Ground, BufferedImage> groundSprites = new HashMap<>();
         private final Map<RoadPieces.Piece, BufferedImage> roadPieces =
                 new EnumMap<>(RoadPieces.Piece.class);
+        private SpriteSheet towerDefense;
 
         public TileManager() {
             createTiles();
@@ -254,26 +261,81 @@ public final class Managers {
 
         @Override
         public void createTiles() {
-            SpriteSheet towerDefense = SheetCells.TowerDefense.load();
+            towerDefense = SheetCells.TowerDefense.load();
             SpriteSheet mapPack = SheetCells.MapPack.load();
             int id = 0;
 
             tiles.add(
                     new Tile(
-                            sprite(towerDefense, SheetCells.TowerDefense.GRASS),
+                            sprite(
+                                    towerDefense,
+                                    SheetCells.TowerDefense.Fill(TerrainEdges.Terrain.GRASS)),
                             id++,
                             Tiles.GRASS));
+            terrainOfId.add(TerrainEdges.Terrain.GRASS);
             tiles.add(
                     new Tile(sprite(mapPack, SheetCells.MapPack.WATER.get(0)), id++, Tiles.WATER));
-            for (Cell terrain :
+            terrainOfId.add(null);
+            for (TerrainEdges.Terrain terrain :
                     List.of(
-                            SheetCells.TowerDefense.DIRT,
-                            SheetCells.TowerDefense.STONE,
-                            SheetCells.TowerDefense.SAND)) {
-                terrains.add(new Tile(sprite(towerDefense, terrain), id++, Tiles.GRASS));
+                            TerrainEdges.Terrain.DIRT,
+                            TerrainEdges.Terrain.STONE,
+                            TerrainEdges.Terrain.SAND)) {
+                terrains.add(
+                        new Tile(
+                                sprite(towerDefense, SheetCells.TowerDefense.Fill(terrain)),
+                                id++,
+                                Tiles.GRASS));
+                terrainOfId.add(terrain);
             }
 
             tiles.addAll(terrains);
+        }
+
+        /**
+         * The sprite for the ground cell at (x, y): its tile, with the edges its neighbors call
+         * for.
+         */
+        public BufferedImage getGroundSprite(int[][] ground, int x, int y) {
+            int id = ground[y][x];
+            List<TerrainEdges.Lip> lips = TerrainEdges.LipsAt(ground, x, y, this::terrainOf);
+            if (lips.isEmpty()) {
+                return getSprite(id);
+            }
+            return groundSprites.computeIfAbsent(new Ground(id, lips), this::compose);
+        }
+
+        private TerrainEdges.Terrain terrainOf(int id) {
+            return id >= 0 && id < terrainOfId.size() ? terrainOfId.get(id) : null;
+        }
+
+        // Copy only the pixels that differ from the flat background, so the fill shows through
+        // (D-021)
+        private BufferedImage compose(Ground ground) {
+            BufferedImage fill = getSprite(ground.id());
+            BufferedImage out =
+                    new BufferedImage(
+                            fill.getWidth(), fill.getHeight(), BufferedImage.TYPE_INT_ARGB);
+            Graphics g = out.getGraphics();
+            g.drawImage(fill, 0, 0, null);
+            g.dispose();
+            TerrainEdges.Terrain base = terrainOf(ground.id());
+            for (TerrainEdges.Lip lip : ground.lips()) {
+                BufferedImage piece =
+                        sprite(
+                                towerDefense,
+                                SheetCells.TowerDefense.Lip(base, lip.over(), lip.edge()));
+                BufferedImage background =
+                        sprite(
+                                towerDefense,
+                                SheetCells.TowerDefense.LipBackground(base, lip.over()));
+                for (int y = 0; y < out.getHeight(); y++)
+                    for (int x = 0; x < out.getWidth(); x++)
+                        if (piece.getRGB(x, y) != background.getRGB(x, y)) {
+                            out.setRGB(x, y, piece.getRGB(x, y));
+                        }
+            }
+            return out;
         }
 
         /** Draws the road layer over the ground. */

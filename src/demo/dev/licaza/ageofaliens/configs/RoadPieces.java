@@ -23,7 +23,7 @@ public final class RoadPieces {
     /**
      * The piece for the road cell at (x, y). The landing point and the flag also join the map edge
      * they sit on, so the road runs off the map there. Crossings, forks and dead ends have no piece
-     * yet: they get the closest straight one until the tile system draws them (D-004).
+     * yet: they get the closest straight one (roadmap: road crossings).
      */
     public static Piece PieceAt(int[][] roads, int x, int y, PathPoint start, PathPoint end) {
         boolean edgeJoins = isAt(start, x, y) || isAt(end, x, y);
