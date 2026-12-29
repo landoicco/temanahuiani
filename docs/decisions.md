@@ -142,6 +142,9 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 ### D-021 · 2026-12-29 · Terrain edges picked from neighbors; close PR #7
 - **Status:** Accepted
 - **Context:** most of PR #7 (D-004) is on `master` in another form: `SpriteSheet` (#21), the Kenney sheets with named cells, the ground ids and the road pieces (ADR 0010). What it still adds is edge and corner tiles between terrains (its `Sand`) and a generic toolbar (`tools.gui.bar`), on the pre-rename packages and the old level format.
-- **Decision:** close PR #7 unmerged. The game picks each ground tile's edge or corner piece from the Tower Defense sheet's transitions by its neighbors, as `RoadPieces` does for roads; level files and the editor keep storing and painting one id per cell. The generic toolbar waits on the map editor.
+- **Decision:** close PR #7 unmerged. The game picks each ground cell's edges from its neighbors, as `RoadPieces` does for roads; level files and the editor keep storing and painting one id per cell. The generic toolbar waits on the map editor.
+  - The sheet's transitions are islands whose edges spill about 16 px into the cells around them, so a terrain spills a lip into each neighbor that ranks below it: grass over sand over dirt over stone. Water, from the Map Pack, has no transitions and stays square.
+  - A cell draws its flat fill, then copies in every lip its neighbors call for, pixel by pixel where the lip differs from its block's flat background; that covers concave corners and one-cell gaps, which have no piece of their own. Composed sprites are cached.
+  - Fills are the transitions' flat backgrounds, not the textured terrain cells, so edges meet them without a seam.
 - **Why:** rebasing PR #7 costs more than rewriting its one useful idea on today's code; picking pieces from neighbors keeps levels simple and matches the road layer.
-- **Rejected:** rebasing or merging PR #7; storing each edge piece in the level file, which makes the editor paint transitions by hand.
+- **Rejected:** rebasing or merging PR #7; storing each edge piece in the level file, which makes the editor paint transitions by hand; a dual grid (pieces offset by half a tile, picked from four corners), since the edges don't run through the cells' middles; one piece per cell, which leaves concave corners and one-cell gaps square.

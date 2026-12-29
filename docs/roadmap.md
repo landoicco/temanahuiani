@@ -6,9 +6,9 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-29_
 - **Branch:** `feature/tile_system`: Next 1, terrain edges picked from neighbors (D-021).
-- **Done:** #27 merged (levels in two layers). D-021 supersedes D-004: PR #7 is closed unmerged, only its terrain edges are redone.
-- **In progress / uncommitted:** D-021 and this roadmap update.
-- **Next:** close PR #7; plan the terrain edges (which Tower Defense transitions, how to pick them, ground areas one tile wide).
+- **Done:** D-021 supersedes D-004; PR #7 closed unmerged.
+- **In progress / uncommitted:** terrain edges: `TerrainEdges` picks lips from neighbors, `SheetCells` maps the transitions, `TileManager` composes and caches the sprites, flat fills; tests pass, not played yet.
+- **Next:** play it (`bplay`), commit, then the PR.
 - **Open questions:** none.
 
 ## Next

@@ -10,6 +10,8 @@ import dev.licaza.ageofaliens.configs.SheetCells.Hud;
 import dev.licaza.ageofaliens.configs.SheetCells.Items;
 import dev.licaza.ageofaliens.configs.SheetCells.MapPack;
 import dev.licaza.ageofaliens.configs.SheetCells.TowerDefense;
+import dev.licaza.ageofaliens.configs.TerrainEdges.Edge;
+import dev.licaza.ageofaliens.configs.TerrainEdges.Terrain;
 import dev.licaza.temanahuiani.engine.tools.helpers.SpriteSheet;
 
 import org.junit.jupiter.api.Test;
@@ -72,6 +74,22 @@ class SheetCellsTest {
     @Test
     void towerDefenseCells() throws IllegalAccessException {
         assertCellsShowSomething(TowerDefense.load(), cells(TowerDefense.class, null));
+    }
+
+    @Test
+    void terrainTransitionCells() {
+        List<Cell> cells = new ArrayList<>();
+        for (Terrain base : Terrain.values()) {
+            for (Terrain over : Terrain.values()) {
+                if (over.ordinal() > base.ordinal()) {
+                    cells.add(TowerDefense.LipBackground(base, over));
+                    for (Edge edge : Edge.values()) {
+                        cells.add(TowerDefense.Lip(base, over, edge));
+                    }
+                }
+            }
+        }
+        assertCellsShowSomething(TowerDefense.load(), cells);
     }
 
     @Test

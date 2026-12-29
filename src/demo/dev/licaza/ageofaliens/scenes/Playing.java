@@ -296,7 +296,11 @@ public class Playing extends GameScene implements SceneMethods {
                             i * GRID.tileSize(),
                             null);
                 } else {
-                    g.drawImage(getSprite(id), j * GRID.tileSize(), i * GRID.tileSize(), null);
+                    g.drawImage(
+                            game.getTileManager().getGroundSprite(lvl, j, i),
+                            j * GRID.tileSize(),
+                            i * GRID.tileSize(),
+                            null);
                 }
             }
         }
