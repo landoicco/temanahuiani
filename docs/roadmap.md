@@ -6,30 +6,29 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-29_
 - **Branch:** `feature/rotating_turrets`: turrets that snap to their target (D-026).
-- **Done:** base and turret drawn apart, the turret facing the first enemy in range; `AngleTowards` shared with the projectiles; checked in play.
+- **Done:** base and turret drawn apart, the turret facing the first enemy in range; `AngleTowards` shared with the projectiles; checked in play, code and docs reviewed.
 - **In progress / uncommitted:** none.
-- **Next:** code review, handoff and the PR.
+- **Next:** merge the PR; then a full round: the win screen and restart.
 - **Open questions:** none.
 
 ## Next
-1. v0.1.0: towers with a base and a turret that rotates towards its target.
-2. v0.1.0: a full round: a win screen when the last wave is cleared, and restart from win and game over.
-3. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003, D-024).
-4. v0.1.0: sounds with verified licenses, or none (D-001).
-5. v0.1.0: hide the editor from the menu until the map editor is done (D-024).
-6. v0.1.0: one build script at the repo root instead of `bash/`.
-7. v0.1.0: tune the numbers so the level is beatable but not trivial.
-8. v0.1.0: README with a screenshot or GIF, and the download steps checked against the first release (D-024).
-9. v0.1.0: release, the first beta, with the menu showing the tag instead of the hardcoded `v0.0.1` (D-024).
-10. Full game: the five aliens and the three towers with upgrades (D-007).
-11. Full game: economy and lives (coins, selling towers, the flag as lives).
-12. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them, back in the menu.
-13. Full game: built-in levels and the level select screen.
-14. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
-15. Full game: credits for every asset pack, and the main menu, win and game over screens polished.
-16. Full game: sounds and music.
-17. Full game: tune the numbers again for the full roster, towers and upgrades.
-18. Release v1.0.0.
+1. v0.1.0: a full round: a win screen when the last wave is cleared, and restart from win and game over.
+2. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003, D-024).
+3. v0.1.0: sounds with verified licenses, or none (D-001).
+4. v0.1.0: hide the editor from the menu until the map editor is done (D-024).
+5. v0.1.0: one build script at the repo root instead of `bash/`.
+6. v0.1.0: tune the numbers so the level is beatable but not trivial.
+7. v0.1.0: README with a screenshot or GIF, and the download steps checked against the first release (D-024).
+8. v0.1.0: release, the first beta, with the menu showing the tag instead of the hardcoded `v0.0.1` (D-024).
+9. Full game: the five aliens and the three towers with upgrades (D-007).
+10. Full game: economy and lives (coins, selling towers, the flag as lives).
+11. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them, back in the menu.
+12. Full game: built-in levels and the level select screen.
+13. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
+14. Full game: credits for every asset pack, and the main menu, win and game over screens polished.
+15. Full game: sounds and music.
+16. Full game: tune the numbers again for the full roster, towers and upgrades.
+17. Release v1.0.0.
 
 ## Loose ends
 - A cell with lips of two different terrains (say sand on top, grass on a diagonal) may show a thin line of its fill color where the upper lip's antialiased border lands (`Managers.TileManager.compose`, D-021); not seen in play yet, watch for it.
@@ -49,6 +48,7 @@ _Updated 2026-12-29_
 - A second, simpler demo game on the engine, with shapes drawn in code (D-025).
 
 ## Done
+- #32 Tower turrets drawn apart from their base, snapping to their target; `AngleTowards` shared with the projectiles (D-026).
 - #31 README banner and social preview from the Kenney art; SemVer with 0.x betas and the v0.1.0 scope (D-024); a second demo on the radar (D-025).
 - #30 The aliens' `hit` pose on each blow, the killing blow included (D-023).
 - #29 One engine module instead of `commons`, `tools` and `core`, package names unchanged (ADR 0011, D-022).
