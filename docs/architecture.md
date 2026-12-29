@@ -35,7 +35,7 @@ logical size, scaled to fit the window and centered between black bars
 ## States and scenes
 
 `ageofaliens.main.GameStates` holds the current state (`MENU`, `PLAYING`, `EDIT`,
-`CREDITS`, `GAME_OVER`) and switches the background music when it changes.
+`CREDITS`, `ROUND_END`) and switches the background music when it changes.
 
 Each state has a scene in `ageofaliens.scenes`, all extending `GameScene` and
 implementing `SceneMethods`:
@@ -46,7 +46,7 @@ implementing `SceneMethods`:
 | `PLAYING`   | `Playing`  |
 | `EDIT`      | `Editing`  |
 | `CREDITS`   | `Credits`  |
-| `GAME_OVER` | `GameOver` |
+| `ROUND_END` | `RoundEnd` |
 
 Every frame, `ageofaliens.main.Game` (update) and `Render` (draw) switch on the
 current state and delegate to the matching scene. The mouse listener in

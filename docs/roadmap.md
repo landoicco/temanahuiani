@@ -6,9 +6,9 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-29_
 - **Branch:** `feature/full_round`: a win screen when the last wave is cleared, and restart from win and game over.
-- **Done:** #32 tower turrets that snap to their target (D-026).
+- **Done:** the engine tells when the last wave is cleared; `RoundEnd` replaces `GameOver`, won or lost, over the level's last frame (D-027); checked in play.
 - **In progress / uncommitted:** none.
-- **Next:** plan the full round: how the last wave is detected, the win screen, and the restart.
+- **Next:** code review, handoff and the PR.
 - **Open questions:** none.
 
 ## Next
@@ -31,6 +31,7 @@ _Updated 2026-12-29_
 17. Release v1.0.0.
 
 ## Loose ends
+- The round can't be lost yet: 25 lives against 20 aliens in all; waits on tuning the numbers (roadmap: Next).
 - A cell with lips of two different terrains (say sand on top, grass on a diagonal) may show a thin line of its fill color where the upper lip's antialiased border lands (`Managers.TileManager.compose`, D-021); not seen in play yet, watch for it.
 - Road crossings, forks and dead ends are drawn with the closest straight piece (`RoadPieces.PieceAt`); waits on finding pieces for them.
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on a code PR, or on the editor rejecting such roads (roadmap: map editor).

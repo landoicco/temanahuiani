@@ -186,3 +186,10 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** simple, and it leaves the balance untouched: towers fire as soon as their cooldown is over, as before.
 - **Rejected:** a turn speed, where a tower fires only once it faces its target: one more number per tower to tune.
 - **Revisit when:** building the towers with upgrades (D-007).
+
+### D-027 · 2026-12-29 · One round-end screen over the last frame
+- **Status:** Accepted
+- **Context:** v0.1.0 needs a win screen and a restart from win and game over (D-024); the game had only a game over scene, with its own fonts and fixed positions, and nothing happened when the last wave was cleared.
+- **Decision:** `GameOver` becomes `RoundEnd` (state `ROUND_END`), titled "YOU WIN" or "GAME OVER", with Replay and Menu, drawn over the level's last frame under a dark overlay. The round is won when every alien has been spawned and none is left on the map, after the last one's killing blow (D-023); losing the last life in the same update wins over it. The game's music stops and rewinds at the round's end.
+- **Why:** win and loss share the same buttons and layout, so one scene avoids two near copies; the last frame shows how the round ended.
+- **Rejected:** a separate win scene, a near copy of game over; a plain background, which hides how the round ended.
