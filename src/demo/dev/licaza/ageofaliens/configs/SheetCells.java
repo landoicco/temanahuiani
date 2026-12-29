@@ -25,7 +25,7 @@ public final class SheetCells {
 
     /**
      * Kenney's Tower Defense (top-down): terrain, towers and projectiles. The transitions between
-     * terrains are not named here: the tile system picks them (D-004).
+     * terrains are not named here: the terrain edges pick them (D-021).
      */
     public static final class TowerDefense {
         public static final String FILE = "towerDefense_tilesheet.png";

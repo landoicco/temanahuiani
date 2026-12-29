@@ -5,14 +5,14 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-29_
-- **Branch:** none; #27 (levels in two layers, ADR 0010) is merged.
-- **Done:** ground and road layers in level files, path finding on the road layer, road pieces picked from neighbors, one Road button in the editor.
-- **In progress / uncommitted:** this roadmap update.
-- **Next:** Next 1, resume PR #7, the tile system (D-004), on the road layer.
+- **Branch:** `feature/tile_system`: Next 1, terrain edges picked from neighbors (D-021).
+- **Done:** #27 merged (levels in two layers). D-021 supersedes D-004: PR #7 is closed unmerged, only its terrain edges are redone.
+- **In progress / uncommitted:** D-021 and this roadmap update.
+- **Next:** close PR #7; plan the terrain edges (which Tower Defense transitions, how to pick them, ground areas one tile wide).
 - **Open questions:** none.
 
 ## Next
-1. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
+1. Engine: terrain edges and corners between ground tiles, picked from their neighbors (D-021).
 2. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
 3. v0.1.0: the aliens' `hit` pose when they take damage.
 4. v0.1.0: towers with a base and a turret that rotates towards its target.
