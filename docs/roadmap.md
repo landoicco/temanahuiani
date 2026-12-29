@@ -5,14 +5,14 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-28_
-- **Branch:** none; `master` has the grid work (#23, #24, #25).
-- **Done:** the game at 64 px on 20×10, 1280×768, on the Kenney sheets, with the GDD's towers and aliens (#25).
+- **Branch:** none yet (suggested `feature/two_layer_levels`): Next 1, levels in two layers (ADR 0010).
+- **Done:** ADR 0010 (supersedes D-017): a road layer of 0/1, pieces picked from neighbors, walkable = road, versioned level files.
 - **In progress / uncommitted:** nothing.
-- **Next:** Next 1, levels in two layers (D-017), on its own branch and PR; its new level format needs an ADR.
+- **Next:** implement ADR 0010: `LoadSave` format 2 and the converted default level; the game picks road pieces; path finding reads the road layer; the editor paints road.
 - **Open questions:** none.
 
 ## Next
-1. Engine: levels in two layers, ground and road, so any ground lies under the yellow paths (D-017).
+1. Engine: levels in two layers, ground and road, so any ground lies under the yellow paths (ADR 0010).
 2. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
 3. Engine: make it generic: the game defines which tiles are walkable (D-005).
 4. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).

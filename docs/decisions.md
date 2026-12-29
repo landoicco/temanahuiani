@@ -111,7 +111,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** the game feels the same at any tile size, and numbers read in the units of the map.
 
 ### D-017 · 2026-12-21 · Levels in two layers: ground and road
-- **Status:** Deferred
+- **Status:** Superseded by ADR 0010
 - **Context:** roads are the Map Pack's yellow paths over the ground (D-015), and the GDD wants any buildable ground under them, but a level is one layer of tile ids, so each road tile bakes in its ground (grass for now).
 - **Decision:** level files store a ground layer and a road layer; the game draws the ground, then the path, then the aliens. The level format changes from ADR 0009's single layer, so it needs a new record.
 - **Why:** not in the grid work, which is big enough; it also shapes the tile system (D-004) and the editor's terrain and road painting.
