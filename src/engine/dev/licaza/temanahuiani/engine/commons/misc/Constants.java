@@ -1,6 +1,6 @@
 package dev.licaza.temanahuiani.engine.commons.misc;
 
-/** Bundle of all constants needed for other engine modules */
+/** Bundle of all constants needed for the rest of the engine */
 public class Constants {
     public static final class Directions {
         public static final int LEFT = 0;

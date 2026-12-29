@@ -53,8 +53,7 @@ cd bash/
 ./init.sh bplay
 ```
 
-This cleans previous builds, compiles the *engine* modules (commons, tools and
-core) and the *demo* module, packs them into jars and starts the game.
+This cleans previous builds, compiles the *engine* and *demo* modules, packs them into jars and starts the game.
 
 Run `./init.sh` with no arguments for an interactive wizard.
 
@@ -74,26 +73,22 @@ Run `./init.sh` with no arguments for an interactive wizard.
 | `./init.sh lint`              | Fail if any Java file isn't formatted         |
 | `./init.sh test`              | Clean, build everything and run the unit tests in `test/` |
 | `./init.sh help`              | List the available commands                   |
-| `./init.sh build <module>`    | Build `all`, `engine`, `demo`, `commons`, `tools` or `core` |
+| `./init.sh build <module>`    | Build `all`, `engine` or `demo`               |
 | `./init.sh log <command>`     | Run `build`, `bplay` or `play` writing output to `logs/`; `clear` removes them |
 
 ## 🧩 Modules
 
-The project is split into [Java modules](https://openjdk.org/projects/jigsaw/),
-compiled in dependency order:
+The project is split into two [Java modules](https://openjdk.org/projects/jigsaw/)
+(ADR 0011), the engine first:
 
 ```
-dev.licaza.temanahuiani.engine.commons    actors, waves, tiles, projectiles, constants
+dev.licaza.temanahuiani.engine    game loop, managers, actors, tiles, GUI widgets, loading, pathfinding
         ▲
-dev.licaza.temanahuiani.engine.tools      GUI widgets, resource loading, pathfinding
-        ▲
-dev.licaza.temanahuiani.engine.core       base game loop and managers
-        ▲
-dev.licaza.ageofaliens                    Age of Aliens, the demo game: scenes, enemies, UI, assets
+dev.licaza.ageofaliens            Age of Aliens, the demo game: scenes, enemies, UI, assets
 ```
 
-Each module only requires `java.desktop` from the JDK, plus the engine
-modules above it.
+Each module only requires `java.desktop` from the JDK; the game also requires
+the engine.
 
 ## 🐚 What about `bash/`?
 

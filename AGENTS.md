@@ -4,7 +4,7 @@
 the demo game built on it. See the [README](README.md) and [docs/](docs/README.md).
 
 ## Layout
-- `src/commons`, `src/tools`, `src/core`: engine modules, `dev.licaza.temanahuiani.engine.*`.
+- `src/engine`: the engine module, `dev.licaza.temanahuiani.engine` (ADR 0011).
 - `src/demo`: the game module, `dev.licaza.ageofaliens`. Game-specific code goes only here;
   the engine never requires it (ADR 0008). Game rules still in the engine: D-019 (the waves).
 - `src/res`: assets copied into the game jar, credited in `src/res/LICENSES.txt` (D-001).
