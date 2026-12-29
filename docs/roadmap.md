@@ -5,10 +5,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-29_
-- **Branch:** `feature/rotating_turrets`: turrets that snap to their target (D-026).
-- **Done:** base and turret drawn apart, the turret facing the first enemy in range; `AngleTowards` shared with the projectiles; checked in play, code and docs reviewed.
+- **Branch:** `feature/full_round`: a win screen when the last wave is cleared, and restart from win and game over.
+- **Done:** #32 tower turrets that snap to their target (D-026).
 - **In progress / uncommitted:** none.
-- **Next:** merge the PR; then a full round: the win screen and restart.
+- **Next:** plan the full round: how the last wave is detected, the win screen, and the restart.
 - **Open questions:** none.
 
 ## Next
