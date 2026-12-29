@@ -8,50 +8,38 @@ import java.util.function.IntConsumer;
 public class Enemy {
 
     private float x, y;
-    private Rectangle bounds;
+    private final Rectangle bounds;
     private boolean alive = true;
-    private float speed;
-    private int health, maxHealth, id, enemyType;
-    private int lastDirection, slowTickLimit = 120, slowTick = slowTickLimit;
+    private final float speed;
+    private int health;
+    private final int maxHealth, id, enemyType;
+    private int lastDirection = -1;
 
-    private IntConsumer rewardPlayer;
+    private final IntConsumer rewardPlayer;
 
-    public Enemy(float x, float y, int id, int enemyType, IntConsumer rewardPlayer) {
-        this.x = x;
-        this.y = y;
-        this.id = id;
-        this.enemyType = enemyType;
-        this.rewardPlayer = rewardPlayer;
-
-        bounds = new Rectangle((int) x, (int) y, 32, 32);
-        lastDirection = -1;
-    }
-
-    public Enemy(
-            float x, float y, int id, int enemyType, int startHealth, IntConsumer rewardPlayer) {
-        this(x, y, id, enemyType, rewardPlayer);
-        this.maxHealth = this.health = startHealth;
-    }
-
+    /** An enemy at a tile's corner; its hitbox covers one tile of the given size. */
     public Enemy(
             float x,
             float y,
+            int size,
             int id,
             int enemyType,
             int startHealth,
             float speed,
             IntConsumer rewardPlayer) {
-        this(x, y, enemyType, startHealth, rewardPlayer);
+        this.x = x;
+        this.y = y;
+        this.id = id;
+        this.enemyType = enemyType;
+        this.maxHealth = this.health = startHealth;
         this.speed = speed;
+        this.rewardPlayer = rewardPlayer;
+
+        bounds = new Rectangle((int) x, (int) y, size, size);
     }
 
     public void move(float speed, int direction) {
         lastDirection = direction;
-
-        if (slowTick < slowTickLimit) {
-            slowTick++;
-            speed *= 0.25f;
-        }
 
         switch (direction) {
             case LEFT:
@@ -71,10 +59,6 @@ public class Enemy {
         updateHitbox();
     }
 
-    public void slow() {
-        slowTick = 0;
-    }
-
     public void hurt(int damage) {
         this.health -= damage;
         if (health <= 0) {
@@ -91,6 +75,7 @@ public class Enemy {
     public void setPosition(int x, int y) {
         this.x = x;
         this.y = y;
+        updateHitbox();
     }
 
     public void setLastDirection(int newDirection) {
@@ -135,10 +120,6 @@ public class Enemy {
 
     public boolean isAlive() {
         return alive;
-    }
-
-    public boolean isSlowed() {
-        return slowTick < slowTickLimit;
     }
 
     private void updateHitbox() {

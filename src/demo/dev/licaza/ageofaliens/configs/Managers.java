@@ -1,16 +1,18 @@
 package dev.licaza.ageofaliens.configs;
 
-import static dev.licaza.ageofaliens.configs.MediaSource.*;
-
-import dev.licaza.ageofaliens.actors.enemies.*;
 import dev.licaza.ageofaliens.configs.Constants.*;
+import dev.licaza.ageofaliens.configs.SheetCells.Cell;
 import dev.licaza.temanahuiani.engine.commons.actors.*;
+import dev.licaza.temanahuiani.engine.commons.misc.Constants.Directions;
 import dev.licaza.temanahuiani.engine.commons.misc.Grid;
 import dev.licaza.temanahuiani.engine.commons.misc.IntArrayProvider;
 import dev.licaza.temanahuiani.engine.commons.objects.PathPoint;
 import dev.licaza.temanahuiani.engine.commons.objects.Tile;
 import dev.licaza.temanahuiani.engine.tools.helpers.ImageFix;
+import dev.licaza.temanahuiani.engine.tools.helpers.SpriteSheet;
 
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.util.*;
 import java.util.concurrent.*;
@@ -25,26 +27,49 @@ public final class Managers {
             super(grid, enemiesSupplier);
         }
 
+        // Indexed by projectile type
         @Override
         protected void loadProjectileImages() {
-            BufferedImage atlas = Sprites.GetSprite("ACTORS");
+            SpriteSheet sheet = SheetCells.TowerDefense.load();
             projectileImages = new BufferedImage[3];
-
-            for (int i = 0; i < 3; i++) {
-                projectileImages[i] = atlas.getSubimage((20 + i) * 32, (10) * 32, 32, 32);
-            }
+            projectileImages[Projectiles.SHELL] =
+                    sprite(sheet, SheetCells.TowerDefense.BALLS.get(3));
+            projectileImages[Projectiles.BULLET] =
+                    sprite(sheet, SheetCells.TowerDefense.BALLS.get(0));
+            projectileImages[Projectiles.ROCKET] =
+                    sprite(sheet, SheetCells.TowerDefense.ROCKET_SMALL);
 
             loadExplosionImages();
         }
 
         @Override
         protected void loadExplosionImages() {
-            BufferedImage atlas = Sprites.GetSprite("LEGACY");
-            explosionImages = new BufferedImage[7];
+            SpriteSheet sheet = SheetCells.TowerDefense.load();
+            explosionImages =
+                    SheetCells.TowerDefense.SMOKE.stream()
+                            .map(cell -> sprite(sheet, cell))
+                            .toArray(BufferedImage[]::new);
+        }
 
-            for (int i = 0; i < 7; i++) {
-                explosionImages[i] = atlas.getSubimage(i * 32, 2 * 32, 32, 32);
-            }
+        @Override
+        protected int getProjectileType(int towerType) {
+            return Projectiles.GetType(towerType);
+        }
+
+        @Override
+        protected float getProjectileSpeed(int projectileType) {
+            return Constants.TilesPerSecondToPixels(
+                    Projectiles.GetSpeedInTilesPerSecond(projectileType));
+        }
+
+        @Override
+        protected boolean isRotating(int projectileType) {
+            return Projectiles.IsRotating(projectileType);
+        }
+
+        @Override
+        protected float getExplosionRadius(int projectileType) {
+            return Constants.TilesToPixels(Projectiles.GetExplosionRadiusInTiles(projectileType));
         }
     }
 
@@ -56,24 +81,52 @@ public final class Managers {
             super(enemiesSupplier, shootEnemyConsumer);
         }
 
+        // A base with a turret on top, indexed by tower type; the turret will
+        // turn on its own later (roadmap Next 7)
         @Override
         protected void loadTowerImages() {
-            BufferedImage atlas = Sprites.GetSprite("ACTORS");
+            SpriteSheet sheet = SheetCells.TowerDefense.load();
+            List<Cell> bases = SheetCells.TowerDefense.TOWER_BASES;
             towerImgs = new BufferedImage[3];
-            for (int i = 0; i < 3; i++) {
-                BufferedImage topImg = atlas.getSubimage((20 + i) * 32, (8) * 32, 32, 32);
-                BufferedImage backgroundImg = atlas.getSubimage((20 + i) * 32, (7) * 32, 32, 32);
-                towerImgs[i] = ImageFix.BuildImage(new BufferedImage[] {backgroundImg, topImg});
-            }
+            towerImgs[Towers.CANNON] =
+                    tower(sheet, bases.get(0), SheetCells.TowerDefense.TURRET_CANNON);
+            towerImgs[Towers.MACHINE_GUN] =
+                    tower(sheet, bases.get(1), SheetCells.TowerDefense.TURRET_TWIN_GUN);
+            towerImgs[Towers.ROCKET_LAUNCHER] =
+                    tower(sheet, bases.get(2), SheetCells.TowerDefense.TURRET_ONE_ROCKET);
         }
+
+        @Override
+        protected Tower createTower(int towerType, int x, int y, int id) {
+            return new Tower(
+                    x,
+                    y,
+                    id,
+                    towerType,
+                    Towers.GetDamage(towerType),
+                    Math.round(Constants.TilesToPixels(Towers.GetRangeInTiles(towerType))),
+                    Constants.SecondsToUpdates(Towers.GetCooldownInSeconds(towerType)));
+        }
+
+        private static BufferedImage tower(SpriteSheet sheet, Cell base, Cell turret) {
+            return ImageFix.BuildImage(
+                    new BufferedImage[] {sprite(sheet, base), sprite(sheet, turret)});
+        }
+    }
+
+    private static BufferedImage sprite(SpriteSheet sheet, Cell cell) {
+        return sheet.sprite(cell.column(), cell.row());
     }
 
     public static final class EnemyManager
             extends dev.licaza.temanahuiani.engine.core.managers.EnemyManager {
-        private PathPoint start;
-        private IntConsumer rewardPlayerCallback;
+        private final PathPoint start;
+        private final IntConsumer rewardPlayerCallback;
+        private final int walkFrameUpdates = Constants.SecondsToUpdates(Enemies.WALK_FRAME_SECONDS);
 
-        // "Callbacks"
+        // Indexed by enemy type, direction and frame
+        private final BufferedImage[][][] sprites = new BufferedImage[Enemies.ALL.length][4][];
+
         public EnemyManager(
                 Grid grid,
                 IntConsumer rewardPlayerCallback,
@@ -85,81 +138,108 @@ public final class Managers {
 
             this.rewardPlayerCallback = rewardPlayerCallback;
             this.start = start;
+            loadSprites();
         }
 
         @Override
-        protected void loadEffectImages() {
-            slowEffect =
-                    MediaSource.Sprites.GetSprite("LEGACY").getSubimage(32 * 9, 32 * 2, 32, 32);
-        }
-
-        // We use 4 because we know we only have 4 enemy sprites at this point
-        @Override
-        protected void loadEnemyImages() {
-            BufferedImage atlas = MediaSource.Sprites.GetSprite("ACTORS");
-
-            for (int i = 0; i < 4; i++) {
-                // For position of enemies in spritesheet_actors
-                enemyImgs[i] = atlas.getSubimage((i * 32) + (15 * 32), 10 * 32, 32, 32);
-            }
+        protected BufferedImage getEnemySprite(int enemyType, int direction, int tick) {
+            BufferedImage[] frames =
+                    sprites[enemyType][direction < 0 ? Directions.DOWN : direction];
+            return frames[(tick / walkFrameUpdates) % frames.length];
         }
 
         @Override
         public void addEnemy(int enemyType) {
-            int x = start.xCord() * getGrid().tileSize();
-            int y = start.yCord() * getGrid().tileSize();
-            List<dev.licaza.temanahuiani.engine.commons.actors.Enemy> enemies = getEnemies();
+            int size = getGrid().tileSize();
+            getEnemies()
+                    .add(
+                            new Enemy(
+                                    start.xCord() * size,
+                                    start.yCord() * size,
+                                    size,
+                                    0,
+                                    enemyType,
+                                    Enemies.GetHealth(enemyType),
+                                    Constants.TilesPerSecondToPixels(
+                                            Enemies.GetSpeedInTilesPerSecond(enemyType)),
+                                    rewardPlayerCallback));
+        }
 
-            switch (enemyType) {
-                case Enemies.ORC:
-                    enemies.add(new Orc(x, y, 0, rewardPlayerCallback));
-                    break;
-                case Enemies.BAT:
-                    enemies.add(new Bat(x, y, 0, rewardPlayerCallback));
-                    break;
-                case Enemies.KNIGHT:
-                    enemies.add(new Knight(x, y, 0, rewardPlayerCallback));
-                    break;
-                case Enemies.WOLF:
-                    enemies.add(new Wolf(x, y, 0, rewardPlayerCallback));
-                    break;
+        // walk for right and down, mirrored for left, climb (the back) for up (D-018)
+        private void loadSprites() {
+            SpriteSheet sheet = SheetCells.Alien.load();
+            for (int type : Enemies.ALL) {
+                SheetCells.Alien alien = Enemies.GetAlien(type);
+                BufferedImage[] walk = alienFrames(sheet, alien.walk);
+                BufferedImage[] mirrored = new BufferedImage[walk.length];
+                for (int i = 0; i < walk.length; i++) mirrored[i] = mirror(walk[i]);
+
+                sprites[type][Directions.RIGHT] = walk;
+                sprites[type][Directions.DOWN] = walk;
+                sprites[type][Directions.LEFT] = mirrored;
+                sprites[type][Directions.UP] = alienFrames(sheet, alien.back);
             }
+        }
+
+        // Cut the empty rows above the tallest frame, so the health bar sits just
+        // over the head, then scale to about a tile
+        private static BufferedImage[] alienFrames(SpriteSheet sheet, List<Cell> cells) {
+            BufferedImage[] frames =
+                    cells.stream().map(c -> sprite(sheet, c)).toArray(BufferedImage[]::new);
+            int top = Arrays.stream(frames).mapToInt(Managers::firstOpaqueRow).min().orElse(0);
+            for (int i = 0; i < frames.length; i++) {
+                BufferedImage f = frames[i];
+                frames[i] =
+                        scale(
+                                f.getSubimage(0, top, f.getWidth(), f.getHeight() - top),
+                                Enemies.SPRITE_SCALE);
+            }
+            return frames;
         }
     }
 
+    private static int firstOpaqueRow(BufferedImage img) {
+        for (int y = 0; y < img.getHeight(); y++)
+            for (int x = 0; x < img.getWidth(); x++) if ((img.getRGB(x, y) >>> 24) != 0) return y;
+        return 0;
+    }
+
+    private static BufferedImage scale(BufferedImage img, float factor) {
+        int w = Math.round(img.getWidth() * factor);
+        int h = Math.round(img.getHeight() * factor);
+        BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = out.createGraphics();
+        g.setRenderingHint(
+                RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.drawImage(img, 0, 0, w, h, null);
+        g.dispose();
+        return out;
+    }
+
+    private static BufferedImage mirror(BufferedImage img) {
+        BufferedImage out =
+                new BufferedImage(img.getWidth(), img.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = out.createGraphics();
+        g.drawImage(img, img.getWidth(), 0, -img.getWidth(), img.getHeight(), null);
+        g.dispose();
+        return out;
+    }
+
+    /**
+     * The level's tiles. Ids are what level files store, so new tiles go at the end; 0 and 1 are
+     * the toolbar's grass and water buttons. Terrain comes from the Tower Defense sheet, water and
+     * roads from the Map Pack, with roads drawn over grass (D-015).
+     */
     public static final class TileManager
             extends dev.licaza.temanahuiani.engine.core.managers.TileManager {
-        public static final String TILE_ATLAS_PATH = "default_level";
+        public static final String LEVEL_NAME = "default_level";
 
-        public Tile GRASS,
-                WATER,
-                BL_WATER_CORNER,
-                TL_WATER_CORNER,
-                TR_WATER_CORNER,
-                BR_WATER_CORNER,
-                TL_ISLAND,
-                TR_ISLAND,
-                BR_ISLAND,
-                BL_ISLAND,
-                T_WATER,
-                R_WATER,
-                B_WATER,
-                L_WATER,
-                ROAD_L_TO_R,
-                ROAD_B_TO_T,
-                BR_ROAD,
-                LB_ROAD,
-                TL_ROAD,
-                RT_ROAD;
-
-        public static ArrayList<Tile> plainRoads = new ArrayList<>();
-        public static ArrayList<Tile> cornerRoads = new ArrayList<>();
-        public static ArrayList<Tile> corners = new ArrayList<>();
-        public static ArrayList<Tile> coasts = new ArrayList<>();
-        public static ArrayList<Tile> islands = new ArrayList<>();
+        private final ArrayList<Tile> plainRoads = new ArrayList<>();
+        private final ArrayList<Tile> cornerRoads = new ArrayList<>();
+        private final ArrayList<Tile> terrains = new ArrayList<>();
 
         public TileManager() {
-            super(TILE_ATLAS_PATH);
+            super(LEVEL_NAME);
 
             createTiles();
         }
@@ -172,149 +252,50 @@ public final class Managers {
             return cornerRoads;
         }
 
-        public ArrayList<Tile> getCorners() {
-            return corners;
+        /** Buildable terrain besides grass. */
+        public ArrayList<Tile> getTerrains() {
+            return terrains;
         }
 
-        public ArrayList<Tile> getCoasts() {
-            return coasts;
-        }
-
-        public ArrayList<Tile> getIslands() {
-            return islands;
-        }
-
+        @Override
         public void createTiles() {
+            SpriteSheet towerDefense = SheetCells.TowerDefense.load();
+            SpriteSheet mapPack = SheetCells.MapPack.load();
+            BufferedImage grass = sprite(towerDefense, SheetCells.TowerDefense.GRASS);
             int id = 0;
 
-            // Basics
-            tiles.add(GRASS = new Tile(getSprite(0, 2), id++, Tiles.GRASS));
-            tiles.add(WATER = new Tile(getSprite(0, 3), id++, Tiles.WATER));
+            tiles.add(new Tile(grass, id++, Tiles.GRASS));
+            tiles.add(
+                    new Tile(sprite(mapPack, SheetCells.MapPack.WATER.get(0)), id++, Tiles.WATER));
 
-            // Plain roads
-            plainRoads.add(
-                    ROAD_L_TO_R =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(0, 1), 0),
-                                    id++,
-                                    Tiles.ROAD));
-            plainRoads.add(
-                    ROAD_B_TO_T =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(0, 1), 90),
-                                    id++,
-                                    Tiles.ROAD));
+            for (Cell road :
+                    List.of(SheetCells.MapPack.ROAD_HORIZONTAL, SheetCells.MapPack.ROAD_VERTICAL)) {
+                plainRoads.add(new Tile(overGrass(grass, sprite(mapPack, road)), id++, Tiles.ROAD));
+            }
+            for (Cell road :
+                    List.of(
+                            SheetCells.MapPack.ROAD_BOTTOM_RIGHT,
+                            SheetCells.MapPack.ROAD_LEFT_BOTTOM,
+                            SheetCells.MapPack.ROAD_TOP_LEFT,
+                            SheetCells.MapPack.ROAD_RIGHT_TOP)) {
+                cornerRoads.add(
+                        new Tile(overGrass(grass, sprite(mapPack, road)), id++, Tiles.ROAD));
+            }
+            for (Cell terrain :
+                    List.of(
+                            SheetCells.TowerDefense.DIRT,
+                            SheetCells.TowerDefense.STONE,
+                            SheetCells.TowerDefense.SAND)) {
+                terrains.add(new Tile(sprite(towerDefense, terrain), id++, Tiles.GRASS));
+            }
 
-            // Corner roads
-            cornerRoads.add(
-                    BR_ROAD =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 0), 0),
-                                    id++,
-                                    Tiles.ROAD));
-            cornerRoads.add(
-                    LB_ROAD =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 0), 90),
-                                    id++,
-                                    Tiles.ROAD));
-            cornerRoads.add(
-                    TL_ROAD =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 0), 180),
-                                    id++,
-                                    Tiles.ROAD));
-            cornerRoads.add(
-                    RT_ROAD =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 0), 270),
-                                    id++,
-                                    Tiles.ROAD));
-
-            // Water corners
-            corners.add(
-                    BL_WATER_CORNER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 5), 0),
-                                    id++,
-                                    Tiles.WATER));
-            corners.add(
-                    TL_WATER_CORNER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 5), 90),
-                                    id++,
-                                    Tiles.WATER));
-            corners.add(
-                    TR_WATER_CORNER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 5), 180),
-                                    id++,
-                                    Tiles.WATER));
-            corners.add(
-                    BR_WATER_CORNER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(5, 5), 270),
-                                    id++,
-                                    Tiles.WATER));
-
-            // Coasts
-            coasts.add(
-                    T_WATER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(2, 7), 0),
-                                    id++,
-                                    Tiles.WATER));
-            coasts.add(
-                    R_WATER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(2, 7), 90),
-                                    id++,
-                                    Tiles.WATER));
-            coasts.add(
-                    B_WATER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(2, 7), 180),
-                                    id++,
-                                    Tiles.WATER));
-            coasts.add(
-                    L_WATER =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(2, 7), 270),
-                                    id++,
-                                    Tiles.WATER));
-
-            // Island corners
-            islands.add(
-                    TL_ISLAND =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(9, 7), 0),
-                                    id++,
-                                    Tiles.WATER));
-            islands.add(
-                    TR_ISLAND =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(9, 7), 90),
-                                    id++,
-                                    Tiles.WATER));
-            islands.add(
-                    BR_ISLAND =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(9, 7), 180),
-                                    id++,
-                                    Tiles.WATER));
-            islands.add(
-                    BL_ISLAND =
-                            new Tile(
-                                    ImageFix.GetRotatedImage(getSprite(9, 7), 270),
-                                    id++,
-                                    Tiles.WATER));
-
-            // Add all tiles to original ArrayList
             tiles.addAll(plainRoads);
             tiles.addAll(cornerRoads);
-            tiles.addAll(corners);
-            tiles.addAll(coasts);
-            tiles.addAll(islands);
+            tiles.addAll(terrains);
+        }
+
+        private static BufferedImage overGrass(BufferedImage grass, BufferedImage road) {
+            return ImageFix.BuildImage(new BufferedImage[] {grass, road});
         }
     }
 }

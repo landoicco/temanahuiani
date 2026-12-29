@@ -83,3 +83,44 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Decision:** copy the sheets to `src/res` unedited. The engine's `SpriteSheet` cuts a sprite by column and row, with the cell's width and height set per sheet; the game names the sprites it uses as constants.
 - **Why:** a few files in `src/res` instead of hundreds; unedited sheets can be downloaded again and credited as they are.
 - **Rejected:** loose PNGs, too many files; reading the Platformer Pack's XML atlases (`javax.xml`) to cut by name: every sprite in those sheets sits on the grid, so the XML only adds names, at the cost of a `java.xml` dependency and a second way to cut.
+
+### D-013 · 2026-12-21 · Abstract names in the engine, Kenney's names in the game
+- **Status:** Accepted
+- **Context:** the game moves to the Kenney packs, while the code still names towers and enemies after the old art (`ARCHER`, `WIZARD`, `ORC`...), in the game and in the engine.
+- **Decision:** the engine uses abstract names; the game uses the names of its art and of the [GDD](game-design.md) (machine gun, cannon, rocket launcher; green, blue, yellow, pink alien). The game's names change with the move to the Kenney sheets; the engine's, with D-005.
+- **Why:** names match what the player sees, and the engine stays reusable for other games.
+
+### D-014 · 2026-12-21 · Current towers and enemies become the GDD's
+- **Status:** Accepted
+- **Context:** the game has three towers (Cannon, Archer, Wizard) and four enemies (Orc, Bat, Knight, Wolf); the GDD has three other towers and five aliens, each with a role.
+- **Decision:** Archer becomes the machine gun, Cannon the cannon, and Wizard the rocket launcher, which drops the slowing effect and gets more range, damage and cost. Enemies map by speed: Orc → green, Wolf → blue, Bat → yellow, Knight → pink, with health and coins set to their GDD roles (the blue alien fast but weak, the pink one slow with high health). The beige boss comes with the full roster (D-007).
+- **Why:** the game plays like the design with the art it will ship, without redesigning the roster first. The numbers are a starting point for tuning (Next 16).
+- **Rejected:** keeping today's numbers, which contradict the roles (the fastest enemy had the most health); keeping the slowing effect on the rocket launcher, which the GDD doesn't give it (the ice cannon stays on the radar).
+
+### D-015 · 2026-12-21 · Map Pack path pieces as roads
+- **Status:** Accepted
+- **Context:** the game needs a road one tile wide at 64 px, but the Tower Defense sheet has none: its transitions between terrains only shape areas two or more tiles wide, which the tile system will use (D-004).
+- **Decision:** roads are the Map Pack's yellow path pieces (straight and rounded corners, with transparent backgrounds) drawn over grass, named in `SheetCells`.
+- **Why:** one tile wide with proper corners, in the same Kenney style, without waiting for the tile system.
+- **Rejected:** a flat dirt fill, with square edges, which reads like buildable terrain; roads two tiles wide from the Tower Defense transitions, which crowd a 20×10 map, change pathfinding and pull the tile system forward.
+
+### D-016 · 2026-12-21 · Speeds and ranges in tiles
+- **Status:** Accepted
+- **Context:** enemy and projectile speeds are in pixels per update and tower ranges in pixels, tuned for 32 px tiles: at 64 px everything would be half as fast and half as far, in tiles.
+- **Decision:** the game sets speeds in tiles per second and ranges in tiles, and turns them into pixels with the grid's tile size. The starting values keep today's speeds and ranges, measured in tiles.
+- **Why:** the game feels the same at any tile size, and numbers read in the units of the map.
+
+### D-017 · 2026-12-21 · Levels in two layers: ground and road
+- **Status:** Deferred
+- **Context:** roads are the Map Pack's yellow paths over the ground (D-015), and the GDD wants any buildable ground under them, but a level is one layer of tile ids, so each road tile bakes in its ground (grass for now).
+- **Decision:** level files store a ground layer and a road layer; the game draws the ground, then the path, then the aliens. The level format changes from ADR 0009's single layer, so it needs a new record.
+- **Why:** not in the grid work, which is big enough; it also shapes the tile system (D-004) and the editor's terrain and road painting.
+- **Rejected:** baking every road piece over every ground (6 × 4 tiles), which crowds the editor.
+- **Revisit when:** the grid work is merged, as its own PR before the tile system.
+
+### D-018 · 2026-12-28 · Alien poses by direction
+- **Status:** Accepted
+- **Context:** the GDD wants aliens to face the way they walk, but the players sheet has no side view: `walk` faces the viewer, turned slightly to the right, and `climb` shows the back.
+- **Decision:** `walk` for right and down, `walk` mirrored for left, and `climb` for up. Sprites are drawn at 0.4 scale, standing on their tile.
+- **Why:** of the sketches compared, it reads best: the slight turn of `walk` makes the mirror look like a side view, and the back shows when they walk away.
+- **Rejected:** `walk` in every direction, which never shows where they go; `walk` mirrored without `climb`, which faces the viewer while walking away.

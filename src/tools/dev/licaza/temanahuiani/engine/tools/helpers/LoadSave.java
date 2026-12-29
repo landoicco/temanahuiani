@@ -17,19 +17,6 @@ import javax.imageio.ImageIO;
 
 public class LoadSave {
 
-    public static BufferedImage GetSpriteAtlas() {
-        BufferedImage img = null;
-        InputStream is =
-                LoadSave.class.getClassLoader().getResourceAsStream("spriteatlas_roads.png");
-        try {
-            img = ImageIO.read(is);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        return img;
-    }
-
     public static BufferedImage GetSpriteAtlas(String atlasName) {
         BufferedImage img = null;
         InputStream is = LoadSave.class.getClassLoader().getResourceAsStream(atlasName + ".png");

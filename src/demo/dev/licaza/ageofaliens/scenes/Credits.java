@@ -41,7 +41,7 @@ public class Credits extends GameScene implements SceneMethods {
         super(game);
 
         // Init menu button
-        bMenu = new TextButton("Menu", 270, 745, 100, 30, colorPalette);
+        bMenu = new TextButton("Menu", 590, 730, 100, 30, colorPalette);
     }
 
     @Override
@@ -142,11 +142,11 @@ public class Credits extends GameScene implements SceneMethods {
         IntPoint2D spritesTextPos = GetPanel2ElementPoint("SPRITES_TEXT");
         g.setColor(TEXT_COLOR);
         g.setFont(BASE_FONT.deriveFont(fontSize));
-        g.drawString("spriteAtlas.png", spritesTextPos.x(), spritesTextPos.y());
+        g.drawString("Kenney (kenney.nl), CC0:", spritesTextPos.x(), spritesTextPos.y());
         g.drawString(
-                "sprite_legacy.png.todo", spritesTextPos.x(), (spritesTextPos.y() + textYOffset));
+                "Tower Defense, Map Pack,", spritesTextPos.x(), (spritesTextPos.y() + textYOffset));
         g.drawString(
-                "sprite_roads.png.todo",
+                "Platformer Pack Remastered",
                 spritesTextPos.x(),
                 (spritesTextPos.y() + (textYOffset * 2)));
 

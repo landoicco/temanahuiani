@@ -57,7 +57,7 @@ exposing `update()`, `draw(Graphics)` and `reset()`:
 
 | Manager             | Owns                                                 |
 | ------------------- | ---------------------------------------------------- |
-| `TileManager`       | Sprite atlas and tile definitions (abstract)         |
+| `TileManager`       | Tile definitions and the level's tile ids (abstract) |
 | `EnemyManager`      | Enemies on the map, spawning and rewards (abstract)  |
 | `TowerManager`      | Placed towers, upgrades and targeting (abstract)     |
 | `ProjectileManager` | Projectiles, hits and explosions (abstract)          |
@@ -68,8 +68,9 @@ Managers talk to each other through callbacks (`Supplier`, `IntConsumer`,
 
 The demo implements the abstract managers as nested classes of
 `ageofaliens.configs.Managers` with the same names (`Managers.TileManager`,
-`Managers.EnemyManager`...). They load the game-specific sprites and create
-the demo's enemies and tiles.
+`Managers.EnemyManager`...). They load the game's sprites and give the engine
+what is game-specific: tower stats, projectile behavior, each enemy's sprite
+by direction, and the tiles.
 
 ## Demo configs
 
@@ -77,10 +78,10 @@ the demo's enemies and tiles.
 
 | Class         | Holds                                                                  |
 | ------------- | ---------------------------------------------------------------------- |
-| `Constants`   | Tile types, plus enemy, projectile and tower ids and their stats       |
+| `Constants`   | Grid and logical size, tile types, enemy, tower and projectile ids and their stats, and the tiles and seconds to pixels and updates conversions (D-016) |
 | `Colors`      | UI color palette                                                       |
-| `MediaSource` | Fonts, sounds and sprite sheets, loaded once from the classpath (copied from `src/res`) |
-| `SheetCells`  | Names of the sprite cells in the Kenney sheets copied to `src/res` (D-012); not drawn yet |
+| `MediaSource` | Fonts and sounds, loaded once from the classpath (copied from `src/res`) |
+| `SheetCells`  | Names of the sprite cells in the Kenney sheets copied to `src/res` (D-012), and loading each sheet |
 | `Managers`    | The demo implementations of the engine managers                        |
 | `UIPositions` | Where each UI element goes on each scene (`Menu`, `Editing`, `Playing`, `Credits`) |
 

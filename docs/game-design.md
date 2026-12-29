@@ -44,13 +44,15 @@ Pillars:
 - Aliens only walk on the road; towers are only built on buildable terrain.
 - Terrain types: buildable ground (grass, dirt, sand, stone), road, and
   blocking terrain (water).
+- The road is a yellow path drawn over the ground, so any buildable ground
+  can lie under it; aliens walk on top of the path.
 
 ## Aliens (enemies)
 
-Five aliens, one per helmet color. They face the direction they walk: side
-view (flipped for left/right), front when walking down, back when walking up.
-The `hit` pose flashes when they take damage. Side view **[open]**: the pack
-has none (its `walk` faces the viewer), so left/right needs another pose.
+Five aliens, one per helmet color. They face the direction they walk. The
+pack has no side view, so `walk` (turned slightly right) serves for right and
+down, mirrored for left, and `climb` shows the back when walking up (D-018).
+The `hit` pose flashes when they take damage.
 
 | Alien  | Role          | Speed  | Health | Coins |
 | ------ | ------------- | ------ | ------ | ----- |
@@ -60,7 +62,15 @@ has none (its `walk` faces the viewer), so left/right needs another pose.
 | Pink   | Tank          | Slow   | High   | Medium |
 | Beige  | Boss          | Slow   | Very high | High, last wave only |
 
-Exact numbers **[open]**, to be tuned by playing.
+Starting numbers, to be tuned by playing:
+
+| Alien  | Speed (tiles/s) | Health | Coins |
+| ------ | --------------- | ------ | ----- |
+| Green  | 0.94            | 60     | 5     |
+| Blue   | 1.4             | 30     | 5     |
+| Yellow | 0.94            | 15     | 2     |
+| Pink   | 0.56            | 200    | 15    |
+| Beige  | **[open]**      | **[open]** | **[open]** |
 
 ## Towers
 
@@ -73,11 +83,18 @@ its target.
 | Cannon        | Shells   | Area damage, good vs swarms | Slow fire          |
 | Rocket launcher | Rockets | Long range, high damage, good vs tanks | Expensive |
 
+Starting numbers, to be tuned by playing:
+
+| Tower           | Damage | Fires every | Range (tiles) | Cost | Projectile (tiles/s) |
+| --------------- | ------ | ----------- | ------------- | ---- | -------------------- |
+| Machine gun     | 15     | 0.25 s      | 3             | 30   | 15                   |
+| Cannon          | 40, within 1.25 tiles | 1.5 s | 3       | 65   | 7.5                  |
+| Rocket launcher | 100    | 2 s         | 5             | 90   | 5                    |
+
 - Each tower can be upgraded (the pack has 1- and 2-rocket launchers and
   several turret variants for upgrade levels).
-- **Ice cannon [open]**: the current game has a slowing tower (Wizard) with
-  no matching art in the packs. Idea: replace it with a cannon that shoots
-  ice blocks and slows down the aliens it hits. Its effects (ice shards,
+- **Ice cannon [open]**: idea: a cannon that shoots ice blocks and slows
+  down the aliens it hits (the game has no slowing tower since D-014). Its effects (ice shards,
   frost on slowed aliens) could be drawn in code with very simple particles
   instead of sprites. To be decided later.
 
@@ -117,8 +134,8 @@ bar) → win or game over. Credits list every asset pack.
 
 | Use                  | Source                                          |
 | -------------------- | ----------------------------------------------- |
-| Level terrain, roads, decoration | Kenney *Tower Defense (top-down)*   |
-| Water                | Kenney *Map Pack*                               |
+| Level terrain, decoration | Kenney *Tower Defense (top-down)*          |
+| Water, roads (yellow paths) | Kenney *Map Pack*                        |
 | Towers, projectiles, explosions | Kenney *Tower Defense (top-down)*    |
 | Aliens               | Kenney *Platformer Pack Remastered* (players)   |
 | Flag, coins, hearts  | Kenney *Platformer Pack Remastered* (items, HUD) |
@@ -130,8 +147,8 @@ All Kenney packs are CC0.
 
 - Sprites are used at their native 64×64 px, so they stay sharp (at 32 px
   details like the aliens' faces get lost).
-- Aliens are drawn larger than a tile (about 130×190 px) and will be scaled
-  down to fit one tile.
+- Aliens are drawn larger than a tile (about 130×190 px) and are scaled
+  down to about a tile (D-018).
 
 ## Screen size
 

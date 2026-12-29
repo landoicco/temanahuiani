@@ -8,53 +8,30 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Takes care of loading all images that will be displayed when playing.
+ * Holds the tiles a level is drawn with, by id.
  *
- * <p>Abstract, since user needs to define and categorize the tiles for his game.
+ * <p>Abstract, since each game defines its tiles, their sprites and their types.
  */
 public abstract class TileManager {
 
-    private final String atlasPath;
-    private BufferedImage atlas;
+    private final String levelName;
 
     protected final List<Tile> tiles;
 
-    public TileManager(String atlasPath) {
-        this.atlasPath = atlasPath;
+    public TileManager(String levelName) {
+        this.levelName = levelName;
         this.tiles = new ArrayList<>();
-
-        loadAtlas();
     }
 
-    /**
-     * In charge of loading all 'List' objects with the images needed for the game.
-     *
-     * <p>This method should generate the 'tiles' object with each list entry being a sprite to be
-     * showed on game.
-     */
+    /** Fills {@link #tiles}, each tile at the index of its id. */
     public abstract void createTiles();
 
     public final List<Tile> getTiles() {
         return tiles;
     }
 
-    public final void loadAtlas() {
-        atlas = LoadSave.GetSpriteAtlas();
-    }
-
-    public final BufferedImage getSprite(int xCord, int yCord) {
-        return atlas.getSubimage(xCord * 32, yCord * 32, 32, 32);
-    }
-
-    public final BufferedImage[] getAnimatedSprite(int xCord, int yCord, int amount) {
-        BufferedImage[] arr = new BufferedImage[amount];
-        for (int i = 0; i < amount; i++) arr[i] = getSprite(xCord + i, yCord);
-
-        return arr;
-    }
-
     public final int[][] getTypeArray() {
-        int[][] idArray = LoadSave.GetLevelData(atlasPath.toString());
+        int[][] idArray = LoadSave.GetLevelData(levelName);
         int[][] typeArray = new int[idArray.length][idArray[0].length];
 
         for (int j = 0; j < idArray.length; j++)

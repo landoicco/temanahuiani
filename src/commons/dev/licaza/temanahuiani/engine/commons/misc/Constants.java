@@ -17,33 +17,4 @@ public class Constants {
         public static final int GRASS = 1;
         public static final int ROAD = 2;
     }
-
-    public static class Towers {
-        public static final int CANNON = 0;
-        public static final int ARCHER = 1;
-        public static final int WIZARD = 2;
-    }
-
-    public static class Projectiles {
-        public static final int ARROW = 0;
-        public static final int BOMB = 1;
-        public static final int CHAINS = 2;
-
-        // TODO: belongs in the game (D-005)
-        public static float GetSpeed(int type) {
-            return switch (type) {
-                case ARROW -> 8f;
-                case BOMB -> 4f;
-                case CHAINS -> 2f;
-                default -> 0;
-            };
-        }
-    }
-
-    public static class Enemies {
-        public static final int ORC = 0;
-        public static final int BAT = 1;
-        public static final int KNIGHT = 2;
-        public static final int WOLF = 3;
-    }
 }
