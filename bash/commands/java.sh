@@ -59,9 +59,9 @@ build_engine() {
         ${ENGINE_PATH}/commons/events/**.java \
         ${ENGINE_PATH}/commons/actors/**.java \
         ${ENGINE_PATH}/commons/api/**.java \
-        ${COMMONS_PATH}/objects/**.java \
+        ${ENGINE_PATH}/commons/objects/**.java \
         ${TOOLS_PATH}/math/**.java \
-        ${TOOLS_PATH}/helpers/**.java \
+        ${ENGINE_PATH}/tools/helpers/**.java \
         ${TOOLS_PATH}/gui/**.java \
         ${CORE_PATH}/managers/**.java \
         ${CORE_PATH}/main/**.java \
