@@ -5,10 +5,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-29_
-- **Branch:** none, on `master` after #31.
-- **Done:** #31 README banner, social preview and the v0.1.0 beta plan (D-024).
-- **In progress / uncommitted:** none.
-- **Next:** start the towers with a base and a turret that rotates towards its target.
+- **Branch:** `feature/rotating_turrets`: turrets that snap to their target (D-026).
+- **Done:** base and turret drawn apart, the turret facing the first enemy in range; `AngleTowards` shared with the projectiles; tests pass.
+- **In progress / uncommitted:** the turrets, to check in play.
+- **Next:** play it (`./init.sh bplay`), then code review, handoff and the PR.
 - **Open questions:** none.
 
 ## Next
@@ -37,7 +37,6 @@ _Updated 2026-12-29_
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on a code PR, or on the editor rejecting such roads (roadmap: map editor).
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
-- `TowerManager` has an empty `else`; waits on a code PR.
 - `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
 - The editor saves over the tracked `default_level.txt` in the repo root, so testing it dirties the tree; waits on levels in a user data folder.
 

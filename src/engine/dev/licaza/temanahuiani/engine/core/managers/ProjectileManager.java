@@ -1,5 +1,7 @@
 package dev.licaza.temanahuiani.engine.core.managers;
 
+import static dev.licaza.temanahuiani.engine.tools.math.Functions.Angles.AngleTowards;
+
 import dev.licaza.temanahuiani.engine.commons.actors.Enemy;
 import dev.licaza.temanahuiani.engine.commons.actors.Tower;
 import dev.licaza.temanahuiani.engine.commons.misc.Grid;
@@ -103,16 +105,7 @@ public abstract class ProjectileManager {
         if (t.getX() > e.getX()) xSpeed *= -1;
         if (t.getY() > e.getY()) ySpeed *= -1;
 
-        // Rotating sprites point up; turn them clockwise towards the target
-        float rotate = 0;
-
-        if (isRotating(type)) {
-            float arcValue = (float) Math.atan(yDistance / (float) xDistance);
-            rotate = (float) Math.toDegrees(arcValue);
-
-            if (xDistance < 0) rotate += 90;
-            else rotate += 270;
-        }
+        float rotate = isRotating(type) ? AngleTowards(t.getX(), t.getY(), e.getX(), e.getY()) : 0;
 
         // Fired from the middle of the tower's tile
         int x = t.getX() + grid.tileSize() / 2;
