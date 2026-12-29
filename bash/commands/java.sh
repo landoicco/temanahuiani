@@ -4,14 +4,14 @@
 # # needs to be defined on a variable
 
 DEMO_PATH=src/demo/dev/licaza/ageofaliens
+ENGINE_PATH=src/engine/dev/licaza/temanahuiani/engine
+# Old module folders, emptied package by package into src/engine (ADR 0011)
 COMMONS_PATH=src/commons/dev/licaza/temanahuiani/engine/commons
 TOOLS_PATH=src/tools/dev/licaza/temanahuiani/engine/tools
 CORE_PATH=src/core/dev/licaza/temanahuiani/engine/core
 
 DEMO_MODULE=dev.licaza.ageofaliens
-COMMONS_MODULE=dev.licaza.temanahuiani.engine.commons
-TOOLS_MODULE=dev.licaza.temanahuiani.engine.tools
-CORE_MODULE=dev.licaza.temanahuiani.engine.core
+ENGINE_MODULE=dev.licaza.temanahuiani.engine
 
 
 ######################################################
@@ -46,76 +46,36 @@ build_demo() {
         -C src/demo/target .
 }
 
-# dev.licaza.temanahuiani.engine.commons
-build_engine_commons() {
+# dev.licaza.temanahuiani.engine
+build_engine() {
 
     # Safety clean...
-    rm -rf src/commons/target
-    rm -f src/mods/${COMMONS_MODULE}.jar
+    rm -rf src/engine/target
+    rm -f src/mods/${ENGINE_MODULE}.jar
 
     javac \
-        --module-path src/mods \
-        -d src/commons/target \
+        -d src/engine/target \
         ${COMMONS_PATH}/misc/**.java \
         ${COMMONS_PATH}/events/**.java \
         ${COMMONS_PATH}/actors/**.java \
         ${COMMONS_PATH}/api/**.java \
         ${COMMONS_PATH}/objects/**.java \
-        src/commons/module-info.java \
-        || return 1
-
-    jar -cvf src/mods/${COMMONS_MODULE}.jar -C src/commons/target .
-}
-
-# dev.licaza.temanahuiani.engine.tools
-build_engine_tools() {
-
-    # Safety clean...
-    rm -rf src/tools/target
-    rm -f src/mods/${TOOLS_MODULE}.jar
-
-    javac \
-        --module-path src/mods \
-        -d src/tools/target \
         ${TOOLS_PATH}/math/**.java \
         ${TOOLS_PATH}/helpers/**.java \
         ${TOOLS_PATH}/gui/**.java \
-        src/tools/module-info.java \
-        || return 1
-
-    jar -cvf src/mods/${TOOLS_MODULE}.jar -C src/tools/target .
-}
-
-build_engine_core() {
-
-    # Safety clean...
-    rm -rf src/core/target
-    rm -f src/mods/${CORE_MODULE}.jar
-
-    javac \
-        --module-path src/mods \
-        -d src/core/target \
         ${CORE_PATH}/managers/**.java \
         ${CORE_PATH}/main/**.java \
-        src/core/module-info.java \
+        src/engine/module-info.java \
         || return 1
 
-    jar -cvf src/mods/${CORE_MODULE}.jar -C src/core/target .
+    jar -cvf src/mods/${ENGINE_MODULE}.jar -C src/engine/target .
 }
-    
 
 # # Method for properly list the involved java modules to be build
 
-# Each module needs the previous ones, so stop at the first that fails
-build_full_engine() {
-    build_engine_commons &&
-        build_engine_tools &&
-        build_engine_core
-}
-
 build_all_java_modules() {
-    # # Engine modules...
-    build_full_engine &&
+    # # Engine module...
+    build_engine &&
         # # Demo game module...
         build_demo
 }

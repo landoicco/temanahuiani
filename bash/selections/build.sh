@@ -13,22 +13,10 @@ set_build_selection() {
     "demo")
         demo
         ;;
-    # Full engine
+    # Engine
     "engine")
         engine
         ;;
-        
-    # # Specific modules
-    "commons")
-        commons
-        ;;
-    "tools")
-        tools
-        ;;
-     "core")
-        core
-        ;;
-
     # All-in-one
     "all")
         all
