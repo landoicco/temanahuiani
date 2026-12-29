@@ -49,7 +49,9 @@ public class Functions {
          */
         public static float AngleTowards(float fromX, float fromY, float toX, float toY) {
             double degrees = Math.toDegrees(Math.atan2(toX - fromX, fromY - toY));
-            return (float) ((degrees + 360) % 360);
+            float angle = (float) ((degrees + 360) % 360);
+            // Just under 360 in double can round up to 360 in float
+            return angle >= 360 ? 0 : angle;
         }
     }
 }

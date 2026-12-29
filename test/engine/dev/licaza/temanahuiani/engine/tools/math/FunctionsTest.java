@@ -2,6 +2,7 @@ package dev.licaza.temanahuiani.engine.tools.math;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import dev.licaza.temanahuiani.engine.tools.math.Functions.Angles;
 import dev.licaza.temanahuiani.engine.tools.math.Functions.Matrix;
@@ -71,6 +72,13 @@ class FunctionsTest {
         assertEquals(135, Angles.AngleTowards(0, 0, 5, 5), DELTA);
         assertEquals(225, Angles.AngleTowards(0, 0, -5, 5), DELTA);
         assertEquals(315, Angles.AngleTowards(0, 0, -5, -5), DELTA);
+    }
+
+    @Test
+    void angleTowardsStaysBelow360() {
+        float angle = Angles.AngleTowards(0, 0, -1e-5f, -1000);
+
+        assertTrue(angle >= 0 && angle < 360, "angle was " + angle);
     }
 
     private static final float DELTA = 0.001f;
