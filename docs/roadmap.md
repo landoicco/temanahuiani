@@ -5,10 +5,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-29_
-- **Branch:** none, on `master` after #29.
+- **Branch:** `feature/alien_hit_pose`: the aliens' `hit` pose when they take damage.
 - **Done:** #29 one engine module (ADR 0011).
-- **In progress / uncommitted:** none.
-- **Next:** start the aliens' `hit` pose when they take damage.
+- **In progress / uncommitted:** `Enemy` counts updates since it was hurt and `EnemyManager` passes them to `getEnemySprite`; the game shows `hit` for `HIT_SECONDS`, mirrored when walking left, and for the killing blow too (`getDyingUpdates`); tests pass, not played yet.
+- **Next:** play it (`bplay`), commit, then the PR.
 - **Open questions:** none.
 
 ## Next

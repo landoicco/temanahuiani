@@ -34,6 +34,9 @@ public class Constants {
 
         public static final float WALK_FRAME_SECONDS = 0.2f;
 
+        /** How long the hit pose shows after an alien takes damage. */
+        public static final float HIT_SECONDS = 0.15f;
+
         public static float GetReward(int enemyType) {
             return switch (enemyType) {
                 case GREEN, BLUE -> 5;

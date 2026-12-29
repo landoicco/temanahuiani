@@ -14,6 +14,7 @@ public class Enemy {
     private int health;
     private final int maxHealth, id, enemyType;
     private int lastDirection = -1;
+    private int updatesSinceHurt = -1;
 
     private final IntConsumer rewardPlayer;
 
@@ -61,15 +62,25 @@ public class Enemy {
 
     public void hurt(int damage) {
         this.health -= damage;
+        updatesSinceHurt = 0;
         if (health <= 0) {
             alive = false;
             rewardPlayer.accept(enemyType);
         }
     }
 
+    /** Counts one update towards {@link #getUpdatesSinceHurt}. */
+    public void countUpdateSinceHurt() {
+        if (updatesSinceHurt >= 0 && updatesSinceHurt < Integer.MAX_VALUE) {
+            updatesSinceHurt++;
+        }
+    }
+
+    /** Removes it without damage, e.g. when it reaches the end, so it shows no hit. */
     public void kill() {
         alive = false;
         health = 0;
+        updatesSinceHurt = -1;
     }
 
     public void setPosition(int x, int y) {
@@ -108,6 +119,11 @@ public class Enemy {
 
     public int getLastDirection() {
         return lastDirection;
+    }
+
+    /** Updates since it last took damage, or -1 if it never did. */
+    public int getUpdatesSinceHurt() {
+        return updatesSinceHurt;
     }
 
     public Rectangle getRectangle() {
