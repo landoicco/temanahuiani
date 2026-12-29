@@ -45,7 +45,6 @@ public class Editing extends GameScene implements SceneMethods {
 
     @Override
     public void mouseClicked(int x, int y) {
-        // Clicks below the map go to the toolbar
         if (y >= GRID.height()) {
             toolBar.mouseClicked(x, y);
         } else {

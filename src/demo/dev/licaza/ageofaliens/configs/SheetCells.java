@@ -98,7 +98,9 @@ public final class SheetCells {
 
         public static final String FILE = "spritesheet_players.png";
 
-        /** Facing the viewer, legs moving: the pack has no side view. */
+        /**
+         * Facing the viewer, turned slightly right, legs moving: the pack has no side view (D-018).
+         */
         public final List<Cell> walk;
 
         /** Standing, facing the viewer. */

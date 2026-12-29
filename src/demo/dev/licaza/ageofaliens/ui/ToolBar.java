@@ -258,8 +258,8 @@ public final class ToolBar extends Bar {
         bPathEnd = new MyButton("End", xStart + xOffset, yStart + xOffset, width, height, id++);
     }
 
-    // The landing point is the green alien and the end the flag the aliens walk
-    // to, made square to fit the buttons and tiles
+    // The landing point is the green alien, padded to a square; the end is the
+    // flag the aliens walk to
     private void initPathImages() {
         Cell alien = SheetCells.Alien.GREEN.front;
         pathStart = square(SheetCells.Alien.load().sprite(alien.column(), alien.row()));

@@ -93,9 +93,8 @@ Starting numbers, to be tuned by playing:
 
 - Each tower can be upgraded (the pack has 1- and 2-rocket launchers and
   several turret variants for upgrade levels).
-- **Ice cannon [open]**: the current game has a slowing tower (Wizard) with
-  no matching art in the packs. Idea: replace it with a cannon that shoots
-  ice blocks and slows down the aliens it hits. Its effects (ice shards,
+- **Ice cannon [open]**: idea: a cannon that shoots ice blocks and slows
+  down the aliens it hits (the game has no slowing tower since D-014). Its effects (ice shards,
   frost on slowed aliens) could be drawn in code with very simple particles
   instead of sprites. To be decided later.
 
@@ -148,8 +147,8 @@ All Kenney packs are CC0.
 
 - Sprites are used at their native 64×64 px, so they stay sharp (at 32 px
   details like the aliens' faces get lost).
-- Aliens are drawn larger than a tile (about 130×190 px) and are scaled to
-  0.4, standing on their tile and a little taller than it (D-018).
+- Aliens are drawn larger than a tile (about 130×190 px) and are scaled
+  down to about a tile (D-018).
 
 ## Screen size
 

@@ -12,18 +12,18 @@ _Updated 2026-12-28_
   4. Towers and projectiles from the Kenney sheet, renamed, with the GDD's starting numbers; the engine's `TowerManager` asks the game for each tower's stats instead of fixing them for all (D-014, D-016).
   5. Aliens from the Kenney sheet, renamed, posed by direction (D-018), speeds in tiles (D-014, D-016).
   6. The old sprite atlases and their `LICENSES.txt` entry removed; the old sounds stay until new ones (Next 15).
-- **Done:** steps 1 to 6; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. `ScaledScreen` scales the whole frame at once, as scaling each sprite left gaps between tiles. The GDD has the starting numbers; D-017 defers levels in two layers (Next 2). Towers fire with their own numbers: the engine asks the game for tower stats and projectile behavior, and no longer slows enemies. Aliens use the players sheet, posed by direction (D-018), with the GDD's numbers; the engine asks the game for each alien's sprite. The editor marks the landing point with the green alien and the end with the red flag.
-- **In progress / uncommitted:** step 6.
-- **Next:** play the game to check the aliens, `/handoff`, a docs-gardener review, then merge PR C.
+- **Done:** steps 1 to 6: map, UI, towers, projectiles and aliens from the Kenney sheets with the GDD's numbers; the engine asks the game for tower stats, projectile behavior and each alien's sprite (D-018), and no longer slows enemies; `ScaledScreen` scales the whole frame at once; D-017 defers levels in two layers (Next 2). Docs reviewed.
+- **In progress / uncommitted:** nothing.
+- **Next:** `/handoff`, then merge PR C.
 - **Open questions:** none.
 
 ## Next
-1. Engine: the game at 64 px on 20×10, 1280×768 (ADR 0009; the configurable grid and the scaling are done), moving the game to the Kenney sheets and removing the old assets and their entries in `src/res/LICENSES.txt` (D-001).
+1. Engine: the game at 64 px on 20×10, 1280×768 (ADR 0009; the configurable grid and the scaling are done), moving the game to the Kenney sheets and removing the old sprite assets (D-001); the old sounds stay until Next 15.
 2. Engine: levels in two layers, ground and road, so any ground lies under the yellow paths (D-017).
 3. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
-4. Engine: make it generic, the game defines tower, projectile and walkable tile rules (D-005).
+4. Engine: make it generic: the game defines which tiles are walkable (D-005).
 5. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
-6. v0.1.0: aliens with directional sprites and the `hit` pose.
+6. v0.1.0: the aliens' `hit` pose when they take damage.
 7. v0.1.0: towers with a base and a turret that rotates towards its target.
 8. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
 9. v0.1.0: first release.
@@ -42,6 +42,8 @@ _Updated 2026-12-28_
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
 - `TowerManager` has an empty `else`; waits on a code PR.
 - `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
+- `LICENSES.txt` and the credits don't match the sounds in `src/res` (five `.wav` files under other names, and a `Menu1.mp3` with no entry); waits on finding their sources (D-001).
+- D-005's context names tower and projectile ids the engine no longer has; only the walkable tiles remain (Next 4); waits on Next 4.
 
 ## On the radar
 - Ice cannon, with effects drawn in code as simple particles (GDD **[open]**).
