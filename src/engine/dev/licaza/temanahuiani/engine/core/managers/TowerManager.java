@@ -24,8 +24,7 @@ public abstract class TowerManager {
     private final Supplier<List<Enemy>> enemiesSupplier;
     private final BiConsumer<Tower, Enemy> shootEnemyConsumer;
 
-    // Indexed by tower type: base and turret drawn apart in play, and both in one image for
-    // the UI
+    // Indexed by tower type: base and turret drawn apart in play, both in one image for the UI
     protected BufferedImage[] baseImgs, turretImgs, towerImgs;
 
     public TowerManager(

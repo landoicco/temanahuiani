@@ -37,7 +37,7 @@ _Updated 2026-12-29_
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on a code PR, or on the editor rejecting such roads (roadmap: map editor).
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
-- Aliens are drawn too low in the demo: the road reaches the middle of their sprite instead of their feet; draw them a bit higher, then check that turrets and projectiles still aim at the drawn alien (they aim at its tile).
+- Aliens are drawn too low in the demo: the road reaches the middle of their sprite, not their feet; waits on a code PR. Then check that turrets and projectiles still aim at the drawn alien (they aim at its tile).
 - `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
 - The editor saves over the tracked `default_level.txt` in the repo root, so testing it dirties the tree; waits on levels in a user data folder.
 
