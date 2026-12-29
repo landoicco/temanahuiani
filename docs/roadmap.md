@@ -6,29 +6,29 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-29_
 - **Branch:** `feature/beta_plan`: the v0.1.0 beta scope and the README banner.
-- **Done:** #30 the aliens' `hit` pose (D-023).
-- **In progress / uncommitted:** README banner (light and dark, `docs/images/`); v0.1.0 scope in Next (D-024); second demo on the radar (D-025).
-- **Next:** the PR; then the towers with a base and a turret that rotates towards its target.
+- **Done:** README banner (light and dark) and social preview in `docs/images/`; v0.1.0 scope in Next (D-024); second demo on the radar (D-025); docs review applied.
+- **In progress / uncommitted:** none.
+- **Next:** upload the social preview in the repo settings and merge the PR; then the towers with a base and a turret that rotates towards its target.
 - **Open questions:** none.
 
 ## Next
 1. v0.1.0: towers with a base and a turret that rotates towards its target.
 2. v0.1.0: a full round: a win screen when the last wave is cleared, and restart from win and game over.
-3. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
+3. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003, D-024).
 4. v0.1.0: sounds with verified licenses, or none (D-001).
 5. v0.1.0: hide the editor from the menu until the map editor is done (D-024).
 6. v0.1.0: one build script at the repo root instead of `bash/`.
 7. v0.1.0: tune the numbers so the level is beatable but not trivial.
-8. v0.1.0: README with a screenshot or GIF and how to download and play.
-9. v0.1.0: release, the first beta (D-024).
+8. v0.1.0: README with a screenshot or GIF, and the download steps checked against the first release (D-024).
+9. v0.1.0: release, the first beta, with the menu showing the tag instead of the hardcoded `v0.0.1` (D-024).
 10. Full game: the five aliens and the three towers with upgrades (D-007).
 11. Full game: economy and lives (coins, selling towers, the flag as lives).
 12. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them, back in the menu.
 13. Full game: built-in levels and the level select screen.
 14. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
-15. Full game: screens (main menu, win, game over, credits for every asset pack).
+15. Full game: credits for every asset pack, and the main menu, win and game over screens polished.
 16. Full game: sounds and music.
-17. Full game: tune the numbers by playing.
+17. Full game: tune the numbers again for the full roster, towers and upgrades.
 18. Release v1.0.0.
 
 ## Loose ends
@@ -45,9 +45,8 @@ _Updated 2026-12-29_
 - Ice cannon, with effects drawn in code as simple particles (GDD **[open]**).
 - Campaign on the Map Pack's world map (GDD **[open]**).
 - UI icons (play, pause, mute, settings...) from Kenney's *Game Icons* pack.
-- A `package` command in the build script: the same `jpackage` call as CI, for the current OS.
+- A `package` command in the build script (the root one, once it replaces `bash/`): the same `jpackage` call as CI, for the current OS.
 - A second, simpler demo game on the engine, with shapes drawn in code (D-025).
-- Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
 
 ## Done
 - #30 The aliens' `hit` pose on each blow, the killing blow included (D-023).
