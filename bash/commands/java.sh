@@ -55,10 +55,10 @@ build_engine() {
 
     javac \
         -d src/engine/target \
-        ${COMMONS_PATH}/misc/**.java \
-        ${COMMONS_PATH}/events/**.java \
-        ${COMMONS_PATH}/actors/**.java \
-        ${COMMONS_PATH}/api/**.java \
+        ${ENGINE_PATH}/commons/misc/**.java \
+        ${ENGINE_PATH}/commons/events/**.java \
+        ${ENGINE_PATH}/commons/actors/**.java \
+        ${ENGINE_PATH}/commons/api/**.java \
         ${COMMONS_PATH}/objects/**.java \
         ${TOOLS_PATH}/math/**.java \
         ${TOOLS_PATH}/helpers/**.java \
