@@ -26,18 +26,9 @@ public final class SheetCells {
                 ResourcesLoader.Sprites.LoadSpriteFromFile(new File(file)), cellWidth, cellHeight);
     }
 
-    /**
-     * Kenney's Tower Defense (top-down): terrain, towers and projectiles. Each terrain's fill is
-     * the flat background of its transitions, not the textured cells at (19..22, 6), so edges meet
-     * it without a seam (D-021).
-     */
+    /** Kenney's Tower Defense (top-down): terrain, towers and projectiles. */
     public static final class TowerDefense {
         public static final String FILE = "towerDefense_tilesheet.png";
-
-        public static final Cell GRASS = new Cell(4, 5);
-        public static final Cell DIRT = new Cell(4, 2);
-        public static final Cell STONE = new Cell(4, 11);
-        public static final Cell SAND = new Cell(4, 8);
 
         public static final List<Cell> TOWER_BASES =
                 List.of(new Cell(19, 7), new Cell(20, 7), new Cell(21, 7), new Cell(22, 7));
@@ -98,6 +89,14 @@ public final class SheetCells {
             Cell block = block(base, over);
             Cell offset = LIP_OFFSETS.get(edge);
             return new Cell(block.column() + offset.column(), block.row() + offset.row());
+        }
+
+        /**
+         * The fill of a {@code terrain} cell: the flat background of its band, not the textured
+         * cells at (19..22, 6), so edges meet it without a seam (D-021).
+         */
+        public static Cell Fill(Terrain terrain) {
+            return LipBackground(terrain, BAND_BLOCKS.get(terrain).get(0));
         }
 
         /** The flat background of the block {@link #Lip} takes {@code over}'s lips from. */

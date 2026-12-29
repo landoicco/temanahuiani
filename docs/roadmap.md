@@ -7,8 +7,8 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 _Updated 2026-12-29_
 - **Branch:** `feature/tile_system`: Next 1, terrain edges picked from neighbors (D-021).
 - **Done:** D-021 supersedes D-004; PR #7 closed unmerged.
-- **In progress / uncommitted:** terrain edges: `TerrainEdges` picks lips from neighbors, `SheetCells` maps the transitions, `TileManager` composes and caches the sprites, flat fills; tests pass, not played yet.
-- **Next:** play it (`bplay`), commit, then the PR.
+- **In progress / uncommitted:** terrain edges committed and played; code review fixes: fills derived from the band table (`TowerDefense.Fill`), stricter transition tests, `Graphics.dispose()`, mixed-lip seam noted in Loose ends.
+- **Next:** commit the review fixes, `/handoff`, then the PR.
 - **Open questions:** none.
 
 ## Next
@@ -29,6 +29,7 @@ _Updated 2026-12-29_
 15. Release v1.0.0.
 
 ## Loose ends
+- A cell with lips of two different terrains (say sand on top, grass on a diagonal) may show a thin line of the base color where the upper lip's antialiased border lands (`Managers.compose`, D-021); not seen in play yet, watch for it.
 - Road crossings, forks and dead ends are drawn with the closest straight piece (`RoadPieces.PieceAt`); waits on finding pieces for them.
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on a code PR, or on the editor rejecting such roads (roadmap: map editor).
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.

@@ -267,20 +267,26 @@ public final class Managers {
 
             tiles.add(
                     new Tile(
-                            sprite(towerDefense, SheetCells.TowerDefense.GRASS),
+                            sprite(
+                                    towerDefense,
+                                    SheetCells.TowerDefense.Fill(TerrainEdges.Terrain.GRASS)),
                             id++,
                             Tiles.GRASS));
             terrainOfId.add(TerrainEdges.Terrain.GRASS);
             tiles.add(
                     new Tile(sprite(mapPack, SheetCells.MapPack.WATER.get(0)), id++, Tiles.WATER));
             terrainOfId.add(null);
-            for (Map.Entry<TerrainEdges.Terrain, Cell> terrain :
+            for (TerrainEdges.Terrain terrain :
                     List.of(
-                            Map.entry(TerrainEdges.Terrain.DIRT, SheetCells.TowerDefense.DIRT),
-                            Map.entry(TerrainEdges.Terrain.STONE, SheetCells.TowerDefense.STONE),
-                            Map.entry(TerrainEdges.Terrain.SAND, SheetCells.TowerDefense.SAND))) {
-                terrains.add(new Tile(sprite(towerDefense, terrain.getValue()), id++, Tiles.GRASS));
-                terrainOfId.add(terrain.getKey());
+                            TerrainEdges.Terrain.DIRT,
+                            TerrainEdges.Terrain.STONE,
+                            TerrainEdges.Terrain.SAND)) {
+                terrains.add(
+                        new Tile(
+                                sprite(towerDefense, SheetCells.TowerDefense.Fill(terrain)),
+                                id++,
+                                Tiles.GRASS));
+                terrainOfId.add(terrain);
             }
 
             tiles.addAll(terrains);
@@ -309,7 +315,9 @@ public final class Managers {
             BufferedImage out =
                     new BufferedImage(
                             fill.getWidth(), fill.getHeight(), BufferedImage.TYPE_INT_ARGB);
-            out.getGraphics().drawImage(fill, 0, 0, null);
+            Graphics g = out.getGraphics();
+            g.drawImage(fill, 0, 0, null);
+            g.dispose();
             TerrainEdges.Terrain base = terrainOf(ground.id());
             for (TerrainEdges.Lip lip : ground.lips()) {
                 BufferedImage piece =
