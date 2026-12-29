@@ -29,6 +29,7 @@ _Updated 2026-12-29_
 15. Release v1.0.0.
 
 ## Loose ends
+- Road crossings, forks and dead ends are drawn with the closest straight piece (`RoadPieces.PieceAt`); waits on finding pieces for them.
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on a code PR, or on the editor rejecting such roads (roadmap: map editor).
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
