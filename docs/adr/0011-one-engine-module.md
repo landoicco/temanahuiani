@@ -11,8 +11,8 @@ The engine was three Java modules (`engine.commons`, `engine.tools`,
 the others, `tools` and `core` required `commons`, and each module had its
 own `module-info.java`, `javac` call, jar and build command. D-006 deferred
 merging them until the engine was generic, so code wouldn't move right before
-a rewrite; since then the game rules left the engine but the waves (D-019),
-and that rewrite is gone.
+a rewrite; since then the game rules have left the engine except the waves
+(D-019), so that rewrite is no longer ahead.
 
 ## Decision
 
@@ -30,4 +30,3 @@ and that rewrite is gone.
   `java.sh` and one `exports`.
 - The packages no longer show which part depends on which: nothing stops
   `commons` from using `core` now.
-- The files moved package by package, so every commit of the move builds.

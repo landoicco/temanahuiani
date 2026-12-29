@@ -17,7 +17,7 @@ relative to it.
 
 ## Steps
 
-For each module, the engine first (`engine` → `demo`, ADR 0011):
+For each module, engine first, then demo:
 
 1. Remove `src/<module>/target` and the previous jar.
 2. Compile into `src/<module>/target`; the demo gets `--module-path src/mods`
@@ -35,8 +35,8 @@ java --module-path src/mods \
 
 ## Adding a package
 
-New packages must be added by hand to the `javac` call of their module in
-`bash/commands/java.sh`. Engine packages are also exported in
+New packages must be added by hand to the `javac` call of `build_engine` or
+`build_demo` in `bash/commands/java.sh`. Engine packages are also exported in
 `src/engine/module-info.java`, so the game can use them.
 
 ## Tests

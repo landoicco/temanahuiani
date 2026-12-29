@@ -9,7 +9,7 @@
 A tower defense engine and demo game written in plain Java: no frameworks,
 no build tools, no libraries.
 
-- **Temanahuiani** is the engine: the reusable `engine.*` modules and the
+- **Temanahuiani** is the engine: the reusable `engine` module and the
   bash build.
 - **Age of Aliens** is the demo game built on it: the aliens have landed,
   defend yourself. See the [game design](docs/game-design.md).

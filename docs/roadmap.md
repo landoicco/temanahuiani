@@ -6,9 +6,9 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-29_
 - **Branch:** `feature/engine_modules`: one engine module instead of `commons`, `tools` and `core` (ADR 0011).
-- **Done:** the engine builds as one module from `src/engine`, tests in `test/engine`, package names unchanged; docs updated; regrouping the packages deferred (D-022).
+- **Done:** engine merged into one module, `src/engine` and `test/engine` (ADR 0011); regrouping its packages deferred (D-022); played with `bplay`.
 - **In progress / uncommitted:** none.
-- **Next:** play it (`bplay`), then merge the PR; after merge, add it to Done.
+- **Next:** merge the PR; after merge, add it to Done.
 - **Open questions:** none.
 
 ## Next

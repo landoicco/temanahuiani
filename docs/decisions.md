@@ -36,7 +36,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Revisit when:** doing the grid work and PR #7, which rewrite tiles and managers anyway.
 
 ### D-006 · 2026-12-19 · Merge the engine modules
-- **Status:** Superseded by ADR 0011
+- **Status:** Superseded by [ADR 0011](adr/0011-one-engine-module.md)
 - **Context:** the engine is three modules (`commons`, `tools`, `core`, ~1,900 lines), but nothing uses one without the others, `tools` depends on `commons`, and `commons.misc` and `tools.helpers` overlap.
 - **Decision:** a single `dev.licaza.temanahuiani.engine` module with internal packages; if taken, it gets an ADR.
 - **Why:** simpler to build and to navigate.
