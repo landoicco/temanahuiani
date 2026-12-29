@@ -8,13 +8,4 @@ public class Constants {
         public static final int RIGHT = 2;
         public static final int DOWN = 3;
     }
-
-    /** Tile ids; only ROAD is walkable (D-005). */
-    public static final class Tiles {
-        public static final int ROAD_TILE = 2;
-
-        public static final int WATER = 0;
-        public static final int GRASS = 1;
-        public static final int ROAD = 2;
-    }
 }

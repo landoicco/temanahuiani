@@ -11,7 +11,7 @@
 
 The engine modules know nothing about the demo. The demo extends engine
 classes (`Game` and the abstract managers) and fills in the game-specific
-parts. Some game rules still live in the engine; see D-005 in the
+parts. The engine still writes out the game's waves; see D-019 in the
 [decisions](decisions.md).
 
 ## Game loop
@@ -57,7 +57,7 @@ exposing `update()`, `draw(Graphics)` and `reset()`:
 
 | Manager             | Owns                                                 |
 | ------------------- | ---------------------------------------------------- |
-| `TileManager`       | Tile definitions and the level's tile ids (abstract) |
+| `TileManager`       | Ground tile definitions, by id (abstract)            |
 | `EnemyManager`      | Enemies on the map, spawning and rewards (abstract)  |
 | `TowerManager`      | Placed towers, upgrades and targeting (abstract)     |
 | `ProjectileManager` | Projectiles, hits and explosions (abstract)          |
@@ -70,7 +70,7 @@ The demo implements the abstract managers as nested classes of
 `ageofaliens.configs.Managers` with the same names (`Managers.TileManager`,
 `Managers.EnemyManager`...). They load the game's sprites and give the engine
 what is game-specific: tower stats, projectile behavior, each enemy's sprite
-by direction, and the tiles.
+by direction, the ground tiles and the road pieces.
 
 ## Demo configs
 
@@ -88,8 +88,10 @@ by direction, and the tiles.
 ## Levels
 
 Levels are plain text files in the working directory (the repo root when run
-through `init.sh`). `default_level.txt` starts with its columns and rows,
-then holds the tile ids row by row, then the start and end path points
-([ADR 0009](adr/0009-configurable-grid-and-scaled-logical-resolution.md)). It
-is created on first run if missing, at the `Grid` size the game sets, and
-saved from the `Editing` scene.
+through `init.sh`). `default_level.txt` starts with its format
+version (`2`), columns and rows, then holds the ground ids row by row, the
+road layer (`0` or `1`) row by row, and the start and end path points
+([ADR 0010](adr/0010-levels-in-two-layers.md)). The game draws the ground,
+then the road with pieces picked from their neighbors (`RoadPieces`), and
+aliens walk only on road cells. The file is created on first run if missing,
+at the `Grid` size the game sets, and saved from the `Editing` scene.

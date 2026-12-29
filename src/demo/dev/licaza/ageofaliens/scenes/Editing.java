@@ -16,7 +16,9 @@ import java.util.ArrayList;
 
 public class Editing extends GameScene implements SceneMethods {
 
-    private int[][] lvl;
+    // Ids of the toolbar's tools that aren't ground tiles
+    public static final int START_TOOL = -1, END_TOOL = -2, ROAD_TOOL = -3;
+    private int[][] lvl, roads;
     private int mouseX, mouseY;
     private int lastTileX, lastTileY, lastTileId;
     private boolean drawSelected;
@@ -48,7 +50,7 @@ public class Editing extends GameScene implements SceneMethods {
         if (y >= GRID.height()) {
             toolBar.mouseClicked(x, y);
         } else {
-            changeTile(mouseX, mouseY);
+            changeTile(mouseX, mouseY, true);
         }
     }
 
@@ -85,13 +87,13 @@ public class Editing extends GameScene implements SceneMethods {
     @Override
     public void mouseDragged(int x, int y) {
         if (y < GRID.height()) {
-            changeTile(x, y);
+            changeTile(x, y, false);
         }
     }
 
     public void saveLevel() {
-        LoadSave.SaveLevel("default_level", lvl, start, end);
-        game.getPlaying().setLevel(lvl);
+        LoadSave.SaveLevel("default_level", lvl, roads, start, end);
+        game.getPlaying().setLevel(lvl, roads);
     }
 
     public void setSelectedTile(Tile tile) {
@@ -102,12 +104,14 @@ public class Editing extends GameScene implements SceneMethods {
     private void loadLevel() {
         String lvlName = "default_level";
         lvl = LoadSave.GetLevelData(lvlName);
+        roads = LoadSave.GetLevelRoads(lvlName);
         ArrayList<PathPoint> points = LoadSave.GetLevelPathPoints(lvlName);
         start = points.get(0);
         end = points.get(1);
     }
 
-    private void changeTile(int x, int y) {
+    // A click with the road tool adds or removes road; dragging only adds it
+    private void changeTile(int x, int y, boolean clicked) {
         if (selectedTile == null) {
             return;
         }
@@ -126,10 +130,16 @@ public class Editing extends GameScene implements SceneMethods {
 
             lvl[tileY][tileX] = selectedTile.getId();
 
+        } else if (selectedTile.getId() == ROAD_TOOL) {
+            if (clicked) {
+                roads[tileY][tileX] = 1 - roads[tileY][tileX];
+            } else {
+                roads[tileY][tileX] = 1;
+            }
         } else {
-            int id = lvl[tileY][tileX];
-            if (game.getTileManager().getTile(id).getTileType() == Tiles.ROAD) {
-                if (selectedTile.getId() == -1) {
+            // The landing point and the flag go on the road
+            if (roads[tileY][tileX] != 0) {
+                if (selectedTile.getId() == START_TOOL) {
                     start = new PathPoint(tileX, tileY);
                 } else {
                     end = new PathPoint(tileX, tileY);
@@ -153,6 +163,7 @@ public class Editing extends GameScene implements SceneMethods {
                 }
             }
         }
+        game.getTileManager().drawRoads(g, roads, start, end);
     }
 
     private void drawSelectedTile(Graphics g) {

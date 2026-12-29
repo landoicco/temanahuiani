@@ -29,23 +29,28 @@ public class LoadSave {
         return img;
     }
 
-    // Level files hold one integer per line: columns, rows, the tile ids row
-    // by row, then the start and end points (ADR 0009)
-    private static final int HEADER_SIZE = 2;
+    // Level files hold one integer per line: the format version, columns, rows,
+    // the ground ids row by row, the road layer (0 or 1) row by row, then the
+    // start and end points (ADR 0010)
+    private static final int FORMAT_VERSION = 2;
+    private static final int HEADER_SIZE = 3;
     private static final int PATH_POINTS_SIZE = 4;
 
-    public static void SaveLevel(String name, int[][] idArray, PathPoint start, PathPoint end) {
+    public static void SaveLevel(
+            String name, int[][] idArray, int[][] roadArray, PathPoint start, PathPoint end) {
         File levelFile = new File(name + ".txt");
 
         if (levelFile.exists()) {
-            WriteToFile(levelFile, idArray, start, end);
+            WriteToFile(levelFile, idArray, roadArray, start, end);
         } else {
             System.out.println("File: " + name + ".txt does not exist!");
             return;
         }
     }
 
-    /** Creates the level with the given tiles, rows first, unless it already exists. */
+    /**
+     * Creates the level with the given ground, rows first, and no road, unless it already exists.
+     */
     public static void CreateLevel(String name, int[][] idArray) {
         File newLevel = new File(name + ".txt");
 
@@ -59,7 +64,8 @@ public class LoadSave {
             e.printStackTrace();
         }
 
-        WriteToFile(newLevel, idArray, new PathPoint(0, 0), new PathPoint(0, 0));
+        int[][] noRoad = new int[idArray.length][idArray[0].length];
+        WriteToFile(newLevel, idArray, noRoad, new PathPoint(0, 0), new PathPoint(0, 0));
     }
 
     public static int[][] GetLevelData(String name) {
@@ -70,13 +76,18 @@ public class LoadSave {
         }
 
         ArrayList<Integer> list = ReadLevelFile(lvlFile);
-        int columns = list.get(0);
-        int rows = list.get(1);
+        return GetLayer(list, 0);
+    }
 
-        return ArrayListTo2Dint(
-                new ArrayList<>(list.subList(HEADER_SIZE, HEADER_SIZE + columns * rows)),
-                rows,
-                columns);
+    /** The level's road layer, rows first: 1 where a cell has road, 0 elsewhere. */
+    public static int[][] GetLevelRoads(String name) {
+        File lvlFile = new File(name + ".txt");
+        if (!lvlFile.exists()) {
+            System.out.println("File: " + name + " does not exists");
+            return null;
+        }
+
+        return GetLayer(ReadLevelFile(lvlFile), 1);
     }
 
     public static ArrayList<PathPoint> GetLevelPathPoints(String name) {
@@ -87,7 +98,7 @@ public class LoadSave {
         }
 
         ArrayList<Integer> list = ReadLevelFile(lvlFile);
-        int i = HEADER_SIZE + list.get(0) * list.get(1);
+        int i = HEADER_SIZE + 2 * list.get(1) * list.get(2);
         ArrayList<PathPoint> points = new ArrayList<>();
         points.add(new PathPoint(list.get(i), list.get(i + 1)));
         points.add(new PathPoint(list.get(i + 2), list.get(i + 3)));
@@ -95,11 +106,16 @@ public class LoadSave {
         return points;
     }
 
-    private static void WriteToFile(File file, int[][] idArray, PathPoint start, PathPoint end) {
+    private static void WriteToFile(
+            File file, int[][] idArray, int[][] roadArray, PathPoint start, PathPoint end) {
         try (PrintWriter pw = new PrintWriter(file)) {
+            pw.println(FORMAT_VERSION);
             pw.println(idArray[0].length);
             pw.println(idArray.length);
             for (int i : TwoDTo1DintArray(idArray)) {
+                pw.println(i);
+            }
+            for (int i : TwoDTo1DintArray(roadArray)) {
                 pw.println(i);
             }
             pw.println(start.xCord());
@@ -124,15 +140,29 @@ public class LoadSave {
         return list;
     }
 
-    // Fails loudly on files in the old format (no size header), which ADR 0009 dropped
+    // The ground (layer 0) or the road (layer 1), rows first
+    private static int[][] GetLayer(ArrayList<Integer> list, int layer) {
+        int columns = list.get(1);
+        int rows = list.get(2);
+        int from = HEADER_SIZE + layer * columns * rows;
+
+        return ArrayListTo2Dint(
+                new ArrayList<>(list.subList(from, from + columns * rows)), rows, columns);
+    }
+
+    // Fails loudly on files in another format, such as ADR 0009's, which had no version
     private static ArrayList<Integer> ReadLevelFile(File file) {
         ArrayList<Integer> list = ReadFromFile(file);
+        if (list.isEmpty() || list.get(0) != FORMAT_VERSION) {
+            throw new IllegalStateException(
+                    "Not a level file in format " + FORMAT_VERSION + ": " + file);
+        }
         boolean valid =
                 list.size() >= HEADER_SIZE
-                        && list.get(0) > 0
                         && list.get(1) > 0
+                        && list.get(2) > 0
                         && list.size()
-                                == HEADER_SIZE + list.get(0) * list.get(1) + PATH_POINTS_SIZE;
+                                == HEADER_SIZE + 2 * list.get(1) * list.get(2) + PATH_POINTS_SIZE;
         if (!valid) {
             throw new IllegalStateException("Not a valid level file: " + file);
         }

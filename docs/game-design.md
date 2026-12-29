@@ -118,12 +118,18 @@ Starting numbers, to be tuned by playing:
 
 A main menu option. The player:
 
-1. Paints terrain and road tiles on the grid.
+1. Paints terrain and road on the grid (the road is a layer of its own; the game picks its pieces).
 2. Places the landing point and the flag.
 3. Saves the level and plays it.
 
 The editor must reject levels whose road doesn't connect the landing point
 to the flag (today `PathFinding` loops forever on them).
+
+Assets **[open]**, to decide when the editor is built (roadmap: map editor): the
+terrains in the palette (decorations such as trees or rocks, and whether they
+block building), the icons and buttons (the Game Icons pack, not imported
+yet, or the Platformer Pack's HUD), and the landing point and flag markers.
+Until then the editor keeps today's terrain buttons and markers.
 
 ## Screens
 

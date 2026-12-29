@@ -10,9 +10,9 @@ import org.junit.jupiter.api.Test;
 
 class PathFindingTest {
 
-    // Tile types
-    private static final int G = 1; // Grass
-    private static final int R = 2; // Road
+    // The road layer
+    private static final int G = 0; // No road, such as grass
+    private static final int R = 1; // Road
 
     // No direction: tiles that aren't part of the road
     private static final int __ = 0;

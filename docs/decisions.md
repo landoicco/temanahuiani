@@ -29,7 +29,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Revisit when:** the new terrain atlas is in `src/res`.
 
 ### D-005 · 2026-12-19 · Generic engine
-- **Status:** Deferred
+- **Status:** Superseded by D-019
 - **Context:** rules of the old game still live in the engine: tower, enemy, projectile and tile ids in `engine.commons.misc.Constants` (duplicated in `ageofaliens.configs.Constants`); `ProjectileManager` fixes which tower fires what, that `BOMB` hits an area, that `CHAINS` slows and that only `ARROW` rotates; `EnemyManager` and `PathFinding` treat `ROAD` (`2`) as the only walkable tile.
 - **Decision:** the game defines tower and projectile specs and walkable tiles; the engine only applies them.
 - **Why:** the engine must be reusable for other games (ADR 0008 keeps game code out of it).
@@ -111,7 +111,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** the game feels the same at any tile size, and numbers read in the units of the map.
 
 ### D-017 · 2026-12-21 · Levels in two layers: ground and road
-- **Status:** Deferred
+- **Status:** Superseded by [ADR 0010](adr/0010-levels-in-two-layers.md)
 - **Context:** roads are the Map Pack's yellow paths over the ground (D-015), and the GDD wants any buildable ground under them, but a level is one layer of tile ids, so each road tile bakes in its ground (grass for now).
 - **Decision:** level files store a ground layer and a road layer; the game draws the ground, then the path, then the aliens. The level format changes from ADR 0009's single layer, so it needs a new record.
 - **Why:** not in the grid work, which is big enough; it also shapes the tile system (D-004) and the editor's terrain and road painting.
@@ -124,3 +124,17 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Decision:** `walk` for right and down, `walk` mirrored for left, and `climb` for up. Sprites are drawn at 0.4 scale, standing on their tile.
 - **Why:** of the sketches compared, it reads best: the slight turn of `walk` makes the mirror look like a side view, and the back shows when they walk away.
 - **Rejected:** `walk` in every direction, which never shows where they go; `walk` mirrored without `climb`, which faces the viewer while walking away.
+
+### D-019 · 2026-12-28 · Generic engine: the waves remain
+- **Status:** Deferred
+- **Context:** of D-005's game rules in the engine, tower and projectile specs moved to the game with the Kenney move (D-014) and walkable tiles became the road layer (ADR 0010); only the waves remain, written out in the engine's `WaveManager.createWaves`.
+- **Decision:** the game defines its waves; the engine only spawns them.
+- **Why:** the engine must be reusable for other games (ADR 0008).
+- **Revisit when:** levels carry their own waves (roadmap: built-in levels), or earlier if a second game needs other waves.
+
+### D-020 · 2026-12-28 · Name roadmap items instead of numbering them
+- **Status:** Accepted
+- **Context:** docs, decisions, an ADR and code comments cite roadmap items as "Next N", but the numbers shift on every merge and reorder, so citations go stale, including in accepted ADRs and old entries that can't be edited (ADR 0010 and D-014 already point at the wrong items).
+- **Decision:** cite a roadmap item by a short name from its line (e.g. "roadmap: map editor"), never by its number. Numbers in the roadmap's own "Now" may stay, as the handoff rewrites them.
+- **Why:** a name survives reorders and merges; a number doesn't.
+- **Rejected:** stable ids on each item (`N-012`), one more scheme to keep; renumbering citations on every merge, which can't reach accepted ADRs or old entries.
