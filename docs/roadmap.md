@@ -5,39 +5,38 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-28_
-- **Branch:** `feature/kenney_grid`: PR C, the last of the grid work (Next 1; A #23 and B #24 merged): the game at 64 px, 20×10, 1280×768, on the Kenney sheets.
-- **Done:** all of it: decisions D-013 to D-016 and D-018; map, UI, towers, projectiles and aliens from the Kenney sheets with the GDD's numbers; the engine asks the game for tower stats, projectile behavior and each alien's sprite, and no longer slows enemies; the old sprite atlases removed (the old sounds stay until Next 15); played and docs reviewed. D-017 defers levels in two layers (Next 2).
+- **Branch:** none; `master` has the grid work (#23, #24, #25).
+- **Done:** the game at 64 px on 20×10, 1280×768, on the Kenney sheets, with the GDD's towers and aliens (#25).
 - **In progress / uncommitted:** nothing.
-- **Next:** open and merge PR C, then move Next 1 to Done with its number; then Next 2 (levels in two layers, D-017).
+- **Next:** Next 1, levels in two layers (D-017), on its own branch and PR; its new level format needs an ADR.
 - **Open questions:** none.
 
 ## Next
-1. Engine: the game at 64 px on 20×10, 1280×768 (ADR 0009; the configurable grid and the scaling are done), moving the game to the Kenney sheets and removing the old sprite assets (D-001); the old sounds stay until Next 15.
-2. Engine: levels in two layers, ground and road, so any ground lies under the yellow paths (D-017).
-3. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
-4. Engine: make it generic: the game defines which tiles are walkable (D-005).
-5. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
-6. v0.1.0: the aliens' `hit` pose when they take damage.
-7. v0.1.0: towers with a base and a turret that rotates towards its target.
-8. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
-9. v0.1.0: first release.
-10. Full game: the five aliens and the three towers with upgrades (D-007).
-11. Full game: economy and lives (coins, selling towers, the flag as lives).
-12. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
-13. Full game: built-in levels and the level select screen.
-14. Full game: screens (main menu, win, game over, credits for every asset pack).
-15. Full game: sounds and music.
-16. Full game: tune the numbers by playing.
-17. Release v1.0.0.
+1. Engine: levels in two layers, ground and road, so any ground lies under the yellow paths (D-017).
+2. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
+3. Engine: make it generic: the game defines which tiles are walkable (D-005).
+4. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
+5. v0.1.0: the aliens' `hit` pose when they take damage.
+6. v0.1.0: towers with a base and a turret that rotates towards its target.
+7. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
+8. v0.1.0: first release.
+9. Full game: the five aliens and the three towers with upgrades (D-007).
+10. Full game: economy and lives (coins, selling towers, the flag as lives).
+11. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
+12. Full game: built-in levels and the level select screen.
+13. Full game: screens (main menu, win, game over, credits for every asset pack).
+14. Full game: sounds and music.
+15. Full game: tune the numbers by playing.
+16. Release v1.0.0.
 
 ## Loose ends
-- `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on the grid work (ADR 0009).
+- `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on a code PR, or on the editor rejecting such roads (Next 11).
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
 - `TowerManager` has an empty `else`; waits on a code PR.
 - `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
 - `LICENSES.txt` and the credits don't match the sounds in `src/res` (five `.wav` files under other names, and a `Menu1.mp3` with no entry); waits on finding their sources (D-001).
-- D-005's context names tower and projectile ids the engine no longer has; only the walkable tiles remain (Next 4); waits on Next 4.
+- D-005's context names tower and projectile ids the engine no longer has; only the walkable tiles remain (Next 3); waits on Next 4.
 
 ## On the radar
 - Ice cannon, with effects drawn in code as simple particles (GDD **[open]**).
@@ -47,6 +46,7 @@ _Updated 2026-12-28_
 - Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
 
 ## Done
+- #25 Game at 64 px on 20×10, 1280×768, on the Kenney sheets, with the GDD's towers and aliens (D-013 to D-018, grid work C).
 - #24 Logical resolution scaled to a resizable window, no pixel literals in scenes (ADR 0009, grid work B).
 - #23 Grid size as engine config and level files that store their size (ADR 0009, grid work A).
 - #22 Kenney sheets and fonts imported and credited, with named sprite cells (D-012).

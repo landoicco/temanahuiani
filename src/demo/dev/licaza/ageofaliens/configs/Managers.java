@@ -82,7 +82,7 @@ public final class Managers {
         }
 
         // A base with a turret on top, indexed by tower type; the turret will
-        // turn on its own later (roadmap Next 7)
+        // turn on its own later (roadmap Next 6)
         @Override
         protected void loadTowerImages() {
             SpriteSheet sheet = SheetCells.TowerDefense.load();
