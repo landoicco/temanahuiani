@@ -5,16 +5,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-28_
-- **Branch:** `feature/kenney_grid`: PR C, the last of the grid work (Next 1; A #23 and B #24 merged): the game at 64 px, 20×10, 1280×768, on the Kenney sheets. Commits of up to 10 files, in this order:
-  1. Decisions D-013 (names), D-014 (towers and aliens), D-015 (roads), D-016 (units in tiles).
-  2. Grid and terrain: 64 px, 20×10, terrain from the Tower Defense sheet, water and roads from the Map Pack (D-015), a new default level.
-  3. UI: `UIPositions` and a 128 px action bar for 1280×768.
-  4. Towers and projectiles from the Kenney sheet, renamed, with the GDD's starting numbers; the engine's `TowerManager` asks the game for each tower's stats instead of fixing them for all (D-014, D-016).
-  5. Aliens from the Kenney sheet, renamed, posed by direction (D-018), speeds in tiles (D-014, D-016).
-  6. The old sprite atlases and their `LICENSES.txt` entry removed; the old sounds stay until new ones (Next 15).
-- **Done:** steps 1 to 6: map, UI, towers, projectiles and aliens from the Kenney sheets with the GDD's numbers; the engine asks the game for tower stats, projectile behavior and each alien's sprite (D-018), and no longer slows enemies; `ScaledScreen` scales the whole frame at once; D-017 defers levels in two layers (Next 2). Docs reviewed.
+- **Branch:** `feature/kenney_grid`: PR C, the last of the grid work (Next 1; A #23 and B #24 merged): the game at 64 px, 20×10, 1280×768, on the Kenney sheets.
+- **Done:** all of it: decisions D-013 to D-016 and D-018; map, UI, towers, projectiles and aliens from the Kenney sheets with the GDD's numbers; the engine asks the game for tower stats, projectile behavior and each alien's sprite, and no longer slows enemies; the old sprite atlases removed (the old sounds stay until Next 15); played and docs reviewed. D-017 defers levels in two layers (Next 2).
 - **In progress / uncommitted:** nothing.
-- **Next:** `/handoff`, then merge PR C.
+- **Next:** open and merge PR C, then move Next 1 to Done with its number; then Next 2 (levels in two layers, D-017).
 - **Open questions:** none.
 
 ## Next
