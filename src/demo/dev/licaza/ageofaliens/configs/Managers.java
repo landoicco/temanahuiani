@@ -82,19 +82,21 @@ public final class Managers {
             super(enemiesSupplier, shootEnemyConsumer);
         }
 
-        // A base with a turret on top, indexed by tower type; the turret will
-        // turn on its own later (roadmap: rotating turrets)
+        // The pack's turrets already point up
         @Override
         protected void loadTowerImages() {
             SpriteSheet sheet = SheetCells.TowerDefense.load();
             List<Cell> bases = SheetCells.TowerDefense.TOWER_BASES;
+            baseImgs = new BufferedImage[3];
+            turretImgs = new BufferedImage[3];
             towerImgs = new BufferedImage[3];
-            towerImgs[Towers.CANNON] =
-                    tower(sheet, bases.get(0), SheetCells.TowerDefense.TURRET_CANNON);
-            towerImgs[Towers.MACHINE_GUN] =
-                    tower(sheet, bases.get(1), SheetCells.TowerDefense.TURRET_TWIN_GUN);
-            towerImgs[Towers.ROCKET_LAUNCHER] =
-                    tower(sheet, bases.get(2), SheetCells.TowerDefense.TURRET_ONE_ROCKET);
+            load(sheet, Towers.CANNON, bases.get(0), SheetCells.TowerDefense.TURRET_CANNON);
+            load(sheet, Towers.MACHINE_GUN, bases.get(1), SheetCells.TowerDefense.TURRET_TWIN_GUN);
+            load(
+                    sheet,
+                    Towers.ROCKET_LAUNCHER,
+                    bases.get(2),
+                    SheetCells.TowerDefense.TURRET_ONE_ROCKET);
         }
 
         @Override
@@ -109,9 +111,12 @@ public final class Managers {
                     Constants.SecondsToUpdates(Towers.GetCooldownInSeconds(towerType)));
         }
 
-        private static BufferedImage tower(SpriteSheet sheet, Cell base, Cell turret) {
-            return ImageFix.BuildImage(
-                    new BufferedImage[] {sprite(sheet, base), sprite(sheet, turret)});
+        private void load(SpriteSheet sheet, int towerType, Cell base, Cell turret) {
+            baseImgs[towerType] = sprite(sheet, base);
+            turretImgs[towerType] = sprite(sheet, turret);
+            towerImgs[towerType] =
+                    ImageFix.BuildImage(
+                            new BufferedImage[] {baseImgs[towerType], turretImgs[towerType]});
         }
     }
 

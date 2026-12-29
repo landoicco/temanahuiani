@@ -178,3 +178,11 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** no license questions (the original tutorial sprites were dropped by D-001), and a second game proves the engine is generic: it needs the waves out of the engine (D-019).
 - **Rejected:** reusing the original tutorial sprites: unclear license.
 - **Revisit when:** after v0.1.0, or when the engine is made generic (D-019).
+
+### D-026 · 2026-12-29 · Turrets snap to their target
+- **Status:** Accepted
+- **Context:** v0.1.0 needs towers whose turret rotates towards its target (GDD, D-024); a turret could snap to its target or turn at a set speed.
+- **Decision:** every update, the turret faces the first live enemy in range, between shots too, and keeps its last angle when none is left. The engine keeps the angle on `Tower` and draws the base and the turret apart; the game gives both images, turrets pointing up.
+- **Why:** simple, and it leaves the balance untouched: towers fire as soon as their cooldown is over, as before.
+- **Rejected:** a turn speed, where a tower fires only once it faces its target: one more number per tower to tune.
+- **Revisit when:** building the towers with upgrades (D-007).

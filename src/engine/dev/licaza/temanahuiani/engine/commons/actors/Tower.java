@@ -4,6 +4,8 @@ public class Tower {
 
     private int x, y, id, towerType, cdTick, damage, tier;
     private float range, cooldown;
+    // Degrees clockwise from up, for the turret; kept when the target is gone
+    private float rotation;
 
     public Tower(int x, int y, int id, int towerType, int damage, int range, int cooldown) {
         this.x = x;
@@ -62,6 +64,14 @@ public class Tower {
 
     public float getCooldown() {
         return cooldown;
+    }
+
+    public float getRotation() {
+        return rotation;
+    }
+
+    public void setRotation(float rotation) {
+        this.rotation = rotation;
     }
 
     public boolean isCooldownOver() {

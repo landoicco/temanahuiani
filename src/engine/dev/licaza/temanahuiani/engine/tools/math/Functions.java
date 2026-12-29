@@ -41,4 +41,17 @@ public class Functions {
             return (int) Math.hypot(xDiff, yDiff);
         }
     }
+
+    public static class Angles {
+        /**
+         * Degrees from up, clockwise on screen (y grows down), to turn a sprite drawn pointing up
+         * at (fromX, fromY) towards (toX, toY); in [0, 360).
+         */
+        public static float AngleTowards(float fromX, float fromY, float toX, float toY) {
+            double degrees = Math.toDegrees(Math.atan2(toX - fromX, fromY - toY));
+            float angle = (float) ((degrees + 360) % 360);
+            // Just under 360 in double can round up to 360 in float
+            return angle >= 360 ? 0 : angle;
+        }
+    }
 }

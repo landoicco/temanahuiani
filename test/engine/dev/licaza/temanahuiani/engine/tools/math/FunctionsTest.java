@@ -2,7 +2,9 @@ package dev.licaza.temanahuiani.engine.tools.math;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import dev.licaza.temanahuiani.engine.tools.math.Functions.Angles;
 import dev.licaza.temanahuiani.engine.tools.math.Functions.Matrix;
 import dev.licaza.temanahuiani.engine.tools.math.Functions.Pythagoras;
 
@@ -55,4 +57,29 @@ class FunctionsTest {
         // sqrt(2) = 1.41...
         assertEquals(1, Pythagoras.GetHypotenuseDistance(0, 0, 1, 1));
     }
+
+    @Test
+    void angleTowardsGoesClockwiseFromUp() {
+        assertEquals(0, Angles.AngleTowards(10, 10, 10, 0), DELTA);
+        assertEquals(90, Angles.AngleTowards(10, 10, 20, 10), DELTA);
+        assertEquals(180, Angles.AngleTowards(10, 10, 10, 20), DELTA);
+        assertEquals(270, Angles.AngleTowards(10, 10, 0, 10), DELTA);
+    }
+
+    @Test
+    void angleTowardsDiagonals() {
+        assertEquals(45, Angles.AngleTowards(0, 0, 5, -5), DELTA);
+        assertEquals(135, Angles.AngleTowards(0, 0, 5, 5), DELTA);
+        assertEquals(225, Angles.AngleTowards(0, 0, -5, 5), DELTA);
+        assertEquals(315, Angles.AngleTowards(0, 0, -5, -5), DELTA);
+    }
+
+    @Test
+    void angleTowardsStaysBelow360() {
+        float angle = Angles.AngleTowards(0, 0, -1e-5f, -1000);
+
+        assertTrue(angle >= 0 && angle < 360, "angle was " + angle);
+    }
+
+    private static final float DELTA = 0.001f;
 }
