@@ -1,5 +1,10 @@
 # 🏰 Temanahuiani
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.png">
+  <img alt="Temanahuiani: a tower defense engine in plain Java. Aliens walk a yellow road past towers aiming at them." src="docs/images/banner-light.png" width="100%">
+</picture>
+
 ![Java](https://img.shields.io/badge/Java-vanilla-ED8B00?logo=openjdk&logoColor=white)
 ![Nix](https://img.shields.io/badge/Nix-flake-5277C3?logo=nixos&logoColor=white)
 ![Bash](https://img.shields.io/badge/build-bash-4EAA25?logo=gnubash&logoColor=white)
@@ -118,3 +123,5 @@ are, in the [ADRs](docs/adr/README.md) and [decisions](docs/decisions.md).
   [Kaarin Gaming](https://www.youtube.com/watch?v=kclnyiXmY7Q&list=PL4rzdwizLaxb0-TajNIp5DOoT_PAxhx0T).
 - Sprites, sounds and fonts belong to their authors, listed in
   [`src/res/LICENSES.txt`](src/res/LICENSES.txt).
+- The README banner uses Kenney's CC0 sprites and the
+  [Inter](https://rsms.me/inter/) typeface (OFL).
