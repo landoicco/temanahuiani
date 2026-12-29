@@ -61,6 +61,10 @@ public class Enemy {
     }
 
     public void hurt(int damage) {
+        // Dead enemies already paid their reward and showed their last blow
+        if (!alive) {
+            return;
+        }
         this.health -= damage;
         updatesSinceHurt = 0;
         if (health <= 0) {

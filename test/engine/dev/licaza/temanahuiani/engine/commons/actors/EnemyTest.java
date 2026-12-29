@@ -31,6 +31,17 @@ class EnemyTest {
     }
 
     @Test
+    void deadEnemiesTakeNoMoreDamage() {
+        int[] rewards = {0};
+        Enemy e = new Enemy(0, 0, 64, 0, 0, 10, 1, type -> rewards[0]++);
+        e.hurt(10);
+        e.countUpdateSinceHurt();
+        e.hurt(10);
+        assertEquals(1, rewards[0]);
+        assertEquals(1, e.getUpdatesSinceHurt());
+    }
+
+    @Test
     void killedWithoutDamageShowsNoHit() {
         Enemy e = enemy();
         e.hurt(10);

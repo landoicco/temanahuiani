@@ -144,6 +144,7 @@ public abstract class EnemyManager {
         if (isTilesTheSame(newTile, end)) {
             e.kill();
             removeOneLiveCallback.run();
+            return;
         }
         if (!isTilesTheSame(currentTile, newTile)) {
             int newDirection = roadDirectionArray[newTile.yCord()][newTile.xCord()];

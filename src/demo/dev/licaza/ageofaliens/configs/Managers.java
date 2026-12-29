@@ -186,25 +186,32 @@ public final class Managers {
             SpriteSheet sheet = SheetCells.Alien.load();
             for (int type : Enemies.ALL) {
                 SheetCells.Alien alien = Enemies.GetAlien(type);
-                // Cut together, so the health bar stays put when the hit pose flashes
-                List<Cell> walkAndHit = new ArrayList<>(alien.walk);
-                walkAndHit.add(alien.hit);
-                BufferedImage[] cut = alienFrames(sheet, walkAndHit);
-                BufferedImage[] walk = Arrays.copyOf(cut, alien.walk.size());
-                BufferedImage hit = cut[cut.length - 1];
+                // hit is cut with each pose it replaces, so the health bar stays put
+                BufferedImage[] walk = alienFramesWithHit(sheet, alien.walk, alien.hit);
+                BufferedImage[] back = alienFramesWithHit(sheet, alien.back, alien.hit);
+                BufferedImage hit = walk[walk.length - 1];
+                walk = Arrays.copyOf(walk, walk.length - 1);
                 BufferedImage[] mirrored = new BufferedImage[walk.length];
                 for (int i = 0; i < walk.length; i++) mirrored[i] = mirror(walk[i]);
 
                 sprites[type][Directions.RIGHT] = walk;
                 sprites[type][Directions.DOWN] = walk;
                 sprites[type][Directions.LEFT] = mirrored;
-                sprites[type][Directions.UP] = alienFrames(sheet, alien.back);
+                sprites[type][Directions.UP] = Arrays.copyOf(back, back.length - 1);
 
                 hitSprites[type][Directions.RIGHT] = hit;
                 hitSprites[type][Directions.DOWN] = hit;
-                hitSprites[type][Directions.UP] = hit;
+                hitSprites[type][Directions.UP] = back[back.length - 1];
                 hitSprites[type][Directions.LEFT] = mirror(hit);
             }
+        }
+
+        // The frames of a pose, then hit, cut together
+        private static BufferedImage[] alienFramesWithHit(
+                SpriteSheet sheet, List<Cell> pose, Cell hit) {
+            List<Cell> cells = new ArrayList<>(pose);
+            cells.add(hit);
+            return alienFrames(sheet, cells);
         }
 
         // Cut the empty rows above the tallest frame, so the health bar sits just
