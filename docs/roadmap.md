@@ -4,30 +4,29 @@ The way to **Age of Aliens** on the **Temanahuiani** engine. Details live in
 the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
-_Updated 2026-12-28_
-- **Branch:** `feature/two_layer_levels`: Next 1, levels in two layers (ADR 0010).
-- **Done:** ADR 0010 (supersedes D-017): format 2 level files with a road layer, path finding on it, road pieces picked from neighbors, one Road button in the editor. D-019 supersedes D-005 (only the waves remain in the engine); D-020 cites roadmap items by name.
-- **In progress / uncommitted:** nothing.
-- **Next:** open and merge the PR, then move Next 1 to Done with its number; then Next 2 (D-004), on the road layer.
+_Updated 2026-12-29_
+- **Branch:** none; #27 (levels in two layers, ADR 0010) is merged.
+- **Done:** ground and road layers in level files, path finding on the road layer, road pieces picked from neighbors, one Road button in the editor.
+- **In progress / uncommitted:** this roadmap update.
+- **Next:** Next 1, resume PR #7, the tile system (D-004), on the road layer.
 - **Open questions:** none.
 
 ## Next
-1. Engine: levels in two layers, ground and road, so any ground lies under the yellow paths (ADR 0010).
-2. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
-3. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
-4. v0.1.0: the aliens' `hit` pose when they take damage.
-5. v0.1.0: towers with a base and a turret that rotates towards its target.
-6. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
-7. v0.1.0: first release.
-8. Full game: the five aliens and the three towers with upgrades (D-007).
-9. Full game: economy and lives (coins, selling towers, the flag as lives).
-10. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
-11. Full game: built-in levels and the level select screen.
-12. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
-13. Full game: screens (main menu, win, game over, credits for every asset pack).
-14. Full game: sounds and music.
-15. Full game: tune the numbers by playing.
-16. Release v1.0.0.
+1. Engine: resume PR #7, the new tile system, on the new terrain (D-004).
+2. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
+3. v0.1.0: the aliens' `hit` pose when they take damage.
+4. v0.1.0: towers with a base and a turret that rotates towards its target.
+5. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
+6. v0.1.0: first release.
+7. Full game: the five aliens and the three towers with upgrades (D-007).
+8. Full game: economy and lives (coins, selling towers, the flag as lives).
+9. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
+10. Full game: built-in levels and the level select screen.
+11. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
+12. Full game: screens (main menu, win, game over, credits for every asset pack).
+13. Full game: sounds and music.
+14. Full game: tune the numbers by playing.
+15. Release v1.0.0.
 
 ## Loose ends
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on a code PR, or on the editor rejecting such roads (roadmap: map editor).
@@ -46,6 +45,7 @@ _Updated 2026-12-28_
 - Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
 
 ## Done
+- #27 Levels in two layers, ground and road, so any ground lies under the yellow paths (ADR 0010, D-019, D-020).
 - #25 Game at 64 px on 20×10, 1280×768, on the Kenney sheets, with the GDD's towers and aliens (D-013 to D-018, grid work C).
 - #24 Logical resolution scaled to a resizable window, no pixel literals in scenes (ADR 0009, grid work B).
 - #23 Grid size as engine config and level files that store their size (ADR 0009, grid work A).
