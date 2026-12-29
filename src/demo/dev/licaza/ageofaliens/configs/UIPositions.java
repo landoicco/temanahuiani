@@ -225,6 +225,28 @@ public final class UIPositions {
         }
     }
 
+    public static final class RoundEnd {
+        private static final int TITLE_Y = 300;
+        private static final int OVERLAY_ALPHA = 170;
+
+        // Buttons, centered
+        private static final int FIRST_BTN_Y = 360;
+        private static final int BTN_WIDTH = 160, BTN_HEIGHT = 50;
+        private static final int BTNS_Y_PADDING = 20;
+
+        public static final int GetValue(String s) {
+            return switch (s) {
+                case "TITLE_Y" -> TITLE_Y;
+                case "OVERLAY_ALPHA" -> OVERLAY_ALPHA;
+                case "FIRST_BTN_Y" -> FIRST_BTN_Y;
+                case "BTN_WIDTH" -> BTN_WIDTH;
+                case "BTN_HEIGHT" -> BTN_HEIGHT;
+                case "BTNS_PADDING" -> BTNS_Y_PADDING;
+                default -> throw new IllegalArgumentException("Value not defined!");
+            };
+        }
+    }
+
     public static final class Credits {
         private static final int TEXT_Y_OFFSET = 20;
 

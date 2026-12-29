@@ -5,6 +5,7 @@ import static dev.licaza.ageofaliens.configs.Constants.GRID;
 import static dev.licaza.ageofaliens.configs.Constants.LOGICAL_WIDTH;
 import static dev.licaza.ageofaliens.configs.Managers.*;
 import static dev.licaza.ageofaliens.configs.MediaSource.*;
+import static dev.licaza.ageofaliens.main.GameStates.*;
 
 import dev.licaza.ageofaliens.configs.Constants.*;
 import dev.licaza.ageofaliens.main.Game;
@@ -101,6 +102,11 @@ public class Playing extends GameScene implements SceneMethods {
         enemyManager.update();
         towerManager.update();
         projectileManager.update();
+
+        // Losing the last life wins over clearing the last wave in the same update
+        if (actionBar.getLives() > 0 && isRoundCleared()) {
+            endRound(true);
+        }
     }
 
     public void shootEnemy(Tower t, Enemy e) {
@@ -142,16 +148,27 @@ public class Playing extends GameScene implements SceneMethods {
     @Override
     public void render(Graphics g) {
         BG_MUSIC.loop(Clip.LOOP_CONTINUOUSLY);
+        drawFrame(g);
+
+        drawSelectedTower(g);
+        drawHighlight(g);
+        drawWaveInfos(g);
+    }
+
+    /** The level as it stands, without music or the mouse's highlights: RoundEnd draws over it. */
+    public void drawFrame(Graphics g) {
         drawLevel(g);
 
         actionBar.draw(g);
         enemyManager.draw(g);
         towerManager.draw(g);
         projectileManager.draw(g);
+    }
 
-        drawSelectedTower(g);
-        drawHighlight(g);
-        drawWaveInfos(g);
+    /** Shows the end of the round; Replay or Menu on that screen resets everything. */
+    public void endRound(boolean won) {
+        game.getRoundEnd().setWon(won);
+        setGameState(ROUND_END);
     }
 
     @Override
@@ -271,6 +288,11 @@ public class Playing extends GameScene implements SceneMethods {
         for (Enemy e : enemyManager.getEnemies()) if (e.isAlive()) return false;
 
         return true;
+    }
+
+    // The last alien's killing blow has finished showing
+    private boolean isRoundCleared() {
+        return waveManager.isLastEnemySpawned() && !enemyManager.hasEnemiesOnMap();
     }
 
     private boolean isThereMoreWaves() {

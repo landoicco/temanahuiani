@@ -229,8 +229,7 @@ public final class ActionBar extends Bar {
 
     public void removeOneLive() {
         lives--;
-        // Game over...
-        if (lives <= 0) setGameState(GAME_OVER);
+        if (lives <= 0) playing.endRound(false);
     }
 
     public int getLives() {

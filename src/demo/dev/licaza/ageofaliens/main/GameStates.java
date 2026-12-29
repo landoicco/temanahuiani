@@ -9,7 +9,7 @@ public enum GameStates {
     MENU,
     CREDITS,
     EDIT,
-    GAME_OVER;
+    ROUND_END;
 
     private static final Clip menuClip = Sounds.GetAudioClip("MENU");
     private static final Clip playClip = Sounds.GetAudioClip("PLAY");
@@ -26,6 +26,11 @@ public enum GameStates {
         if (state == PLAYING) {
             menuClip.stop();
             playClip.start();
+        }
+        // Rewound so the next round starts its music from the beginning
+        if (state == ROUND_END) {
+            playClip.stop();
+            playClip.setFramePosition(0);
         }
 
         gameState = state;
