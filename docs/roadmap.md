@@ -4,18 +4,18 @@ The way to **Age of Aliens** on the **Temanahuiani** engine. Details live in
 the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
-_Updated 2026-12-21_
+_Updated 2026-12-28_
 - **Branch:** `feature/kenney_grid`: PR C, the last of the grid work (Next 1; A #23 and B #24 merged): the game at 64 px, 20×10, 1280×768, on the Kenney sheets. Commits of up to 10 files, in this order:
   1. Decisions D-013 (names), D-014 (towers and aliens), D-015 (roads), D-016 (units in tiles).
   2. Grid and terrain: 64 px, 20×10, terrain from the Tower Defense sheet, water and roads from the Map Pack (D-015), a new default level.
   3. UI: `UIPositions` and a 128 px action bar for 1280×768.
   4. Towers and projectiles from the Kenney sheet, renamed, with the GDD's starting numbers; the engine's `TowerManager` asks the game for each tower's stats instead of fixing them for all (D-014, D-016).
-  5. Aliens from the Kenney sheet, renamed, front-facing `walk`, speeds in tiles (D-014, D-016).
+  5. Aliens from the Kenney sheet, renamed, posed by direction (D-018), speeds in tiles (D-014, D-016).
   6. The old assets and their `LICENSES.txt` block removed.
 - **Done:** steps 1 to 4; D-015 rewritten, as the Tower Defense sheet has no one-tile roads. `ScaledScreen` scales the whole frame at once, as scaling each sprite left gaps between tiles. The GDD has the starting numbers; D-017 defers levels in two layers (Next 2). Towers fire with their own numbers: the engine asks the game for tower stats and projectile behavior, and no longer slows enemies. Until step 5, enemies keep their 32 px art and old numbers.
-- **In progress / uncommitted:** step 4.
-- **Next:** step 5.
-- **Open questions:** the aliens have no side view (`walk` faces the viewer, `climb` shows the back), but the GDD wants one for left and right: walk facing the viewer, or another pose?
+- **In progress / uncommitted:** step 5, aliens posed by direction (D-018): `walk` for right and down, mirrored for left, `climb` for up.
+- **Next:** step 5 code (engine asks the game for each alien's sprite; Orc, Bat, Knight and Wolf go), then step 6, which also drops the engine's unused `Enemies` constants.
+- **Open questions:** none.
 
 ## Next
 1. Engine: the game at 64 px on 20×10, 1280×768 (ADR 0009; the configurable grid and the scaling are done), moving the game to the Kenney sheets and removing the old assets and their entries in `src/res/LICENSES.txt` (D-001).

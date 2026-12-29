@@ -49,10 +49,10 @@ Pillars:
 
 ## Aliens (enemies)
 
-Five aliens, one per helmet color. They face the direction they walk: side
-view (flipped for left/right), front when walking down, back when walking up.
-The `hit` pose flashes when they take damage. Side view **[open]**: the pack
-has none (its `walk` faces the viewer), so left/right needs another pose.
+Five aliens, one per helmet color. They face the direction they walk. The
+pack has no side view, so `walk` (turned slightly right) serves for right and
+down, mirrored for left, and `climb` shows the back when walking up (D-018).
+The `hit` pose flashes when they take damage.
 
 | Alien  | Role          | Speed  | Health | Coins |
 | ------ | ------------- | ------ | ------ | ----- |
@@ -148,8 +148,8 @@ All Kenney packs are CC0.
 
 - Sprites are used at their native 64×64 px, so they stay sharp (at 32 px
   details like the aliens' faces get lost).
-- Aliens are drawn larger than a tile (about 130×190 px) and will be scaled
-  down to fit one tile.
+- Aliens are drawn larger than a tile (about 130×190 px) and are scaled to
+  0.4, standing on their tile and a little taller than it (D-018).
 
 ## Screen size
 

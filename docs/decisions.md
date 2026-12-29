@@ -117,3 +117,10 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** not in the grid work, which is big enough; it also shapes the tile system (D-004) and the editor's terrain and road painting.
 - **Rejected:** baking every road piece over every ground (6 × 4 tiles), which crowds the editor.
 - **Revisit when:** the grid work is merged, as its own PR before the tile system.
+
+### D-018 · 2026-12-28 · Alien poses by direction
+- **Status:** Accepted
+- **Context:** the GDD wants aliens to face the way they walk, but the players sheet has no side view: `walk` faces the viewer, turned slightly to the right, and `climb` shows the back.
+- **Decision:** `walk` for right and down, `walk` mirrored for left, and `climb` for up. Sprites are drawn at 0.4 scale, standing on their tile.
+- **Why:** of the sketches compared, it reads best: the slight turn of `walk` makes the mirror look like a side view, and the back shows when they walk away.
+- **Rejected:** `walk` in every direction, which never shows where they go; `walk` mirrored without `climb`, which faces the viewer while walking away.
