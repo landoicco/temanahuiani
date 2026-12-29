@@ -18,19 +18,58 @@ public class Constants {
         public static final int ROAD = 2;
     }
 
+    /**
+     * Aliens and their starting numbers, from the GDD (D-014). Ids are the ones the waves use, from
+     * the enemies they replace.
+     */
     public static class Enemies {
-        public static final int ORC = 0;
-        public static final int BAT = 1;
-        public static final int KNIGHT = 2;
-        public static final int WOLF = 3;
+        public static final int GREEN = 0;
+        public static final int YELLOW = 1;
+        public static final int PINK = 2;
+        public static final int BLUE = 3;
+
+        public static final int[] ALL = {GREEN, YELLOW, PINK, BLUE};
+
+        /** Sprites are scaled down from the sheet to about a tile (D-018). */
+        public static final float SPRITE_SCALE = 0.4f;
+
+        public static final float WALK_FRAME_SECONDS = 0.2f;
 
         public static float GetReward(int enemyType) {
             return switch (enemyType) {
-                case ORC -> 5;
-                case BAT -> 5;
-                case KNIGHT -> 25;
-                case WOLF -> 10;
+                case GREEN, BLUE -> 5;
+                case YELLOW -> 2;
+                case PINK -> 15;
                 default -> 0;
+            };
+        }
+
+        public static int GetHealth(int enemyType) {
+            return switch (enemyType) {
+                case GREEN -> 60;
+                case YELLOW -> 15;
+                case PINK -> 200;
+                case BLUE -> 30;
+                default -> 0;
+            };
+        }
+
+        public static float GetSpeedInTilesPerSecond(int enemyType) {
+            return switch (enemyType) {
+                case GREEN, YELLOW -> 0.94f;
+                case PINK -> 0.56f;
+                case BLUE -> 1.4f;
+                default -> 0;
+            };
+        }
+
+        public static SheetCells.Alien GetAlien(int enemyType) {
+            return switch (enemyType) {
+                case GREEN -> SheetCells.Alien.GREEN;
+                case YELLOW -> SheetCells.Alien.YELLOW;
+                case PINK -> SheetCells.Alien.PINK;
+                case BLUE -> SheetCells.Alien.BLUE;
+                default -> throw new IllegalArgumentException("Unknown enemy: " + enemyType);
             };
         }
     }

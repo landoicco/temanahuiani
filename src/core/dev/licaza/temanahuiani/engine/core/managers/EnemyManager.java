@@ -18,7 +18,6 @@ public abstract class EnemyManager {
 
     private int[][] roadDirectionArray;
     private PathPoint start, end;
-    private int HPbarWidth = 20;
 
     private ArrayList<Enemy> enemies = new ArrayList<>();
 
@@ -27,8 +26,8 @@ public abstract class EnemyManager {
     private final Runnable removeOneLiveCallback;
     private final IntArrayProvider typeArrayCallback;
 
-    protected BufferedImage[] enemyImgs;
-    protected BufferedImage slowEffect;
+    // Updates since the manager started, to animate the enemies
+    private int tick;
 
     public EnemyManager(
             Grid grid,
@@ -40,18 +39,15 @@ public abstract class EnemyManager {
         this.grid = grid;
         this.start = start;
         this.end = end;
-        this.enemyImgs = new BufferedImage[4];
-
         this.rewardPlayerCallback = rewardPlayerCallback;
         this.removeOneLiveCallback = removeOneLiveCallback;
         this.typeArrayCallback = typeArrayCallback;
 
-        loadEffectImages();
-        loadEnemyImages();
         loadRoadDirectionArray();
     }
 
     public void update() {
+        tick++;
         for (Enemy e : enemies) {
             if (e.isAlive()) {
                 updateEnemyMove(e);
@@ -63,8 +59,6 @@ public abstract class EnemyManager {
         for (Enemy e : enemies) {
             if (e.isAlive()) {
                 drawEnemy(e, g);
-                drawHealthBar(e, g);
-                drawEffects(e, g);
             }
         }
     }
@@ -98,18 +92,24 @@ public abstract class EnemyManager {
 
     protected abstract void addEnemy(int enemyType);
 
-    protected abstract void loadEffectImages();
+    /**
+     * The sprite for an enemy walking in a direction (-1 before its first step), at an update count
+     * to animate it. It stands on the enemy's tile and may be taller than it.
+     */
+    protected abstract BufferedImage getEnemySprite(int enemyType, int direction, int tick);
 
-    protected abstract void loadEnemyImages();
-
+    // Centered on its tile and standing on its bottom edge, with the health bar
+    // just above the sprite
     private void drawEnemy(Enemy e, Graphics g) {
-        g.drawImage(enemyImgs[e.getEnemyType()], (int) e.getX(), (int) e.getY(), null);
-    }
+        BufferedImage sprite = getEnemySprite(e.getEnemyType(), e.getLastDirection(), tick);
+        int size = grid.tileSize();
+        int x = (int) e.getX() + (size - sprite.getWidth()) / 2;
+        int y = (int) e.getY() + size - sprite.getHeight();
+        g.drawImage(sprite, x, y, null);
 
-    private void drawEffects(Enemy e, Graphics g) {
-        if (e.isSlowed()) {
-            g.drawImage(slowEffect, (int) e.getX(), (int) e.getY(), null);
-        }
+        int barWidth = (int) (size / 2 * e.getHealthBarFloat());
+        g.setColor(Color.red);
+        g.fillRect((int) e.getX() + (size - barWidth) / 2, y - 6, barWidth, 3);
     }
 
     private void loadRoadDirectionArray() {
@@ -154,18 +154,5 @@ public abstract class EnemyManager {
             case UP -> new PathPoint((int) (e.getX() / size), (int) ((e.getY() + far) / size));
             default -> new PathPoint((int) (e.getX() / size), (int) (e.getY() / size));
         };
-    }
-
-    private void drawHealthBar(Enemy e, Graphics g) {
-        g.setColor(Color.red);
-        g.fillRect(
-                (int) e.getX() + grid.tileSize() / 2 - (getNewBarWidth(e) / 2),
-                (int) e.getY() - 10,
-                getNewBarWidth(e),
-                3);
-    }
-
-    private int getNewBarWidth(Enemy e) {
-        return (int) (HPbarWidth * e.getHealthBarFloat());
     }
 }

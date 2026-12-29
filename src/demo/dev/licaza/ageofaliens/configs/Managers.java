@@ -1,11 +1,9 @@
 package dev.licaza.ageofaliens.configs;
 
-import static dev.licaza.ageofaliens.configs.MediaSource.*;
-
-import dev.licaza.ageofaliens.actors.enemies.*;
 import dev.licaza.ageofaliens.configs.Constants.*;
 import dev.licaza.ageofaliens.configs.SheetCells.Cell;
 import dev.licaza.temanahuiani.engine.commons.actors.*;
+import dev.licaza.temanahuiani.engine.commons.misc.Constants.Directions;
 import dev.licaza.temanahuiani.engine.commons.misc.Grid;
 import dev.licaza.temanahuiani.engine.commons.misc.IntArrayProvider;
 import dev.licaza.temanahuiani.engine.commons.objects.PathPoint;
@@ -13,6 +11,8 @@ import dev.licaza.temanahuiani.engine.commons.objects.Tile;
 import dev.licaza.temanahuiani.engine.tools.helpers.ImageFix;
 import dev.licaza.temanahuiani.engine.tools.helpers.SpriteSheet;
 
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.util.*;
 import java.util.concurrent.*;
@@ -120,10 +120,13 @@ public final class Managers {
 
     public static final class EnemyManager
             extends dev.licaza.temanahuiani.engine.core.managers.EnemyManager {
-        private PathPoint start;
-        private IntConsumer rewardPlayerCallback;
+        private final PathPoint start;
+        private final IntConsumer rewardPlayerCallback;
+        private final int walkFrameUpdates = Constants.SecondsToUpdates(Enemies.WALK_FRAME_SECONDS);
 
-        // "Callbacks"
+        // Indexed by enemy type, direction and frame
+        private final BufferedImage[][][] sprites = new BufferedImage[Enemies.ALL.length][4][];
+
         public EnemyManager(
                 Grid grid,
                 IntConsumer rewardPlayerCallback,
@@ -135,46 +138,91 @@ public final class Managers {
 
             this.rewardPlayerCallback = rewardPlayerCallback;
             this.start = start;
+            loadSprites();
         }
 
         @Override
-        protected void loadEffectImages() {
-            slowEffect =
-                    MediaSource.Sprites.GetSprite("LEGACY").getSubimage(32 * 9, 32 * 2, 32, 32);
-        }
-
-        // We use 4 because we know we only have 4 enemy sprites at this point
-        @Override
-        protected void loadEnemyImages() {
-            BufferedImage atlas = MediaSource.Sprites.GetSprite("ACTORS");
-
-            for (int i = 0; i < 4; i++) {
-                // For position of enemies in spritesheet_actors
-                enemyImgs[i] = atlas.getSubimage((i * 32) + (15 * 32), 10 * 32, 32, 32);
-            }
+        protected BufferedImage getEnemySprite(int enemyType, int direction, int tick) {
+            BufferedImage[] frames =
+                    sprites[enemyType][direction < 0 ? Directions.DOWN : direction];
+            return frames[(tick / walkFrameUpdates) % frames.length];
         }
 
         @Override
         public void addEnemy(int enemyType) {
-            int x = start.xCord() * getGrid().tileSize();
-            int y = start.yCord() * getGrid().tileSize();
-            List<dev.licaza.temanahuiani.engine.commons.actors.Enemy> enemies = getEnemies();
+            int size = getGrid().tileSize();
+            getEnemies()
+                    .add(
+                            new Enemy(
+                                    start.xCord() * size,
+                                    start.yCord() * size,
+                                    size,
+                                    0,
+                                    enemyType,
+                                    Enemies.GetHealth(enemyType),
+                                    Constants.TilesPerSecondToPixels(
+                                            Enemies.GetSpeedInTilesPerSecond(enemyType)),
+                                    rewardPlayerCallback));
+        }
 
-            switch (enemyType) {
-                case Enemies.ORC:
-                    enemies.add(new Orc(x, y, 0, rewardPlayerCallback));
-                    break;
-                case Enemies.BAT:
-                    enemies.add(new Bat(x, y, 0, rewardPlayerCallback));
-                    break;
-                case Enemies.KNIGHT:
-                    enemies.add(new Knight(x, y, 0, rewardPlayerCallback));
-                    break;
-                case Enemies.WOLF:
-                    enemies.add(new Wolf(x, y, 0, rewardPlayerCallback));
-                    break;
+        // walk for right and down, mirrored for left, climb (the back) for up (D-018)
+        private void loadSprites() {
+            SpriteSheet sheet = SheetCells.Alien.load();
+            for (int type : Enemies.ALL) {
+                SheetCells.Alien alien = Enemies.GetAlien(type);
+                BufferedImage[] walk = alienFrames(sheet, alien.walk);
+                BufferedImage[] mirrored = new BufferedImage[walk.length];
+                for (int i = 0; i < walk.length; i++) mirrored[i] = mirror(walk[i]);
+
+                sprites[type][Directions.RIGHT] = walk;
+                sprites[type][Directions.DOWN] = walk;
+                sprites[type][Directions.LEFT] = mirrored;
+                sprites[type][Directions.UP] = alienFrames(sheet, alien.back);
             }
         }
+
+        // Cut the empty rows above the tallest frame, so the health bar sits just
+        // over the head, then scale to about a tile
+        private static BufferedImage[] alienFrames(SpriteSheet sheet, List<Cell> cells) {
+            BufferedImage[] frames =
+                    cells.stream().map(c -> sprite(sheet, c)).toArray(BufferedImage[]::new);
+            int top = Arrays.stream(frames).mapToInt(Managers::firstOpaqueRow).min().orElse(0);
+            for (int i = 0; i < frames.length; i++) {
+                BufferedImage f = frames[i];
+                frames[i] =
+                        scale(
+                                f.getSubimage(0, top, f.getWidth(), f.getHeight() - top),
+                                Enemies.SPRITE_SCALE);
+            }
+            return frames;
+        }
+    }
+
+    private static int firstOpaqueRow(BufferedImage img) {
+        for (int y = 0; y < img.getHeight(); y++)
+            for (int x = 0; x < img.getWidth(); x++) if ((img.getRGB(x, y) >>> 24) != 0) return y;
+        return 0;
+    }
+
+    private static BufferedImage scale(BufferedImage img, float factor) {
+        int w = Math.round(img.getWidth() * factor);
+        int h = Math.round(img.getHeight() * factor);
+        BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = out.createGraphics();
+        g.setRenderingHint(
+                RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.drawImage(img, 0, 0, w, h, null);
+        g.dispose();
+        return out;
+    }
+
+    private static BufferedImage mirror(BufferedImage img) {
+        BufferedImage out =
+                new BufferedImage(img.getWidth(), img.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = out.createGraphics();
+        g.drawImage(img, img.getWidth(), 0, -img.getWidth(), img.getHeight(), null);
+        g.dispose();
+        return out;
     }
 
     /**

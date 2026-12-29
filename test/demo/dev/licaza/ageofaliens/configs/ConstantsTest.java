@@ -40,4 +40,13 @@ class ConstantsTest {
                     Constants.Towers.GetName(tower));
         }
     }
+
+    @Test
+    void everyAlienWalksAndHasHealthAndAReward() {
+        for (int alien : Constants.Enemies.ALL) {
+            assertTrue(Constants.Enemies.GetSpeedInTilesPerSecond(alien) > 0, "speed of " + alien);
+            assertTrue(Constants.Enemies.GetHealth(alien) > 0, "health of " + alien);
+            assertTrue(Constants.Enemies.GetReward(alien) > 0, "reward of " + alien);
+        }
+    }
 }
