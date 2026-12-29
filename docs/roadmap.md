@@ -6,9 +6,9 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-28_
 - **Branch:** `feature/two_layer_levels`: Next 1, levels in two layers (ADR 0010).
-- **Done:** ADR 0010 (supersedes D-017). C1: level files in format 2 (version, ground, road layer); the editor saves the road layer from today's road tiles. C2: path finding reads the road layer; the engine has no tile type constants left (`ROAD_TILE` gone).
+- **Done:** ADR 0010 (supersedes D-017). C1: level files in format 2 (version, ground, road layer); the editor saves the road layer from today's road tiles. C2: path finding reads the road layer; the engine has no tile type constants left (`ROAD_TILE` gone). C3: the game draws the road over any ground, picking pieces from neighbors; the editor has one Road button (a click adds or removes road, dragging adds it).
 - **In progress / uncommitted:** nothing.
-- **Next:** C3, the game draws the road with pieces picked from neighbors and the editor gets one Road button; C4, docs and `/handoff`.
+- **Next:** C4: docs (level format in `architecture.md`, Next 3 now done) and `/handoff`.
 - **Open questions:** none.
 
 ## Next

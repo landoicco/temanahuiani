@@ -4,6 +4,8 @@ import static dev.licaza.ageofaliens.configs.Colors.*;
 import static dev.licaza.ageofaliens.configs.MediaSource.*;
 import static dev.licaza.ageofaliens.configs.UIPositions.Editing.ToolBar.*;
 
+import dev.licaza.ageofaliens.configs.Managers.TileManager;
+import dev.licaza.ageofaliens.configs.RoadPieces;
 import dev.licaza.ageofaliens.configs.SheetCells;
 import dev.licaza.ageofaliens.configs.SheetCells.Cell;
 import dev.licaza.ageofaliens.main.GameStates;
@@ -13,6 +15,7 @@ import dev.licaza.temanahuiani.engine.commons.misc.IntPoint2D;
 import dev.licaza.temanahuiani.engine.commons.objects.Tile;
 import dev.licaza.temanahuiani.engine.tools.gui.MyButton;
 import dev.licaza.temanahuiani.engine.tools.gui.TextButton;
+import dev.licaza.temanahuiani.engine.tools.helpers.ImageFix;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -39,13 +42,13 @@ public final class ToolBar extends Bar {
     private static final Font HEADER_FONT = Fonts.GetHeaderFont();
 
     private TextButton bMenu, bSave;
-    private MyButton bPathStart, bPathEnd;
-    private BufferedImage pathStart, pathEnd;
+    private MyButton bPathStart, bPathEnd, bRoad;
+    private BufferedImage pathStart, pathEnd, roadIcon;
     private Tile selectedTile;
     private Editing editing;
 
     private Map<MyButton, ArrayList<Tile>> tilesMap = new HashMap<>();
-    private MyButton bGrass, bWater, bPlainRoads, bCornerRoads, bTerrains, currentButton;
+    private MyButton bGrass, bWater, bTerrains, currentButton;
     private int currentBtnIndex;
 
     public ToolBar(int x, int y, int width, int height, Editing editing) {
@@ -86,11 +89,14 @@ public final class ToolBar extends Bar {
         } else if (bWater.getBounds().contains(x, y)) {
             selectedTile = editing.getGame().getTileManager().getTile(bWater.id);
             editing.setSelectedTile(selectedTile);
+        } else if (bRoad.getBounds().contains(x, y)) {
+            selectedTile = new Tile(roadIcon, Editing.ROAD_TOOL, Editing.ROAD_TOOL);
+            editing.setSelectedTile(selectedTile);
         } else if (bPathStart.getBounds().contains(x, y)) {
-            selectedTile = new Tile(pathStart, -1, -1);
+            selectedTile = new Tile(pathStart, Editing.START_TOOL, Editing.START_TOOL);
             editing.setSelectedTile(selectedTile);
         } else if (bPathEnd.getBounds().contains(x, y)) {
-            selectedTile = new Tile(pathEnd, -2, -2);
+            selectedTile = new Tile(pathEnd, Editing.END_TOOL, Editing.END_TOOL);
             editing.setSelectedTile(selectedTile);
         } else {
             for (MyButton b : tilesMap.keySet()) {
@@ -111,6 +117,7 @@ public final class ToolBar extends Bar {
 
         bGrass.setMouseOver(false);
         bWater.setMouseOver(false);
+        bRoad.setMouseOver(false);
         bPathStart.setMouseOver(false);
         bPathEnd.setMouseOver(false);
 
@@ -128,6 +135,8 @@ public final class ToolBar extends Bar {
             bGrass.setMouseOver(true);
         } else if (bWater.getBounds().contains(x, y)) {
             bWater.setMouseOver(true);
+        } else if (bRoad.getBounds().contains(x, y)) {
+            bRoad.setMouseOver(true);
         } else if (bPathStart.getBounds().contains(x, y)) {
             bPathStart.setMouseOver(true);
         } else if (bPathEnd.getBounds().contains(x, y)) {
@@ -151,6 +160,8 @@ public final class ToolBar extends Bar {
             bGrass.setMousePressed(true);
         } else if (bWater.getBounds().contains(x, y)) {
             bWater.setMousePressed(true);
+        } else if (bRoad.getBounds().contains(x, y)) {
+            bRoad.setMousePressed(true);
         } else if (bPathStart.getBounds().contains(x, y)) {
             bPathStart.setMousePressed(true);
         } else if (bPathEnd.getBounds().contains(x, y)) {
@@ -173,6 +184,7 @@ public final class ToolBar extends Bar {
 
         bGrass.resetBooleans();
         bWater.resetBooleans();
+        bRoad.resetBooleans();
         bPathStart.resetBooleans();
         bPathEnd.resetBooleans();
 
@@ -223,26 +235,9 @@ public final class ToolBar extends Bar {
         // Init basic tile buttons
         bGrass = new MyButton("Grass", xStart, yStart, width, height, id++);
         bWater = new MyButton("Water", xStart + xOffset, yStart, width, height, id++);
+        bRoad = new MyButton("Road", xStart + xOffset * id, yStart, width, height, id++);
 
         // Init tile ArrayLists
-        initMapButtons(
-                bPlainRoads,
-                editing.getGame().getTileManager().getPlainRoads(),
-                xStart,
-                yStart,
-                xOffset,
-                width,
-                height,
-                id++);
-        initMapButtons(
-                bCornerRoads,
-                editing.getGame().getTileManager().getCornerRoads(),
-                xStart,
-                yStart,
-                xOffset,
-                width,
-                height,
-                id++);
         initMapButtons(
                 bTerrains,
                 editing.getGame().getTileManager().getTerrains(),
@@ -265,6 +260,14 @@ public final class ToolBar extends Bar {
         pathStart = square(SheetCells.Alien.load().sprite(alien.column(), alien.row()));
         Cell flag = SheetCells.Flag.RED.waving.get(0);
         pathEnd = SheetCells.Items.load().sprite(flag.column(), flag.row());
+
+        // The road tool shows a straight piece over grass
+        TileManager tiles = editing.getGame().getTileManager();
+        roadIcon =
+                ImageFix.BuildImage(
+                        new BufferedImage[] {
+                            tiles.getSprite(0), tiles.getRoadSprite(RoadPieces.Piece.HORIZONTAL)
+                        });
     }
 
     private static BufferedImage square(BufferedImage img) {
@@ -289,6 +292,7 @@ public final class ToolBar extends Bar {
         drawMapButtons(g);
         drawSelectedTile(g);
 
+        drawPathButton(g, bRoad, roadIcon);
         drawPathButton(g, bPathStart, pathStart);
         drawPathButton(g, bPathEnd, pathEnd);
     }

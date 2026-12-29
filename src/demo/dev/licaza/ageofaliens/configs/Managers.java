@@ -11,6 +11,7 @@ import dev.licaza.temanahuiani.engine.commons.objects.Tile;
 import dev.licaza.temanahuiani.engine.tools.helpers.ImageFix;
 import dev.licaza.temanahuiani.engine.tools.helpers.SpriteSheet;
 
+import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
@@ -226,28 +227,22 @@ public final class Managers {
     }
 
     /**
-     * The level's tiles. Ids are what level files store, so new tiles go at the end; 0 and 1 are
-     * the toolbar's grass and water buttons. Terrain comes from the Tower Defense sheet, water and
-     * roads from the Map Pack, with roads drawn over grass (D-015).
+     * The level's ground tiles. Ids are what level files store, so new tiles go at the end; 0 and 1
+     * are the toolbar's grass and water buttons. Terrain comes from the Tower Defense sheet and
+     * water from the Map Pack. Roads are a layer of their own, drawn over the ground with the Map
+     * Pack's pieces (D-015, ADR 0010).
      */
     public static final class TileManager
             extends dev.licaza.temanahuiani.engine.core.managers.TileManager {
         public static final String LEVEL_NAME = "default_level";
 
-        private final ArrayList<Tile> plainRoads = new ArrayList<>();
-        private final ArrayList<Tile> cornerRoads = new ArrayList<>();
         private final ArrayList<Tile> terrains = new ArrayList<>();
+        private final Map<RoadPieces.Piece, BufferedImage> roadPieces =
+                new EnumMap<>(RoadPieces.Piece.class);
 
         public TileManager() {
             createTiles();
-        }
-
-        public ArrayList<Tile> getPlainRoads() {
-            return plainRoads;
-        }
-
-        public ArrayList<Tile> getCornerRoads() {
-            return cornerRoads;
+            loadRoadPieces();
         }
 
         /** Buildable terrain besides grass. */
@@ -255,30 +250,24 @@ public final class Managers {
             return terrains;
         }
 
+        /** A road piece, with a transparent background to draw over the ground. */
+        public BufferedImage getRoadSprite(RoadPieces.Piece piece) {
+            return roadPieces.get(piece);
+        }
+
         @Override
         public void createTiles() {
             SpriteSheet towerDefense = SheetCells.TowerDefense.load();
             SpriteSheet mapPack = SheetCells.MapPack.load();
-            BufferedImage grass = sprite(towerDefense, SheetCells.TowerDefense.GRASS);
             int id = 0;
 
-            tiles.add(new Tile(grass, id++, Tiles.GRASS));
+            tiles.add(
+                    new Tile(
+                            sprite(towerDefense, SheetCells.TowerDefense.GRASS),
+                            id++,
+                            Tiles.GRASS));
             tiles.add(
                     new Tile(sprite(mapPack, SheetCells.MapPack.WATER.get(0)), id++, Tiles.WATER));
-
-            for (Cell road :
-                    List.of(SheetCells.MapPack.ROAD_HORIZONTAL, SheetCells.MapPack.ROAD_VERTICAL)) {
-                plainRoads.add(new Tile(overGrass(grass, sprite(mapPack, road)), id++, Tiles.ROAD));
-            }
-            for (Cell road :
-                    List.of(
-                            SheetCells.MapPack.ROAD_BOTTOM_RIGHT,
-                            SheetCells.MapPack.ROAD_LEFT_BOTTOM,
-                            SheetCells.MapPack.ROAD_TOP_LEFT,
-                            SheetCells.MapPack.ROAD_RIGHT_TOP)) {
-                cornerRoads.add(
-                        new Tile(overGrass(grass, sprite(mapPack, road)), id++, Tiles.ROAD));
-            }
             for (Cell terrain :
                     List.of(
                             SheetCells.TowerDefense.DIRT,
@@ -287,13 +276,40 @@ public final class Managers {
                 terrains.add(new Tile(sprite(towerDefense, terrain), id++, Tiles.GRASS));
             }
 
-            tiles.addAll(plainRoads);
-            tiles.addAll(cornerRoads);
             tiles.addAll(terrains);
         }
 
-        private static BufferedImage overGrass(BufferedImage grass, BufferedImage road) {
-            return ImageFix.BuildImage(new BufferedImage[] {grass, road});
+        /**
+         * Draws the road layer over the ground, each road cell with the piece its neighbors call
+         * for.
+         */
+        public void drawRoads(Graphics g, int[][] roads, PathPoint start, PathPoint end) {
+            int size = Constants.GRID.tileSize();
+            for (int y = 0; y < roads.length; y++)
+                for (int x = 0; x < roads[y].length; x++)
+                    if (roads[y][x] != 0) {
+                        RoadPieces.Piece piece = RoadPieces.PieceAt(roads, x, y, start, end);
+                        g.drawImage(roadPieces.get(piece), x * size, y * size, null);
+                    }
+        }
+
+        private void loadRoadPieces() {
+            SpriteSheet mapPack = SheetCells.MapPack.load();
+            roadPieces.put(
+                    RoadPieces.Piece.HORIZONTAL,
+                    sprite(mapPack, SheetCells.MapPack.ROAD_HORIZONTAL));
+            roadPieces.put(
+                    RoadPieces.Piece.VERTICAL, sprite(mapPack, SheetCells.MapPack.ROAD_VERTICAL));
+            roadPieces.put(
+                    RoadPieces.Piece.BOTTOM_RIGHT,
+                    sprite(mapPack, SheetCells.MapPack.ROAD_BOTTOM_RIGHT));
+            roadPieces.put(
+                    RoadPieces.Piece.LEFT_BOTTOM,
+                    sprite(mapPack, SheetCells.MapPack.ROAD_LEFT_BOTTOM));
+            roadPieces.put(
+                    RoadPieces.Piece.TOP_LEFT, sprite(mapPack, SheetCells.MapPack.ROAD_TOP_LEFT));
+            roadPieces.put(
+                    RoadPieces.Piece.RIGHT_TOP, sprite(mapPack, SheetCells.MapPack.ROAD_RIGHT_TOP));
         }
     }
 }

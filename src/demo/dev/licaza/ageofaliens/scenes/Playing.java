@@ -32,7 +32,7 @@ public class Playing extends GameScene implements SceneMethods {
 
     private static final Clip BG_MUSIC = Sounds.GetAudioClip("PLAY");
 
-    private int[][] lvl;
+    private int[][] lvl, roads;
     private int mouseX, mouseY, goldTick;
     private boolean isGamePaused;
 
@@ -212,8 +212,9 @@ public class Playing extends GameScene implements SceneMethods {
         this.selectedTower = selectedTower;
     }
 
-    public void setLevel(int[][] lvl) {
+    public void setLevel(int[][] lvl, int[][] roads) {
         this.lvl = lvl;
+        this.roads = roads;
     }
 
     public void removeOneLive() {
@@ -236,6 +237,7 @@ public class Playing extends GameScene implements SceneMethods {
     private void loadLevel() {
         String lvlName = "default_level";
         lvl = LoadSave.GetLevelData(lvlName);
+        roads = LoadSave.GetLevelRoads(lvlName);
         ArrayList<PathPoint> points = LoadSave.GetLevelPathPoints(lvlName);
         start = points.get(0);
         end = points.get(1);
@@ -254,10 +256,12 @@ public class Playing extends GameScene implements SceneMethods {
         g.drawRect(mouseX, mouseY, GRID.tileSize(), GRID.tileSize());
     }
 
+    // Towers go on buildable ground with no road over it
     private boolean isTileGrass(int x, int y) {
-        int id = lvl[y / GRID.tileSize()][x / GRID.tileSize()];
-        int tyleType = game.getTileManager().getTile(id).getTileType();
-        return tyleType == Tiles.GRASS;
+        int column = x / GRID.tileSize();
+        int row = y / GRID.tileSize();
+        int tileType = game.getTileManager().getTile(lvl[row][column]).getTileType();
+        return tileType == Tiles.GRASS && roads[row][column] == 0;
     }
 
     private boolean isAllEnemiesDead() {
@@ -296,6 +300,7 @@ public class Playing extends GameScene implements SceneMethods {
                 }
             }
         }
+        game.getTileManager().drawRoads(g, roads, start, end);
     }
 
     private void drawWaveInfos(Graphics g) {}
