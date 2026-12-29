@@ -60,9 +60,9 @@ build_engine() {
         ${ENGINE_PATH}/commons/actors/**.java \
         ${ENGINE_PATH}/commons/api/**.java \
         ${ENGINE_PATH}/commons/objects/**.java \
-        ${TOOLS_PATH}/math/**.java \
+        ${ENGINE_PATH}/tools/math/**.java \
         ${ENGINE_PATH}/tools/helpers/**.java \
-        ${TOOLS_PATH}/gui/**.java \
+        ${ENGINE_PATH}/tools/gui/**.java \
         ${CORE_PATH}/managers/**.java \
         ${CORE_PATH}/main/**.java \
         src/engine/module-info.java \
