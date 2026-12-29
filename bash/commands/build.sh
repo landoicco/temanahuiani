@@ -16,7 +16,7 @@ demo() {
 
 engine() {
     create_mods_dir
-    build_full_engine
+    build_engine
 }
 
 # Build all in one shot
@@ -25,19 +25,3 @@ all() {
     engine && demo
 }
 
-# # Module specific commands
-
-commons() {
-    create_mods_dir
-    build_engine_commons
-}
-
-tools() {
-    create_mods_dir
-    build_engine_tools
-}
-
-core() {
-    create_mods_dir
-    build_engine_core
-}

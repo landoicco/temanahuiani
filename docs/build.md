@@ -17,11 +17,11 @@ relative to it.
 
 ## Steps
 
-For each module, in dependency order (`commons` → `tools` → `core` → `demo`):
+For each module, engine first, then demo:
 
 1. Remove `src/<module>/target` and the previous jar.
-2. Compile with `javac --module-path src/mods -d src/<module>/target`,
-   so each module sees the jars built before it.
+2. Compile into `src/<module>/target`; the demo gets `--module-path src/mods`
+   to see the engine jar.
 3. Pack the classes into `src/mods/<module name>.jar`. The demo jar also
    gets the contents of `src/res/` (sprites, sounds and fonts) and declares
    `dev.licaza.ageofaliens.main.Game` as its entry point.
@@ -35,9 +35,9 @@ java --module-path src/mods \
 
 ## Adding a package
 
-New packages must be added by hand to the `javac` call of their module in
-`bash/commands/java.sh`, and exported in its `module-info.java` if other
-modules use them.
+New packages must be added by hand to the `javac` call of `build_engine` or
+`build_demo` in `bash/commands/java.sh`. Engine packages are also exported in
+`src/engine/module-info.java`, so the game can use them.
 
 ## Tests
 

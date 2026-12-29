@@ -1,16 +1,20 @@
 # 🏗️ Architecture
 
-## Modules
+## Modules and packages
 
-| Module                                   | Role                                                         |
+The engine is one module, `dev.licaza.temanahuiani.engine`, with these package
+groups; the game is its own module:
+
+| Package                                  | Role                                                         |
 | ---------------------------------------- | ------------------------------------------------------------ |
 | `dev.licaza.temanahuiani.engine.commons` | Shared types: `Enemy`, `Tower`, `Wave`, `Tile`, `Projectile`, `PathPoint`, the `SceneMethods` interface and constants |
 | `dev.licaza.temanahuiani.engine.tools`   | Helpers: GUI buttons, sprite/level loading (`LoadSave`), sprite sheet cutting (`SpriteSheet`), audio and font loading, image rotation, pathfinding |
 | `dev.licaza.temanahuiani.engine.core`    | The base `Game` window and loop, the `ScaledScreen` panel (logical size scaled to the window), plus the managers |
-| `dev.licaza.ageofaliens`                 | Age of Aliens, the demo game built on top of the engine      |
+| `dev.licaza.ageofaliens`                 | Age of Aliens, the demo game built on top of the engine: its own module |
 
-The engine modules know nothing about the demo. The demo extends engine
-classes (`Game` and the abstract managers) and fills in the game-specific
+The first three are package groups of the one engine module (ADR 0011);
+regrouping them is deferred (D-022). The engine knows nothing about the demo. The demo
+extends engine classes (`Game` and the abstract managers) and fills in the game-specific
 parts. The engine still writes out the game's waves; see D-019 in the
 [decisions](decisions.md).
 

@@ -8,27 +8,15 @@ set_build_selection() {
     echo_text_bgreen "::: BUILD TOOLS :::"
 
     case $1 in
-    # # Core modules
+    # # Modules
     # Demo game
     "demo")
         demo
         ;;
-    # Full engine
+    # Engine
     "engine")
         engine
         ;;
-        
-    # # Specific modules
-    "commons")
-        commons
-        ;;
-    "tools")
-        tools
-        ;;
-     "core")
-        core
-        ;;
-
     # All-in-one
     "all")
         all

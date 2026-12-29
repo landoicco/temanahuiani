@@ -22,3 +22,4 @@ old one, whose status, here and in its file, becomes `Superseded by NNNN`.
 | [0008](0008-game-package-apart-from-the-engine.md) | Game in `dev.licaza.ageofaliens`, apart from the engine | Accepted |
 | [0009](0009-configurable-grid-and-scaled-logical-resolution.md) | Configurable grid, logical resolution scaled to the window | Accepted |
 | [0010](0010-levels-in-two-layers.md) | Levels in two layers: ground and a road layer of 0/1 | Accepted |
+| [0011](0011-one-engine-module.md) | One engine module, packages unchanged | Accepted |

@@ -5,28 +5,26 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-29_
-- **Branch:** `feature/tile_system`: Next 1, terrain edges picked from neighbors (D-021).
-- **Done:** D-021 supersedes D-004 (PR #7 closed unmerged); terrain edges drawn from neighbors and played; review fixes applied.
+- **Branch:** `feature/engine_modules`: one engine module instead of `commons`, `tools` and `core` (ADR 0011).
+- **Done:** engine merged into one module, `src/engine` and `test/engine` (ADR 0011); regrouping its packages deferred (D-022); played with `bplay`.
 - **In progress / uncommitted:** none.
-- **Next:** the PR; after merge, move Next 1 to Done.
+- **Next:** merge the PR; after merge, add it to Done.
 - **Open questions:** none.
 
 ## Next
-1. Engine: terrain edges and corners between ground tiles, picked from their neighbors (D-021).
-2. Engine: decide whether to merge `commons`, `tools` and `core` (D-006).
-3. v0.1.0: the aliens' `hit` pose when they take damage.
-4. v0.1.0: towers with a base and a turret that rotates towards its target.
-5. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
-6. v0.1.0: first release.
-7. Full game: the five aliens and the three towers with upgrades (D-007).
-8. Full game: economy and lives (coins, selling towers, the flag as lives).
-9. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
-10. Full game: built-in levels and the level select screen.
-11. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
-12. Full game: screens (main menu, win, game over, credits for every asset pack).
-13. Full game: sounds and music.
-14. Full game: tune the numbers by playing.
-15. Release v1.0.0.
+1. v0.1.0: the aliens' `hit` pose when they take damage.
+2. v0.1.0: towers with a base and a turret that rotates towards its target.
+3. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
+4. v0.1.0: first release.
+5. Full game: the five aliens and the three towers with upgrades (D-007).
+6. Full game: economy and lives (coins, selling towers, the flag as lives).
+7. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
+8. Full game: built-in levels and the level select screen.
+9. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
+10. Full game: screens (main menu, win, game over, credits for every asset pack).
+11. Full game: sounds and music.
+12. Full game: tune the numbers by playing.
+13. Release v1.0.0.
 
 ## Loose ends
 - A cell with lips of two different terrains (say sand on top, grass on a diagonal) may show a thin line of its fill color where the upper lip's antialiased border lands (`Managers.TileManager.compose`, D-021); not seen in play yet, watch for it.
@@ -47,6 +45,7 @@ _Updated 2026-12-29_
 - Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
 
 ## Done
+- #28 Terrain edges and corners between ground tiles, picked from their neighbors (D-021).
 - #27 Levels in two layers, ground and road, so any ground lies under the yellow paths (ADR 0010, D-019, D-020).
 - #25 Game at 64 px on 20×10, 1280×768, on the Kenney sheets, with the GDD's towers and aliens (D-013 to D-018, grid work C).
 - #24 Logical resolution scaled to a resizable window, no pixel literals in scenes (ADR 0009, grid work B).

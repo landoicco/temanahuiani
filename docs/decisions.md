@@ -36,7 +36,7 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Revisit when:** doing the grid work and PR #7, which rewrite tiles and managers anyway.
 
 ### D-006 · 2026-12-19 · Merge the engine modules
-- **Status:** Deferred
+- **Status:** Superseded by [ADR 0011](adr/0011-one-engine-module.md)
 - **Context:** the engine is three modules (`commons`, `tools`, `core`, ~1,900 lines), but nothing uses one without the others, `tools` depends on `commons`, and `commons.misc` and `tools.helpers` overlap.
 - **Decision:** a single `dev.licaza.temanahuiani.engine` module with internal packages; if taken, it gets an ADR.
 - **Why:** simpler to build and to navigate.
@@ -148,3 +148,11 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
   - Fills are the transitions' flat backgrounds, not the textured terrain cells, so edges meet them without a seam.
 - **Why:** rebasing PR #7 costs more than rewriting its one useful idea on today's code; picking pieces from neighbors keeps levels simple and matches the road layer.
 - **Rejected:** rebasing or merging PR #7; storing each edge piece in the level file, which makes the editor paint transitions by hand; a dual grid (pieces offset by half a tile, picked from four corners), since the edges don't run through the cells' middles; one piece per cell, which leaves concave corners and one-cell gaps square.
+
+### D-022 · 2026-12-29 · Sort out the engine packages
+- **Status:** Deferred
+- **Context:** with one engine module (ADR 0011), the `commons`, `tools` and `core` package groups are only names, and some overlap: `commons.misc` and `tools.helpers` both hold shared helpers.
+- **Decision:** regroup the engine packages by what they do, e.g. loading, drawing, the grid, the loop and managers.
+- **Why:** packages that say what's inside are easier to navigate than three historical groups.
+- **Rejected:** regrouping in the same PR as the merge, which would change every import of the game and the tests on top of moving every file.
+- **Revisit when:** the engine is made generic (D-019), which rewrites the managers anyway, or when a new engine package has no clear home.
