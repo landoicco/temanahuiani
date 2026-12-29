@@ -5,10 +5,6 @@
 
 DEMO_PATH=src/demo/dev/licaza/ageofaliens
 ENGINE_PATH=src/engine/dev/licaza/temanahuiani/engine
-# Old module folders, emptied package by package into src/engine (ADR 0011)
-COMMONS_PATH=src/commons/dev/licaza/temanahuiani/engine/commons
-TOOLS_PATH=src/tools/dev/licaza/temanahuiani/engine/tools
-CORE_PATH=src/core/dev/licaza/temanahuiani/engine/core
 
 DEMO_MODULE=dev.licaza.ageofaliens
 ENGINE_MODULE=dev.licaza.temanahuiani.engine
@@ -63,8 +59,8 @@ build_engine() {
         ${ENGINE_PATH}/tools/math/**.java \
         ${ENGINE_PATH}/tools/helpers/**.java \
         ${ENGINE_PATH}/tools/gui/**.java \
-        ${CORE_PATH}/managers/**.java \
-        ${CORE_PATH}/main/**.java \
+        ${ENGINE_PATH}/core/managers/**.java \
+        ${ENGINE_PATH}/core/main/**.java \
         src/engine/module-info.java \
         || return 1
 
