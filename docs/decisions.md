@@ -156,3 +156,10 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Why:** packages that say what's inside are easier to navigate than three historical groups.
 - **Rejected:** regrouping in the same PR as the merge, which would change every import of the game and the tests on top of moving every file.
 - **Revisit when:** the engine is made generic (D-019), which rewrites the managers anyway, or when a new engine package has no clear home.
+
+### D-023 · 2026-12-29 · The hit pose, the killing blow included
+- **Status:** Accepted
+- **Context:** the GDD flashes the `hit` pose when an alien takes damage, but the cannon kills the weakest aliens in one shot, and the players sheet has `hit` only facing the viewer.
+- **Decision:** `hit` shows for `HIT_SECONDS` (0.15 s) after each blow, mirrored when walking left and facing the viewer even when climbing (an exception to D-018). An alien killed by damage stays on the map for that time in the `hit` pose; one that reaches the flag leaves at once. The engine only counts the updates since each enemy was hurt and keeps the dying ones for `getDyingUpdates`; the game picks the pose.
+- **Why:** without the killing blow, aliens that die in one shot never show it; a short front-facing flash while climbing reads fine.
+- **Rejected:** removing aliens at the killing blow, which hides the pose from the weakest ones; keeping the `climb` pose when hit while climbing, which shows no blow.

@@ -52,7 +52,7 @@ Pillars:
 Five aliens, one per helmet color. They face the direction they walk. The
 pack has no side view, so `walk` (turned slightly right) serves for right and
 down, mirrored for left, and `climb` shows the back when walking up (D-018).
-The `hit` pose flashes when they take damage.
+The `hit` pose flashes when they take damage, the killing blow included (D-023).
 
 | Alien  | Role          | Speed  | Health | Coins |
 | ------ | ------------- | ------ | ------ | ----- |
