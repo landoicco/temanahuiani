@@ -49,6 +49,7 @@ public abstract class EnemyManager {
     public void update() {
         tick++;
         for (Enemy e : enemies) {
+            e.countUpdateSinceHurt();
             if (e.isAlive()) {
                 updateEnemyMove(e);
             }
@@ -57,7 +58,7 @@ public abstract class EnemyManager {
 
     public void draw(Graphics g) {
         for (Enemy e : enemies) {
-            if (e.isAlive()) {
+            if (e.isAlive() || isDying(e)) {
                 drawEnemy(e, g);
             }
         }
@@ -93,23 +94,40 @@ public abstract class EnemyManager {
     protected abstract void addEnemy(int enemyType);
 
     /**
-     * The sprite for an enemy walking in a direction (-1 before its first step), at an update count
-     * to animate it. It stands on the enemy's tile and may be taller than it.
+     * How many updates an enemy killed by damage stays on the map, so the game can show the blow; 0
+     * removes it at once.
      */
-    protected abstract BufferedImage getEnemySprite(int enemyType, int direction, int tick);
+    protected int getDyingUpdates() {
+        return 0;
+    }
+
+    /**
+     * The sprite for an enemy walking in a direction (-1 before its first step), at a tick to
+     * animate it; updatesSinceHurt is -1 if it never took damage. It stands on the enemy's tile and
+     * may be taller than it.
+     */
+    protected abstract BufferedImage getEnemySprite(
+            int enemyType, int direction, int tick, int updatesSinceHurt);
 
     // Centered on its tile and standing on its bottom edge, with the health bar
     // just above the sprite
     private void drawEnemy(Enemy e, Graphics g) {
-        BufferedImage sprite = getEnemySprite(e.getEnemyType(), e.getLastDirection(), tick);
+        BufferedImage sprite =
+                getEnemySprite(
+                        e.getEnemyType(), e.getLastDirection(), tick, e.getUpdatesSinceHurt());
         int size = grid.tileSize();
         int x = (int) e.getX() + (size - sprite.getWidth()) / 2;
         int y = (int) e.getY() + size - sprite.getHeight();
         g.drawImage(sprite, x, y, null);
 
-        int barWidth = (int) (size / 2 * e.getHealthBarFloat());
+        int barWidth = (int) (size / 2 * Math.max(0, e.getHealthBarFloat()));
         g.setColor(Color.red);
         g.fillRect((int) e.getX() + (size - barWidth) / 2, y - 6, barWidth, 3);
+    }
+
+    private boolean isDying(Enemy e) {
+        int updates = e.getUpdatesSinceHurt();
+        return updates >= 0 && updates < getDyingUpdates();
     }
 
     private void loadRoadDirectionArray() {
@@ -126,6 +144,7 @@ public abstract class EnemyManager {
         if (isTilesTheSame(newTile, end)) {
             e.kill();
             removeOneLiveCallback.run();
+            return;
         }
         if (!isTilesTheSame(currentTile, newTile)) {
             int newDirection = roadDirectionArray[newTile.yCord()][newTile.xCord()];

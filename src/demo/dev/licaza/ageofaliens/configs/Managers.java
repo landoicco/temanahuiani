@@ -124,9 +124,13 @@ public final class Managers {
         private final PathPoint start;
         private final IntConsumer rewardPlayerCallback;
         private final int walkFrameUpdates = Constants.SecondsToUpdates(Enemies.WALK_FRAME_SECONDS);
+        private final int hitUpdates = Constants.SecondsToUpdates(Enemies.HIT_SECONDS);
 
         // Indexed by enemy type, direction and frame
         private final BufferedImage[][][] sprites = new BufferedImage[Enemies.ALL.length][4][];
+
+        // The hit pose, indexed by enemy type and direction
+        private final BufferedImage[][] hitSprites = new BufferedImage[Enemies.ALL.length][4];
 
         public EnemyManager(
                 Grid grid,
@@ -143,10 +147,20 @@ public final class Managers {
         }
 
         @Override
-        protected BufferedImage getEnemySprite(int enemyType, int direction, int tick) {
-            BufferedImage[] frames =
-                    sprites[enemyType][direction < 0 ? Directions.DOWN : direction];
+        protected BufferedImage getEnemySprite(
+                int enemyType, int direction, int tick, int updatesSinceHurt) {
+            int facing = direction < 0 ? Directions.DOWN : direction;
+            if (updatesSinceHurt >= 0 && updatesSinceHurt < hitUpdates) {
+                return hitSprites[enemyType][facing];
+            }
+            BufferedImage[] frames = sprites[enemyType][facing];
             return frames[(tick / walkFrameUpdates) % frames.length];
+        }
+
+        // The last blow shows too, before the alien goes
+        @Override
+        protected int getDyingUpdates() {
+            return hitUpdates;
         }
 
         @Override
@@ -166,20 +180,38 @@ public final class Managers {
                                     rewardPlayerCallback));
         }
 
-        // walk for right and down, mirrored for left, climb (the back) for up (D-018)
+        // walk for right and down, mirrored for left, climb (the back) for up (D-018);
+        // hit faces like walk, also when climbing, as the pack has no hit from the back
         private void loadSprites() {
             SpriteSheet sheet = SheetCells.Alien.load();
             for (int type : Enemies.ALL) {
                 SheetCells.Alien alien = Enemies.GetAlien(type);
-                BufferedImage[] walk = alienFrames(sheet, alien.walk);
+                // hit is cut with each pose it replaces, so the health bar stays put
+                BufferedImage[] walk = alienFramesWithHit(sheet, alien.walk, alien.hit);
+                BufferedImage[] back = alienFramesWithHit(sheet, alien.back, alien.hit);
+                BufferedImage hit = walk[walk.length - 1];
+                walk = Arrays.copyOf(walk, walk.length - 1);
                 BufferedImage[] mirrored = new BufferedImage[walk.length];
                 for (int i = 0; i < walk.length; i++) mirrored[i] = mirror(walk[i]);
 
                 sprites[type][Directions.RIGHT] = walk;
                 sprites[type][Directions.DOWN] = walk;
                 sprites[type][Directions.LEFT] = mirrored;
-                sprites[type][Directions.UP] = alienFrames(sheet, alien.back);
+                sprites[type][Directions.UP] = Arrays.copyOf(back, back.length - 1);
+
+                hitSprites[type][Directions.RIGHT] = hit;
+                hitSprites[type][Directions.DOWN] = hit;
+                hitSprites[type][Directions.UP] = back[back.length - 1];
+                hitSprites[type][Directions.LEFT] = mirror(hit);
             }
+        }
+
+        // The frames of a pose, then hit, cut together
+        private static BufferedImage[] alienFramesWithHit(
+                SpriteSheet sheet, List<Cell> pose, Cell hit) {
+            List<Cell> cells = new ArrayList<>(pose);
+            cells.add(hit);
+            return alienFrames(sheet, cells);
         }
 
         // Cut the empty rows above the tallest frame, so the health bar sits just

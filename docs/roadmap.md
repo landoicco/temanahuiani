@@ -5,10 +5,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-29_
-- **Branch:** `feature/engine_modules`: one engine module instead of `commons`, `tools` and `core` (ADR 0011).
-- **Done:** engine merged into one module, `src/engine` and `test/engine` (ADR 0011); regrouping its packages deferred (D-022); played with `bplay`.
+- **Branch:** `feature/alien_hit_pose`: the aliens' `hit` pose when they take damage.
+- **Done:** the `hit` pose flashes on each blow, the killing blow included (D-023).
 - **In progress / uncommitted:** none.
-- **Next:** merge the PR; after merge, add it to Done.
+- **Next:** the PR; after merge, move the `hit` pose to Done.
 - **Open questions:** none.
 
 ## Next
@@ -45,6 +45,7 @@ _Updated 2026-12-29_
 - Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
 
 ## Done
+- #29 One engine module instead of `commons`, `tools` and `core`, package names unchanged (ADR 0011, D-022).
 - #28 Terrain edges and corners between ground tiles, picked from their neighbors (D-021).
 - #27 Levels in two layers, ground and road, so any ground lies under the yellow paths (ADR 0010, D-019, D-020).
 - #25 Game at 64 px on 20×10, 1280×768, on the Kenney sheets, with the GDD's towers and aliens (D-013 to D-018, grid work C).
