@@ -46,7 +46,8 @@ public class Playing extends GameScene implements SceneMethods {
     private PathPoint start, end;
 
     // "Callbacks" to be called inside managers
-    private final IntArrayProvider typeArrayProvider = () -> game.getTileManager().getTypeArray();
+    private final IntArrayProvider roadArrayProvider =
+            () -> LoadSave.GetLevelRoads(TileManager.LEVEL_NAME);
     private final Supplier<List<Enemy>> enemiesSupplier = () -> enemyManager.getEnemies();
     private final BiConsumer<Tower, Enemy> shootEnemyConsumer = this::shootEnemy;
     private final IntConsumer rewardPlayerCallback = this::rewardPlayer;
@@ -64,7 +65,7 @@ public class Playing extends GameScene implements SceneMethods {
                         game.getGrid(),
                         rewardPlayerCallback,
                         removeOneLiveRunnable,
-                        typeArrayProvider,
+                        roadArrayProvider,
                         start,
                         end);
         towerManager = new TowerManager(enemiesSupplier, shootEnemyConsumer);

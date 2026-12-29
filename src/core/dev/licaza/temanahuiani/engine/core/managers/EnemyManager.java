@@ -24,7 +24,7 @@ public abstract class EnemyManager {
     private final Grid grid;
     private final IntConsumer rewardPlayerCallback;
     private final Runnable removeOneLiveCallback;
-    private final IntArrayProvider typeArrayCallback;
+    private final IntArrayProvider roadArrayCallback;
 
     // Updates since the manager started, to animate the enemies
     private int tick;
@@ -33,7 +33,7 @@ public abstract class EnemyManager {
             Grid grid,
             IntConsumer rewardPlayerCallback,
             Runnable removeOneLiveCallback,
-            IntArrayProvider typeArrayCallback,
+            IntArrayProvider roadArrayCallback,
             PathPoint start,
             PathPoint end) {
         this.grid = grid;
@@ -41,7 +41,7 @@ public abstract class EnemyManager {
         this.end = end;
         this.rewardPlayerCallback = rewardPlayerCallback;
         this.removeOneLiveCallback = removeOneLiveCallback;
-        this.typeArrayCallback = typeArrayCallback;
+        this.roadArrayCallback = roadArrayCallback;
 
         loadRoadDirectionArray();
     }
@@ -113,7 +113,7 @@ public abstract class EnemyManager {
     }
 
     private void loadRoadDirectionArray() {
-        roadDirectionArray = GetRoadDirectionArray(typeArrayCallback.get(), start, end);
+        roadDirectionArray = GetRoadDirectionArray(roadArrayCallback.get(), start, end);
     }
 
     private void updateEnemyMove(Enemy e) {

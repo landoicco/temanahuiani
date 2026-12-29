@@ -1,7 +1,6 @@
 package dev.licaza.temanahuiani.engine.core.managers;
 
 import dev.licaza.temanahuiani.engine.commons.objects.Tile;
-import dev.licaza.temanahuiani.engine.tools.helpers.LoadSave;
 
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
@@ -14,12 +13,9 @@ import java.util.List;
  */
 public abstract class TileManager {
 
-    private final String levelName;
-
     protected final List<Tile> tiles;
 
-    public TileManager(String levelName) {
-        this.levelName = levelName;
+    public TileManager() {
         this.tiles = new ArrayList<>();
     }
 
@@ -28,18 +24,6 @@ public abstract class TileManager {
 
     public final List<Tile> getTiles() {
         return tiles;
-    }
-
-    public final int[][] getTypeArray() {
-        int[][] idArray = LoadSave.GetLevelData(levelName);
-        int[][] typeArray = new int[idArray.length][idArray[0].length];
-
-        for (int j = 0; j < idArray.length; j++)
-            for (int i = 0; i < idArray[j].length; i++) {
-                int id = idArray[j][i];
-                typeArray[j][i] = tiles.get(id).getTileType();
-            }
-        return typeArray;
     }
 
     public final Tile getTile(int id) {

@@ -131,10 +131,10 @@ public final class Managers {
                 Grid grid,
                 IntConsumer rewardPlayerCallback,
                 Runnable removeOneLiveCallback,
-                IntArrayProvider typeArrayCallback,
+                IntArrayProvider roadArrayCallback,
                 PathPoint start,
                 PathPoint end) {
-            super(grid, rewardPlayerCallback, removeOneLiveCallback, typeArrayCallback, start, end);
+            super(grid, rewardPlayerCallback, removeOneLiveCallback, roadArrayCallback, start, end);
 
             this.rewardPlayerCallback = rewardPlayerCallback;
             this.start = start;
@@ -239,8 +239,6 @@ public final class Managers {
         private final ArrayList<Tile> terrains = new ArrayList<>();
 
         public TileManager() {
-            super(LEVEL_NAME);
-
             createTiles();
         }
 
