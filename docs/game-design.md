@@ -117,7 +117,7 @@ Starting numbers, to be tuned by playing:
 
 ## Map editor
 
-A main menu option. The player:
+A main menu option. Hidden from the menu in v0.1.0 until it rejects roads that don't connect (D-024). The player:
 
 1. Paints terrain and road on the grid (the road is a layer of its own; the game picks its pieces).
 2. Places the landing point and the flag.
@@ -136,6 +136,9 @@ Until then the editor keeps today's terrain buttons and markers.
 
 Main menu (Play, Editor, Credits, Quit) → level select → level (map + action
 bar) → win or game over. Credits list every asset pack.
+
+v0.1.0 is a smaller cut (D-024): Play, Credits and Quit, one level, no level
+select; the editor is hidden.
 
 ## Art and audio
 

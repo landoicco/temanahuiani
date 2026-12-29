@@ -163,3 +163,18 @@ Big technical decisions live as ADRs in [docs/adr/](adr/README.md).
 - **Decision:** `hit` shows for `HIT_SECONDS` (0.15 s) after each blow, mirrored when walking left and facing the viewer even when climbing (an exception to D-018). An alien killed by damage stays on the map for that time in the `hit` pose; one that reaches the flag leaves at once. The engine only counts the updates since each enemy was hurt and keeps the dying ones for `getDyingUpdates`; the game picks the pose.
 - **Why:** without the killing blow, aliens that die in one shot never show it; a short front-facing flash while climbing reads fine.
 - **Rejected:** removing aliens at the killing blow, which hides the pose from the weakest ones; keeping the `climb` pose when hit while climbing, which shows no blow.
+
+### D-024 · 2026-12-29 · Versions: SemVer, 0.x betas, v0.1.0 scope
+- **Status:** Accepted
+- **Context:** the project is ready to be shown, and there will be several releases; v0.1.0 had no clear bar for "playable".
+- **Decision:** SemVer tags: `0.x` releases are playable betas that may still change, `1.0.0` is the first full release. v0.1.0 is the first beta: one level played start to finish (rotating turrets, win screen and restart), levels in a user data folder, only assets with verified licenses, the editor hidden from the menu, numbers tuned by playing, a README with a banner, a screenshot and download instructions, the menu showing the release tag, and one build script at the repo root instead of `bash/` (its own ADR when built).
+- **Why:** a small, polished, playable cut shows the engine sooner than waiting for the full game, and SemVer tells players what to expect from each release; a single build entry point makes the beta easier to try from source.
+- **Rejected:** releasing v1.0.0 first, which waits on every full-game item; shipping the editor in the beta, which needs road validation first (`PathFinding` loops forever on roads that don't connect).
+
+### D-025 · 2026-12-29 · A second demo with shapes drawn in code
+- **Status:** Deferred
+- **Context:** Age of Aliens shows the engine with polished art, but a second, simpler game would show what the engine is for: building tower defense games.
+- **Decision:** a second demo module whose sprites are basic shapes drawn in code by us.
+- **Why:** no license questions (the original tutorial sprites were dropped by D-001), and a second game proves the engine is generic: it needs the waves out of the engine (D-019).
+- **Rejected:** reusing the original tutorial sprites: unclear license.
+- **Revisit when:** after v0.1.0, or when the engine is made generic (D-019).

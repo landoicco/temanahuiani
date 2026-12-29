@@ -5,26 +5,31 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-29_
-- **Branch:** `feature/alien_hit_pose`: the aliens' `hit` pose when they take damage.
-- **Done:** the `hit` pose flashes on each blow, the killing blow included (D-023).
+- **Branch:** `feature/beta_plan`: the v0.1.0 beta scope and the README banner.
+- **Done:** README banner (light and dark) and social preview in `docs/images/`; v0.1.0 scope in Next (D-024); second demo on the radar (D-025); docs review applied.
 - **In progress / uncommitted:** none.
-- **Next:** the PR; after merge, move the `hit` pose to Done.
+- **Next:** upload the social preview in the repo settings and merge the PR; then the towers with a base and a turret that rotates towards its target.
 - **Open questions:** none.
 
 ## Next
-1. v0.1.0: the aliens' `hit` pose when they take damage.
-2. v0.1.0: towers with a base and a turret that rotates towards its target.
-3. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003).
-4. v0.1.0: first release.
-5. Full game: the five aliens and the three towers with upgrades (D-007).
-6. Full game: economy and lives (coins, selling towers, the flag as lives).
-7. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them.
-8. Full game: built-in levels and the level select screen.
-9. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
-10. Full game: screens (main menu, win, game over, credits for every asset pack).
-11. Full game: sounds and music.
-12. Full game: tune the numbers by playing.
-13. Release v1.0.0.
+1. v0.1.0: towers with a base and a turret that rotates towards its target.
+2. v0.1.0: a full round: a win screen when the last wave is cleared, and restart from win and game over.
+3. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003, D-024).
+4. v0.1.0: sounds with verified licenses, or none (D-001).
+5. v0.1.0: hide the editor from the menu until the map editor is done (D-024).
+6. v0.1.0: one build script at the repo root instead of `bash/`.
+7. v0.1.0: tune the numbers so the level is beatable but not trivial.
+8. v0.1.0: README with a screenshot or GIF, and the download steps checked against the first release (D-024).
+9. v0.1.0: release, the first beta, with the menu showing the tag instead of the hardcoded `v0.0.1` (D-024).
+10. Full game: the five aliens and the three towers with upgrades (D-007).
+11. Full game: economy and lives (coins, selling towers, the flag as lives).
+12. Full game: map editor that paints terrain and road, places the landing point and the flag, and rejects roads that don't connect them, back in the menu.
+13. Full game: built-in levels and the level select screen.
+14. Engine: make it generic: the game defines its waves, which `WaveManager` still writes out (D-019).
+15. Full game: credits for every asset pack, and the main menu, win and game over screens polished.
+16. Full game: sounds and music.
+17. Full game: tune the numbers again for the full roster, towers and upgrades.
+18. Release v1.0.0.
 
 ## Loose ends
 - A cell with lips of two different terrains (say sand on top, grass on a diagonal) may show a thin line of its fill color where the upper lip's antialiased border lands (`Managers.TileManager.compose`, D-021); not seen in play yet, watch for it.
@@ -34,17 +39,17 @@ _Updated 2026-12-29_
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
 - `TowerManager` has an empty `else`; waits on a code PR.
 - `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
-- `LICENSES.txt` and the credits don't match the sounds in `src/res` (five `.wav` files under other names, and a `Menu1.mp3` with no entry); waits on finding their sources (D-001).
 - The editor saves over the tracked `default_level.txt` in the repo root, so testing it dirties the tree; waits on levels in a user data folder.
 
 ## On the radar
 - Ice cannon, with effects drawn in code as simple particles (GDD **[open]**).
 - Campaign on the Map Pack's world map (GDD **[open]**).
 - UI icons (play, pause, mute, settings...) from Kenney's *Game Icons* pack.
-- `./init.sh package`: the same `jpackage` call as CI, for the current OS.
-- Game version in the menu from the release tag; today `Menu` draws a hardcoded `v0.0.1`.
+- A `package` command in the build script (the root one, once it replaces `bash/`): the same `jpackage` call as CI, for the current OS.
+- A second, simpler demo game on the engine, with shapes drawn in code (D-025).
 
 ## Done
+- #30 The aliens' `hit` pose on each blow, the killing blow included (D-023).
 - #29 One engine module instead of `commons`, `tools` and `core`, package names unchanged (ADR 0011, D-022).
 - #28 Terrain edges and corners between ground tiles, picked from their neighbors (D-021).
 - #27 Levels in two layers, ground and road, so any ground lies under the yellow paths (ADR 0010, D-019, D-020).
