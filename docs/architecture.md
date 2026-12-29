@@ -74,7 +74,7 @@ The demo implements the abstract managers as nested classes of
 `ageofaliens.configs.Managers` with the same names (`Managers.TileManager`,
 `Managers.EnemyManager`...). They load the game's sprites and give the engine
 what is game-specific: tower stats, projectile behavior, each enemy's sprite
-by direction, the ground tiles and the road pieces.
+by direction and hit state, the ground tiles and the road pieces.
 
 ## Demo configs
 

@@ -6,7 +6,7 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-29_
 - **Branch:** `feature/alien_hit_pose`: the aliens' `hit` pose when they take damage.
-- **Done:** the `hit` pose flashes on each blow, the killing blow included (D-023); played; code review fixes applied.
+- **Done:** the `hit` pose flashes on each blow, the killing blow included (D-023).
 - **In progress / uncommitted:** none.
 - **Next:** the PR; after merge, move the `hit` pose to Done.
 - **Open questions:** none.

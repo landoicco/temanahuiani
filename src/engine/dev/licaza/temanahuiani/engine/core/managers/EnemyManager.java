@@ -94,17 +94,17 @@ public abstract class EnemyManager {
     protected abstract void addEnemy(int enemyType);
 
     /**
-     * Updates an enemy killed by damage stays on the map, so the game can show the blow; 0 removes
-     * it at once.
+     * How many updates an enemy killed by damage stays on the map, so the game can show the blow; 0
+     * removes it at once.
      */
     protected int getDyingUpdates() {
         return 0;
     }
 
     /**
-     * The sprite for an enemy walking in a direction (-1 before its first step), at an update count
-     * to animate it, and the updates since it last took damage (-1 if it never did), so the game
-     * can show it was hit. It stands on the enemy's tile and may be taller than it.
+     * The sprite for an enemy walking in a direction (-1 before its first step), at a tick to
+     * animate it; updatesSinceHurt is -1 if it never took damage. It stands on the enemy's tile and
+     * may be taller than it.
      */
     protected abstract BufferedImage getEnemySprite(
             int enemyType, int direction, int tick, int updatesSinceHurt);
