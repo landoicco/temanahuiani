@@ -34,7 +34,10 @@ build_demo() {
         src/demo/module-info.java \
         || return 1
 
-    cp -r src/res/** src/demo/target/
+    # Under a package path, so only the game module can read them (ADR 0012)
+    local res=src/demo/target/${DEMO_MODULE//.//}/res
+    mkdir -p "$res" || return 1
+    cp -r src/demo/res/. "$res"/ || return 1
 
     jar \
         -cvfe src/mods/${DEMO_MODULE}.jar \

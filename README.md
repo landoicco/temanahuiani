@@ -122,6 +122,6 @@ are, in the [ADRs](docs/adr/README.md) and [decisions](docs/decisions.md).
 - The roots of this project are based on the great work of
   [Kaarin Gaming](https://www.youtube.com/watch?v=kclnyiXmY7Q&list=PL4rzdwizLaxb0-TajNIp5DOoT_PAxhx0T).
 - Sprites, sounds and fonts belong to their authors, listed in
-  [`src/res/LICENSES.txt`](src/res/LICENSES.txt).
+  [`src/demo/res/LICENSES.txt`](src/demo/res/LICENSES.txt).
 - The README banner uses Kenney's CC0 sprites and the
   [Inter](https://rsms.me/inter/) typeface (OFL).
