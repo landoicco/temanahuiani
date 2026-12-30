@@ -5,15 +5,14 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-29_
-- **Branch:** `feature/full_round`: a win screen when the last wave is cleared, and restart from win and game over.
-- **Done:** the engine tells when the last wave is cleared; `RoundEnd` replaces `GameOver`, won or lost, over the level's last frame (D-027); checked in play.
-- **Done:** code review fixes: music loops from `GameStates.setGameState`; the update stops once the round is lost; lives stop at 0; RoundEnd acts on button release; checked in play. Docs-gardener review applied.
+- **Branch:** `feature/module_resources`: assets in the game module, opened by the game and handed to the engine as streams.
+- **Done:** nothing yet.
 - **In progress / uncommitted:** none.
-- **Next:** the PR.
+- **Next:** ADR 0012; `ResourcesLoader` takes streams; move `src/res` to `src/demo/res` in two batches.
 - **Open questions:** none.
 
 ## Next
-1. v0.1.0: a full round: a win screen when the last wave is cleared, and restart from win and game over.
+1. v0.1.0: assets in the game module (`src/demo/res`), opened by the game and handed to the engine as streams, before the levels use the same path.
 2. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003, D-024).
 3. v0.1.0: sounds with verified licenses, or none (D-001).
 4. v0.1.0: hide the editor from the menu until the map editor is done (D-024).
@@ -51,6 +50,7 @@ _Updated 2026-12-29_
 - A second, simpler demo game on the engine, with shapes drawn in code (D-025).
 
 ## Done
+- #33 A full round: a win screen when the last wave is cleared, and restart from win and game over, on one `RoundEnd` screen over the last frame (D-027).
 - #32 Tower turrets drawn apart from their base, snapping to their target; `AngleTowards` shared with the projectiles (D-026).
 - #31 README banner and social preview from the Kenney art; SemVer with 0.x betas and the v0.1.0 scope (D-024); a second demo on the radar (D-025).
 - #30 The aliens' `hit` pose on each blow, the killing blow included (D-023).
