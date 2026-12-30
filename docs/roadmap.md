@@ -13,8 +13,8 @@ _Updated 2026-12-29_
 
 ## Next
 1. v0.1.0: assets in the game module (`src/demo/res`), opened by the game and handed to the engine as streams, before the levels use the same path.
-2. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003, D-024).
-3. v0.1.0: sounds with verified licenses, or none (D-001).
+2. v0.1.0: sounds with verified licenses, or none (D-001).
+3. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003, D-024).
 4. v0.1.0: hide the editor from the menu until the map editor is done (D-024).
 5. v0.1.0: one build script at the repo root instead of `bash/`.
 6. v0.1.0: tune the numbers so the level is beatable but not trivial.
