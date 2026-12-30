@@ -6,9 +6,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-29_
 - **Branch:** `feature/full_round`: a win screen when the last wave is cleared, and restart from win and game over.
-- **Done:** the engine tells when the last wave is cleared; `RoundEnd` replaces `GameOver`, won or lost, over the level's last frame (D-027); checked in play. Code review fixes: the play music loops from the state change, not every render; the update stops once the round is lost; lives stop at 0; RoundEnd buttons act on release of a press begun there; the pause label is no longer named `GAME_OVER`.
-- **In progress / uncommitted:** the code review fixes, waiting on a play check.
-- **Next:** play check, handoff and the PR.
+- **Done:** the engine tells when the last wave is cleared; `RoundEnd` replaces `GameOver`, won or lost, over the level's last frame (D-027); checked in play.
+- **Done:** code review fixes: the play music loops from the state change, not every render; the update stops once the round is lost; lives stop at 0; RoundEnd buttons act on release of a press begun there; the pause label is no longer named `GAME_OVER`.
+- **In progress / uncommitted:** none.
+- **Next:** check the review fixes in play (win, lose, Replay, Menu, no music over the end screen); docs-gardener review; the PR.
 - **Open questions:** none.
 
 ## Next
@@ -39,6 +40,7 @@ _Updated 2026-12-29_
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
 - Aliens are drawn too low in the demo: the road reaches the middle of their sprite, not their feet; waits on a code PR. Then check that turrets and projectiles still aim at the drawn alien (they aim at its tile).
 - `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
+- `Menu.render` loops the menu music every frame, so it can restart over play if a frame races the switch to `PLAYING`; waits on a code PR (loop it from `GameStates.setGameState`, as the play music now does).
 - The editor saves over the tracked `default_level.txt` in the repo root, so testing it dirties the tree; waits on levels in a user data folder.
 
 ## On the radar
