@@ -4,30 +4,14 @@ import static dev.licaza.temanahuiani.engine.tools.math.Functions.Matrix.*;
 
 import dev.licaza.temanahuiani.engine.commons.objects.PathPoint;
 
-import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import javax.imageio.ImageIO;
-
 public class LoadSave {
-
-    public static BufferedImage GetSpriteAtlas(String atlasName) {
-        BufferedImage img = null;
-        InputStream is = LoadSave.class.getClassLoader().getResourceAsStream(atlasName + ".png");
-        try {
-            img = ImageIO.read(is);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        return img;
-    }
 
     // Level files hold one integer per line: the format version, columns, rows,
     // the ground ids row by row, the road layer (0 or 1) row by row, then the

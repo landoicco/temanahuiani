@@ -5,7 +5,6 @@ import dev.licaza.ageofaliens.configs.TerrainEdges.Terrain;
 import dev.licaza.temanahuiani.engine.tools.helpers.ResourcesLoader;
 import dev.licaza.temanahuiani.engine.tools.helpers.SpriteSheet;
 
-import java.io.File;
 import java.util.List;
 import java.util.Map;
 
@@ -23,7 +22,7 @@ public final class SheetCells {
 
     private static SpriteSheet load(String file, int cellWidth, int cellHeight) {
         return new SpriteSheet(
-                ResourcesLoader.Sprites.LoadSpriteFromFile(new File(file)), cellWidth, cellHeight);
+                ResourcesLoader.Sprites.LoadSprite(Assets.Open(file)), cellWidth, cellHeight);
     }
 
     /** Kenney's Tower Defense (top-down): terrain, towers and projectiles. */

@@ -6,9 +6,9 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-29_
 - **Branch:** `feature/module_resources`: assets in the game module, opened by the game and handed to the engine as streams.
-- **Done:** nothing yet.
+- **Done:** ADR 0012; `ResourcesLoader` takes streams the game opens with `configs.Assets`, still from the jar's root; `LoadSave.GetSpriteAtlas` removed.
 - **In progress / uncommitted:** none.
-- **Next:** ADR 0012; `ResourcesLoader` takes streams; move `src/res` to `src/demo/res` in two batches.
+- **Next:** move `src/res` to `src/demo/res`, under `dev/licaza/ageofaliens/res/` in the jar, in two batches; then the docs.
 - **Open questions:** none.
 
 ## Next
@@ -38,7 +38,6 @@ _Updated 2026-12-29_
 - Dictionary link for the name's meaning in the README; waits on finding a good entry.
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
 - Aliens are drawn too low in the demo: the road reaches the middle of their sprite, not their feet; waits on a code PR. Then check that turrets and projectiles still aim at the drawn alien (they aim at its tile).
-- `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
 - `Menu.render` loops the menu music every frame, so it can restart over play if a frame races the switch to `PLAYING`; waits on a code PR (loop it from `GameStates.setGameState`, as the play music now does).
 - The editor saves over the tracked `default_level.txt` in the repo root, so testing it dirties the tree; waits on levels in a user data folder.
 
