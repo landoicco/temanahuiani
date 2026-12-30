@@ -8,8 +8,9 @@ _Updated 2026-12-29_
 - **Branch:** `feature/module_resources`: assets in the game module, opened by the game and handed to the engine as streams.
 - **Done:** ADR 0012; `ResourcesLoader` takes streams the game opens with `configs.Assets`; `LoadSave.GetSpriteAtlas` removed.
 - **Done:** every asset moved to `src/demo/res`, put in the game's jar under `dev/licaza/ageofaliens/res/`; docs updated; checked in play.
+- **Done:** code review applied: the build fails if it can't copy the assets; a missing asset stops the game at start (ADR 0012).
 - **In progress / uncommitted:** none.
-- **Next:** code review, handoff, docs-gardener and the PR.
+- **Next:** docs-gardener review; the PR.
 - **Open questions:** none.
 
 ## Next
