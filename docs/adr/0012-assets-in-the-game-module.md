@@ -32,5 +32,5 @@ settled first.
   them.
 - A missing asset stops the game at start, with the file's name, instead of
   leaving a silent gap: it means a broken build, which should show at once.
-- Moving `src/res/` touches the build, `AGENTS.md` and `docs/build.md`;
-  `LICENSES.txt`, which D-001 names under `src/res/`, moves with the assets.
+  An unreadable one still only logs, as before.
+- `LICENSES.txt`, which D-001 names under `src/res/`, moves with the assets.

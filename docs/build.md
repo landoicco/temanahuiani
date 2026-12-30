@@ -24,7 +24,8 @@ For each module, engine first, then demo:
    to see the engine jar.
 3. Pack the classes into `src/mods/<module name>.jar`. The demo jar also
    gets the contents of `src/demo/res/` (sprites, sounds and fonts) under
-   `dev/licaza/ageofaliens/res/`, where only the game can read them (ADR 0012), and declares
+   `dev/licaza/ageofaliens/res/`, where only the game can read them
+   (ADR 0012); the build fails if the copy fails. It also declares
    `dev.licaza.ageofaliens.main.Game` as its entry point.
 
 Then the game runs with:

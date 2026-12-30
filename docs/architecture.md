@@ -8,7 +8,7 @@ groups; the game is its own module:
 | Package                                  | Role                                                         |
 | ---------------------------------------- | ------------------------------------------------------------ |
 | `dev.licaza.temanahuiani.engine.commons` | Shared types: `Enemy`, `Tower`, `Wave`, `Tile`, `Projectile`, `PathPoint`, the `SceneMethods` interface and constants |
-| `dev.licaza.temanahuiani.engine.tools`   | Helpers: GUI buttons, sprite/level loading (`LoadSave`), sprite sheet cutting (`SpriteSheet`), audio and font loading, image rotation, pathfinding |
+| `dev.licaza.temanahuiani.engine.tools`   | Helpers: GUI buttons, level loading and saving (`LoadSave`), sprite sheet cutting (`SpriteSheet`), audio, font and sprite loading from streams (`ResourcesLoader`), image rotation, pathfinding |
 | `dev.licaza.temanahuiani.engine.core`    | The base `Game` window and loop, the `ScaledScreen` panel (logical size scaled to the window), plus the managers |
 | `dev.licaza.ageofaliens`                 | Age of Aliens, the demo game built on top of the engine: its own module |
 
