@@ -19,7 +19,7 @@ public class Game extends dev.licaza.temanahuiani.engine.core.main.Game {
     private Playing playing;
     private Credits credits;
     private Editing editing;
-    private GameOver gameOver;
+    private RoundEnd roundEnd;
 
     private final Runnable updateGameCallback = this::updateGame;
 
@@ -59,7 +59,7 @@ public class Game extends dev.licaza.temanahuiani.engine.core.main.Game {
         playing = new Playing(this);
         credits = new Credits(this);
         editing = new Editing(this);
-        gameOver = new GameOver(this);
+        roundEnd = new RoundEnd(this);
     }
 
     private void updateGame() {
@@ -83,8 +83,8 @@ public class Game extends dev.licaza.temanahuiani.engine.core.main.Game {
         return render;
     }
 
-    public GameOver getGameOver() {
-        return gameOver;
+    public RoundEnd getRoundEnd() {
+        return roundEnd;
     }
 
     public Menu getMenu() {

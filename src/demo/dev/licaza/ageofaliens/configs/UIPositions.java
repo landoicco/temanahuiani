@@ -97,8 +97,8 @@ public final class UIPositions {
     public static final class Playing {
         public static final class ActionBar {
             private static final int BTNS_HEIGHT = 30;
-            private static final float GAME_OVER_FONT_SIZE = 60f;
-            private static final IntPoint2D GAME_OVER_LABEL = new IntPoint2D(490, 350);
+            private static final float PAUSED_FONT_SIZE = 60f;
+            private static final IntPoint2D PAUSED_LABEL = new IntPoint2D(490, 350);
 
             // Non-gameplay buttons
             private static final IntPoint2D MENU_BTN = new IntPoint2D(20, 700);
@@ -177,7 +177,7 @@ public final class UIPositions {
                     case "DISPLAYED_TOWER_FONT_SIZE" -> DISPLAYED_TOWER_FONT_SIZE;
                     case "GOLD_AND_LIVES_FONT_SIZE" -> GOLD_AND_LIVES_FONT_SIZE;
                     case "NON_GAMEPLAY_BTNS_FONT_SIZE" -> NON_GAMEPLAY_BTNS_FONT_SIZE;
-                    case "GAME_OVER_FONT_SIZE" -> GAME_OVER_FONT_SIZE;
+                    case "PAUSED_FONT_SIZE" -> PAUSED_FONT_SIZE;
                     default -> throw new IllegalArgumentException("Value not defined!");
                 };
             }
@@ -209,7 +209,7 @@ public final class UIPositions {
                     case "TOWER_TIER" -> TOWER_TIER;
                     case "LIVES" -> LIVES_LABEL;
                     case "GOLD" -> GOLD_LABEL;
-                    case "GAME_OVER" -> GAME_OVER_LABEL;
+                    case "PAUSED" -> PAUSED_LABEL;
                     default -> throw new IllegalArgumentException("Button not defined!");
                 };
             }
@@ -222,6 +222,28 @@ public final class UIPositions {
                     default -> throw new IllegalArgumentException("Background not defined!");
                 };
             }
+        }
+    }
+
+    public static final class RoundEnd {
+        private static final int TITLE_Y = 300;
+        private static final int OVERLAY_ALPHA = 170;
+
+        // Buttons, centered
+        private static final int FIRST_BTN_Y = 360;
+        private static final int BTN_WIDTH = 160, BTN_HEIGHT = 50;
+        private static final int BTNS_Y_PADDING = 20;
+
+        public static final int GetValue(String s) {
+            return switch (s) {
+                case "TITLE_Y" -> TITLE_Y;
+                case "OVERLAY_ALPHA" -> OVERLAY_ALPHA;
+                case "FIRST_BTN_Y" -> FIRST_BTN_Y;
+                case "BTN_WIDTH" -> BTN_WIDTH;
+                case "BTN_HEIGHT" -> BTN_HEIGHT;
+                case "BTNS_PADDING" -> BTNS_Y_PADDING;
+                default -> throw new IllegalArgumentException("Value not defined!");
+            };
         }
     }
 

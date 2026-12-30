@@ -5,10 +5,11 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 
 ## Now
 _Updated 2026-12-29_
-- **Branch:** `feature/rotating_turrets`: turrets that snap to their target (D-026).
-- **Done:** base and turret drawn apart, the turret facing the first enemy in range; `AngleTowards` shared with the projectiles; checked in play, code and docs reviewed.
+- **Branch:** `feature/full_round`: a win screen when the last wave is cleared, and restart from win and game over.
+- **Done:** the engine tells when the last wave is cleared; `RoundEnd` replaces `GameOver`, won or lost, over the level's last frame (D-027); checked in play.
+- **Done:** code review fixes: music loops from `GameStates.setGameState`; the update stops once the round is lost; lives stop at 0; RoundEnd acts on button release; checked in play. Docs-gardener review applied.
 - **In progress / uncommitted:** none.
-- **Next:** merge the PR; then a full round: the win screen and restart.
+- **Next:** the PR.
 - **Open questions:** none.
 
 ## Next
@@ -31,6 +32,7 @@ _Updated 2026-12-29_
 17. Release v1.0.0.
 
 ## Loose ends
+- The round can't be lost yet: 25 lives against 20 aliens in all; waits on tuning the numbers (roadmap: Next).
 - A cell with lips of two different terrains (say sand on top, grass on a diagonal) may show a thin line of its fill color where the upper lip's antialiased border lands (`Managers.TileManager.compose`, D-021); not seen in play yet, watch for it.
 - Road crossings, forks and dead ends are drawn with the closest straight piece (`RoadPieces.PieceAt`); waits on finding pieces for them.
 - `PathFinding` loops forever when the road has a dead end or misses the end point (`GetRoadDirectionArray`); waits on a code PR, or on the editor rejecting such roads (roadmap: map editor).
@@ -38,6 +40,7 @@ _Updated 2026-12-29_
 - `Bar`'s `BORDER_BASE_COLOR` and `BORDER_HOVER_COLOR` names are swapped: the hovered border looks right in game, only the names are wrong; waits on a code PR.
 - Aliens are drawn too low in the demo: the road reaches the middle of their sprite, not their feet; waits on a code PR. Then check that turrets and projectiles still aim at the drawn alien (they aim at its tile).
 - `LoadSave.GetSpriteAtlas` has no callers since the old atlases went; waits on a code PR.
+- `Menu.render` loops the menu music every frame, so it can restart over play if a frame races the switch to `PLAYING`; waits on a code PR (loop it from `GameStates.setGameState`, as the play music now does).
 - The editor saves over the tracked `default_level.txt` in the repo root, so testing it dirties the tree; waits on levels in a user data folder.
 
 ## On the radar

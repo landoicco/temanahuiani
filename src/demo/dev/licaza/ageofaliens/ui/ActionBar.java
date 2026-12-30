@@ -37,8 +37,8 @@ public final class ActionBar extends Bar {
     private static final Font BASE_FONT = Fonts.GetBaseFont();
     private static final Font HEADER_FONT = Fonts.GetHeaderFont();
 
-    private static final IntPoint2D pGAME_OVER_LABEL = GetLabelPoint("GAME_OVER");
-    private static final float GAME_OVER_FONT_SIZE = GetFloatValue("GAME_OVER_FONT_SIZE");
+    private static final IntPoint2D pPAUSED_LABEL = GetLabelPoint("PAUSED");
+    private static final float PAUSED_FONT_SIZE = GetFloatValue("PAUSED_FONT_SIZE");
 
     private TextButton bMenu, bPause, bSellTower, bUpgradeTower;
     private Playing playing;
@@ -74,8 +74,8 @@ public final class ActionBar extends Bar {
         // Game pause text
         if (playing.isGamePaused()) {
             g.setColor(TEXT_COLOR);
-            g.setFont(HEADER_FONT.deriveFont(GAME_OVER_FONT_SIZE));
-            g.drawString("GAME PAUSED", pGAME_OVER_LABEL.x(), pGAME_OVER_LABEL.y());
+            g.setFont(HEADER_FONT.deriveFont(PAUSED_FONT_SIZE));
+            g.drawString("GAME PAUSED", pPAUSED_LABEL.x(), pPAUSED_LABEL.y());
         }
 
         drawGoldAndLivesAmount(g);
@@ -228,13 +228,10 @@ public final class ActionBar extends Bar {
     }
 
     public void removeOneLive() {
+        // Several aliens can reach the flag in the same update
+        if (lives <= 0) return;
         lives--;
-        // Game over...
-        if (lives <= 0) setGameState(GAME_OVER);
-    }
-
-    public int getLives() {
-        return lives;
+        if (lives == 0) playing.endRound(false);
     }
 
     private void initButtons() {

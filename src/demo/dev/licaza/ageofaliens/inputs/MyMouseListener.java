@@ -69,7 +69,7 @@ public class MyMouseListener implements MouseListener, MouseMotionListener {
             case PLAYING -> game.getPlaying();
             case CREDITS -> game.getCredits();
             case EDIT -> game.getEditing();
-            case GAME_OVER -> game.getGameOver();
+            case ROUND_END -> game.getRoundEnd();
         };
     }
 }

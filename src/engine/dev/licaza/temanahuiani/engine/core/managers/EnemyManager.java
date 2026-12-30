@@ -83,6 +83,16 @@ public abstract class EnemyManager {
         return enemies;
     }
 
+    /** Whether any enemy is still drawn: alive, or showing its killing blow. */
+    public boolean hasEnemiesOnMap() {
+        for (Enemy e : enemies) {
+            if (e.isAlive() || isDying(e)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public void reset() {
         enemies.clear();
     }
