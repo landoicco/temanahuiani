@@ -7,15 +7,15 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 _Updated 2026-12-29_
 - **Branch:** `feature/module_resources`: assets in the game module, opened by the game and handed to the engine as streams.
 - **Done:** ADR 0012; `ResourcesLoader` takes streams the game opens with `configs.Assets`; `LoadSave.GetSpriteAtlas` removed.
-- **Done:** every asset moved to `src/demo/res`, put in the game's jar under `dev/licaza/ageofaliens/res/`; docs updated.
+- **Done:** every asset moved to `src/demo/res`, put in the game's jar under `dev/licaza/ageofaliens/res/`; docs updated; checked in play.
 - **In progress / uncommitted:** none.
-- **Next:** play check (`bplay`); code review, handoff, docs-gardener and the PR.
+- **Next:** code review, handoff, docs-gardener and the PR.
 - **Open questions:** none.
 
 ## Next
 1. v0.1.0: assets in the game module (`src/demo/res`), opened by the game and handed to the engine as streams, before the levels use the same path.
 2. v0.1.0: sounds with verified licenses, or none (D-001).
-3. v0.1.0: levels in a user data folder, default level shipped in the jar (D-003, D-024).
+3. v0.1.0: levels in a user data folder, default level shipped in the jar from `src/demo/res/levels/`, not D-003's `src/res/levels/` (D-003, D-024, ADR 0012).
 4. v0.1.0: hide the editor from the menu until the map editor is done (D-024).
 5. v0.1.0: one build script at the repo root instead of `bash/`.
 6. v0.1.0: tune the numbers so the level is beatable but not trivial.

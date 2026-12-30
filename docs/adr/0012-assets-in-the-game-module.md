@@ -30,5 +30,7 @@ settled first.
 - Assets can't be read from outside the game module, not even by the engine.
 - Each engine loader closes the stream it is given, so the game only opens
   them.
+- A missing asset stops the game at start, with the file's name, instead of
+  leaving a silent gap: it means a broken build, which should show at once.
 - Moving `src/res/` touches the build, `AGENTS.md` and `docs/build.md`;
   `LICENSES.txt`, which D-001 names under `src/res/`, moves with the assets.
