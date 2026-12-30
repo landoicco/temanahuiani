@@ -39,6 +39,7 @@ public class RoundEnd extends GameScene implements SceneMethods {
                     GetValue("OVERLAY_ALPHA"));
 
     private TextButton bReplay, bMenu;
+    private TextButton pressed; // The button the current press began on, if any
     private boolean won;
 
     public RoundEnd(Game game) {
@@ -66,17 +67,7 @@ public class RoundEnd extends GameScene implements SceneMethods {
     }
 
     @Override
-    public void mouseClicked(int x, int y) {
-        if (bReplay.getBounds().contains(x, y)) {
-            clickClip.start();
-            game.getPlaying().resetEverything();
-            setGameState(PLAYING);
-        } else if (bMenu.getBounds().contains(x, y)) {
-            clickClip.start();
-            game.getPlaying().resetEverything();
-            setGameState(MENU);
-        }
-    }
+    public void mouseClicked(int x, int y) {}
 
     @Override
     public void mouseMoved(int x, int y) {
@@ -97,12 +88,21 @@ public class RoundEnd extends GameScene implements SceneMethods {
 
     @Override
     public void mousePressed(int x, int y) {
-        if (bReplay.getBounds().contains(x, y)) bReplay.setMousePressed(true);
-        else if (bMenu.getBounds().contains(x, y)) bMenu.setMousePressed(true);
+        if (bReplay.getBounds().contains(x, y)) pressed = bReplay;
+        else if (bMenu.getBounds().contains(x, y)) pressed = bMenu;
+        if (pressed != null) pressed.setMousePressed(true);
     }
 
+    // On release, not click: a press begun in Playing must not end on a button here
     @Override
     public void mouseReleased(int x, int y) {
+        if (pressed != null && pressed.getBounds().contains(x, y)) {
+            clickClip.start();
+            game.getPlaying().resetEverything();
+            setGameState(pressed == bReplay ? PLAYING : MENU);
+        }
+        pressed = null;
+
         bReplay.resetBooleans();
         bMenu.resetBooleans();
 

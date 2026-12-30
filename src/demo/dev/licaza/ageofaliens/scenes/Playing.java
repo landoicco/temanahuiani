@@ -27,11 +27,7 @@ import java.util.function.BiConsumer;
 import java.util.function.IntConsumer;
 import java.util.function.Supplier;
 
-import javax.sound.sampled.Clip;
-
 public class Playing extends GameScene implements SceneMethods {
-
-    private static final Clip BG_MUSIC = Sounds.GetAudioClip("PLAY");
 
     private int[][] lvl, roads;
     private int mouseX, mouseY, goldTick;
@@ -100,11 +96,13 @@ public class Playing extends GameScene implements SceneMethods {
         }
 
         enemyManager.update();
+        // The last life can go in there: stop so the frame RoundEnd draws stays still.
+        // This also makes losing win over clearing the last wave in the same update.
+        if (gameState != PLAYING) return;
         towerManager.update();
         projectileManager.update();
 
-        // Losing the last life wins over clearing the last wave in the same update
-        if (actionBar.getLives() > 0 && isRoundCleared()) {
+        if (isRoundCleared()) {
             endRound(true);
         }
     }
@@ -147,7 +145,6 @@ public class Playing extends GameScene implements SceneMethods {
 
     @Override
     public void render(Graphics g) {
-        BG_MUSIC.loop(Clip.LOOP_CONTINUOUSLY);
         drawFrame(g);
 
         drawSelectedTower(g);
