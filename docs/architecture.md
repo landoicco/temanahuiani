@@ -84,8 +84,9 @@ by direction and hit state, the ground tiles and the road pieces.
 | ------------- | ---------------------------------------------------------------------- |
 | `Constants`   | Grid and logical size, tile types, enemy, tower and projectile ids and their stats, and the tiles and seconds to pixels and updates conversions (D-016) |
 | `Colors`      | UI color palette                                                       |
-| `MediaSource` | Fonts and sounds, loaded once from the classpath (copied from `src/res`) |
-| `SheetCells`  | Names of the sprite cells in the Kenney sheets copied to `src/res` (D-012), and loading each sheet |
+| `Assets`      | Opens the game's files in `src/demo/res` from its own jar, as streams for the engine's loaders (ADR 0012) |
+| `MediaSource` | Fonts and sounds, loaded once through `Assets`                         |
+| `SheetCells`  | Names of the sprite cells in the Kenney sheets in `src/demo/res` (D-012), and loading each sheet |
 | `TerrainEdges` | Which edges a ground cell takes from its neighbors (D-021)            |
 | `RoadPieces`  | Which piece a road cell takes from its neighbors                       |
 | `Managers`    | The demo implementations of the engine managers                        |

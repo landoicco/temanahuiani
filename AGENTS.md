@@ -7,7 +7,8 @@ the demo game built on it. See the [README](README.md) and [docs/](docs/README.m
 - `src/engine`: the engine module, `dev.licaza.temanahuiani.engine` (ADR 0011).
 - `src/demo`: the game module, `dev.licaza.ageofaliens`. Game-specific code goes only here;
   the engine never requires it (ADR 0008). Game rules still in the engine: D-019 (the waves).
-- `src/res`: assets copied into the game jar, credited in `src/res/LICENSES.txt` (D-001).
+- `src/demo/res`: the game's assets, copied into its jar under `dev/licaza/ageofaliens/res/`
+  and opened by the game with `configs.Assets` (ADR 0012); credited in `LICENSES.txt` there (D-001).
 - `test/`: JUnit tests, outside `src/` (ADR 0004).
 - `bash/`: the build scripts (`init.sh`); see [docs/build.md](docs/build.md).
 - Generated, git-ignored: `src/mods`, `src/*/target`, `test/target`, `logs/`.

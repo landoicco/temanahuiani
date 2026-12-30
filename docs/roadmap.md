@@ -6,9 +6,10 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 ## Now
 _Updated 2026-12-29_
 - **Branch:** `feature/module_resources`: assets in the game module, opened by the game and handed to the engine as streams.
-- **Done:** ADR 0012; `ResourcesLoader` takes streams the game opens with `configs.Assets`, still from the jar's root; `LoadSave.GetSpriteAtlas` removed.
+- **Done:** ADR 0012; `ResourcesLoader` takes streams the game opens with `configs.Assets`; `LoadSave.GetSpriteAtlas` removed.
+- **Done:** every asset moved to `src/demo/res`, put in the game's jar under `dev/licaza/ageofaliens/res/`; docs updated.
 - **In progress / uncommitted:** none.
-- **Next:** move `src/res` to `src/demo/res`, under `dev/licaza/ageofaliens/res/` in the jar, in two batches; then the docs.
+- **Next:** play check (`bplay`); code review, handoff, docs-gardener and the PR.
 - **Open questions:** none.
 
 ## Next
