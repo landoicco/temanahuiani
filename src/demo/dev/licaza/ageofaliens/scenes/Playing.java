@@ -152,7 +152,7 @@ public class Playing extends GameScene implements SceneMethods {
         drawWaveInfos(g);
     }
 
-    /** The level as it stands, without music or the mouse's highlights: RoundEnd draws over it. */
+    /** The level as it stands, without the mouse's highlights: RoundEnd draws over it. */
     public void drawFrame(Graphics g) {
         drawLevel(g);
 

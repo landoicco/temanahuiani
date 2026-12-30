@@ -19,7 +19,6 @@ public enum GameStates {
 
     public static void setGameState(GameStates state) {
 
-        // Select background music to play...
         if (state == MENU) {
             playClip.stop();
             menuClip.start();

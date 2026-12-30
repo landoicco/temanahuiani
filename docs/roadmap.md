@@ -7,9 +7,9 @@ the [game design](game-design.md) and the [decisions](decisions.md).
 _Updated 2026-12-29_
 - **Branch:** `feature/full_round`: a win screen when the last wave is cleared, and restart from win and game over.
 - **Done:** the engine tells when the last wave is cleared; `RoundEnd` replaces `GameOver`, won or lost, over the level's last frame (D-027); checked in play.
-- **Done:** code review fixes: the play music loops from the state change, not every render; the update stops once the round is lost; lives stop at 0; RoundEnd buttons act on release of a press begun there; the pause label is no longer named `GAME_OVER`.
+- **Done:** code review fixes: music loops from `GameStates.setGameState`; the update stops once the round is lost; lives stop at 0; RoundEnd acts on button release; checked in play. Docs-gardener review applied.
 - **In progress / uncommitted:** none.
-- **Next:** check the review fixes in play (win, lose, Replay, Menu, no music over the end screen); docs-gardener review; the PR.
+- **Next:** the PR.
 - **Open questions:** none.
 
 ## Next
