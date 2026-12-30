@@ -5,8 +5,8 @@ import java.io.InputStream;
 /** Opens the game's assets from its own module, to hand them to the engine (ADR 0012). */
 public final class Assets {
 
-    // TODO(ADR 0012): move under dev/licaza/ageofaliens/res/ with src/demo/res
-    private static final String ROOT = "/";
+    // Where the build puts src/demo/res in the jar
+    private static final String ROOT = "/dev/licaza/ageofaliens/res/";
 
     private Assets() {}
 
